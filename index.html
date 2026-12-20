@@ -142,6 +142,14 @@ tr.click{cursor:pointer}tr.click:hover td{background:#f3fbf7}
 @keyframes lz{0%,100%{transform:translateY(-30px)}50%{transform:translateY(30px)}}
 #printArea{display:none}
 .bnav{display:none}
+.credit{text-align:center;font-size:12px;color:#64748b;padding:18px 10px 8px;letter-spacing:.2px}
+.credit b{background:linear-gradient(90deg,#059669,#0f766e);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+.credit .cy{opacity:.8}
+.side .credit-side{margin-top:6px;font-size:11px;line-height:1.5;color:#d1fae5;opacity:.85}
+.side .credit-side b{color:#fff}
+.auth .credit{position:absolute;left:0;right:0;bottom:8px;padding:0}
+.auth .art .credit{color:#d1fae5}
+.pcredit{text-align:center;font-size:8px;color:#555;margin-top:3mm;border-top:1px dashed #999;padding-top:1mm}
 .qs-big{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;padding:26px 10px;border:0;border-radius:22px;background:linear-gradient(135deg,#10b981,#0f766e);color:#fff;font:inherit;font-size:22px;font-weight:700;cursor:pointer;box-shadow:0 10px 24px rgba(16,185,129,.35)}
 .qs-big .i{font-size:44px;line-height:1}
 .qs-head{display:flex;gap:10px;align-items:center;padding:12px;border-radius:14px;background:#ecfdf5;margin-bottom:12px}
@@ -213,6 +221,7 @@ bn: {
   appTitle:'ফার্মেসি ম্যানেজমেন্ট', login:'লগইন', logout:'লগআউট', username:'ইউজারনেম', password:'পাসওয়ার্ড', name:'নাম',
   firstSetup:'প্রথমবার সেটআপ: অ্যাডমিন অ্যাকাউন্ট তৈরি করুন', createAdmin:'অ্যাডমিন তৈরি করুন', confirmPassword:'পাসওয়ার্ড আবার দিন',
   pwMismatch:'দুই পাসওয়ার্ড মিলছে না', changePassword:'পাসওয়ার্ড পরিবর্তন', oldPassword:'পুরনো পাসওয়ার্ড', newPassword:'নতুন পাসওয়ার্ড',
+  todayOnly:'শুধু আজকের', E_OLD_SALE:'পুরনো বিক্রয় দেখার অনুমতি নেই। অ্যাডমিনের সাথে যোগাযোগ করুন।',
   qstock:'স্ক্যান করে স্টক এন্ট্রি', qstockS:'স্টক এন্ট্রি', qsScanBig:'বারকোড স্ক্যান করুন', qsOrSearch:'বারকোড নেই? নাম লিখে খুঁজুন', qsHelp:'বাক্সের বারকোড স্ক্যান করুন, তারপর পরিমাণ ও মেয়াদ দিন। নতুন ওষুধ হলে নাম চাইবে।', qsNew:'নতুন ওষুধ', qsFound:'পাওয়া গেছে', qsNowStock:'এখন স্টকে', qsQty:'কয়টা আছে?', qsExpM:'মেয়াদ: মাস', qsExpY:'মেয়াদ: বছর', qsPick:'বাছাই করুন', qsBuy:'ক্রয় মূল্য (জানা থাকলে)', qsSaveNext:'সেভ করে পরেরটা স্ক্যান', qsSaveOnly:'শুধু সেভ', qsSaved:'স্টকে যোগ হয়েছে', qsToday:'এই ফোন থেকে আজকের এন্ট্রি', qsNeedName:'ওষুধের নাম লিখুন', qsNeedQty:'পরিমাণ লিখুন', qsNeedExp:'মেয়াদের মাস ও বছর বাছাই করুন', qsType:'ধরন', qsSize:'সাইজ / শক্তি (যেমন 5ml, 500mg)', qsPerStrip:'এক পাতায় কয়টা', qsNoBarcode:'বারকোড ছাড়া', qsCancel:'বাতিল', staffStockEntry:'বিক্রেতারা স্ক্যান করে স্টক এন্ট্রি করতে পারবে?',
   dash:'ড্যাশবোর্ড', pos:'বিক্রয় (POS)', stock:'ওষুধ ও স্টক', purchase:'ক্রয় / স্টক এন্ট্রি', sales:'বিক্রয় তালিকা', due:'রোগীর বাকি',
   suppliers:'সাপ্লায়ার', reports:'রিপোর্ট', users:'ইউজার', settings:'সেটিংস',
@@ -280,6 +289,7 @@ en: {
   appTitle:'Pharmacy Management', login:'Login', logout:'Logout', username:'Username', password:'Password', name:'Name',
   firstSetup:'First-time setup: create the Admin account', createAdmin:'Create Admin', confirmPassword:'Confirm password',
   pwMismatch:'Passwords do not match', changePassword:'Change password', oldPassword:'Old password', newPassword:'New password',
+  todayOnly:'Today only', E_OLD_SALE:'You are not allowed to view old sales. Please ask an admin.',
   qstock:'Scan Stock Entry', qstockS:'Stock in', qsScanBig:'Scan barcode', qsOrSearch:'No barcode? Search by name', qsHelp:'Scan the box barcode, then enter quantity and expiry. For a new medicine it asks the name.', qsNew:'New medicine', qsFound:'Found', qsNowStock:'In stock now', qsQty:'How many?', qsExpM:'Expiry: month', qsExpY:'Expiry: year', qsPick:'Select', qsBuy:'Purchase price (if known)', qsSaveNext:'Save & scan next', qsSaveOnly:'Save only', qsSaved:'Added to stock', qsToday:'Today\'s entries from this phone', qsNeedName:'Enter the medicine name', qsNeedQty:'Enter quantity', qsNeedExp:'Select expiry month and year', qsType:'Type', qsSize:'Size / strength (e.g. 5ml, 500mg)', qsPerStrip:'Pieces per strip', qsNoBarcode:'No barcode', qsCancel:'Cancel', staffStockEntry:'Sellers can add stock by scanning?',
   dash:'Dashboard', pos:'Sale (POS)', stock:'Medicines & Stock', purchase:'Purchase / Stock In', sales:'Sales', due:'Patient Dues',
   suppliers:'Suppliers', reports:'Reports', users:'Users', settings:'Settings',
@@ -355,6 +365,8 @@ function t(k, p) {
 function esc(s) { return String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function n2(v) { var n = parseFloat(v); return isNaN(n) ? 0 : Math.round(n * 100) / 100; }
 function fmt(v) { return n2(v).toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 2 }); }
+var CREDIT = 'Designed & Developed by <b>Khalid Ali</b>', CREDIT_YEAR = '© 2026';
+function creditHTML(cls) { return '<div class="' + (cls || 'credit') + '">' + CREDIT + ' <span class="cy">' + CREDIT_YEAR + '</span></div>'; }
 function money(v) { return (st.settings.currency || '৳') + ' ' + fmt(v); }
 function $(id) { return document.getElementById(id); }
 function setHTML(id, h) { var e = document.getElementById(id); if (e) e.innerHTML = h; }
@@ -491,7 +503,7 @@ function authWrap(inner) {
   var hn = (LANG === 'bn' ? p.hospitalNameBn : p.hospitalNameEn) || (LANG === 'bn' ? 'আই কেয়ার চক্ষু হাসপাতাল' : 'Eye Care Hospital');
   return '<div class="auth"><div class="art"><div class="lg"><img src="' + LOGO + '" style="width:100%" alt="logo"></div><h1>' + esc(hn) + '</h1><p>' + esc((LANG === 'bn' ? p.pharmacyNameBn : p.pharmacyNameEn) || '') + ' · ' + t('appTitle') + '</p>' +
     '<ul><li>💊 ' + t('feat1') + '</li><li>🧾 ' + t('feat2') + '</li><li>⏰ ' + t('feat3') + '</li><li>📈 ' + t('feat4') + '</li></ul></div>' +
-    '<div class="frm"><div style="width:100%;max-width:400px"><div style="text-align:right;margin-bottom:10px">' + langBtn() + '</div>' + inner + '</div></div></div>';
+    '<div class="frm" style="position:relative"><div style="width:100%;max-width:400px"><div style="text-align:right;margin-bottom:10px">' + langBtn() + '</div>' + inner + '</div>' + creditHTML() + '</div></div>';
 }
 function renderLogin() {
   $('app').innerHTML = authWrap('<div class="login"><h2>👋 ' + t('welcome') + '</h2><p class="muted" style="margin-top:0">' + t('loginHelp') + '</p>' +
@@ -550,11 +562,11 @@ function renderShell() {
   var navs = NAV.filter(navOk);
   $('app').innerHTML = '<div class="layout"><nav class="side" id="side"><div class="brand"><img src="' + LOGO + '" alt="logo"><div class="t">' + esc(hosp()) + '<small>' + esc(pharm()) + '</small></div></div>' +
     navs.map(function (n) { return '<a id="nav_' + n.id + '" onclick="go(\'' + n.id + '\')"><span class="i">' + n.ic + '</span>' + t(n.id) + '</a>'; }).join('') +
-    '<div class="foot">© ' + esc(st.settings.hospitalNameEn || '') + '</div></nav>' +
+    '<div class="foot">© ' + esc(st.settings.hospitalNameEn || '') + creditHTML('credit-side') + '</div></nav>' +
     '<div class="wrap"><header class="top"><button class="menu-btn" onclick="$(\'side\').classList.toggle(\'open\')">☰</button><img class="mlogo" src="' + LOGO + '" alt="">' +
     '<div class="ttl" id="pageTitle"></div><div class="sp"></div>' + langBtn() +
     '<span class="chip" onclick="accountMenu()"><span class="av">' + esc((st.user.name || '?').charAt(0).toUpperCase()) + '</span><span class="nmx">' + esc(st.user.name) + ' <small>· ' + t(st.user.role) + '</small></span></span></header>' +
-    '<main class="main" id="main"></main></div></div>' +
+    '<main class="main" id="main"></main>' + creditHTML() + '</div></div>' +
     '<nav class="bnav">' + navs.filter(function (n) { return BNAV.indexOf(n.id) >= 0; }).map(function (n) { return '<a id="bn_' + n.id + '" onclick="go(\'' + n.id + '\')"><span class="i">' + n.ic + '</span>' + t(n.id + 'S') + '</a>'; }).join('') +
     '<a onclick="$(\'side\').classList.toggle(\'open\')"><span class="i">☰</span>' + t('more') + '</a></nav>';
   if (!window._sdl) window._sdl = document.addEventListener('click', function (e) { var sd = $('side'); if (sd && sd.classList.contains('open') && !sd.contains(e.target) && !e.target.closest('.menu-btn,.bnav')) sd.classList.remove('open'); }) || 1;
@@ -603,20 +615,21 @@ function pDash() {
 function renderDash(d) {
   var stat = function (ic, l, v, c) { return '<div class="stat" style="--c:' + c + '"><div class="ic">' + ic + '</div><div class="l">' + l + '</div><div class="v">' + v + '</div></div>'; };
   var G = 'linear-gradient(135deg,#34d399,#059669)', B = 'linear-gradient(135deg,#60a5fa,#2563eb)', V = 'linear-gradient(135deg,#a78bfa,#7c3aed)', O = 'linear-gradient(135deg,#fbbf24,#f97316)', R = 'linear-gradient(135deg,#fb7185,#e11d48)', T = 'linear-gradient(135deg,#2dd4bf,#0f766e)';
-  var max = Math.max.apply(null, d.last7.map(function (x) { return x.total; }).concat([1]));
+  var hist = d.last7 && d.last7.length;
+  var max = Math.max.apply(null, (d.last7 || []).map(function (x) { return x.total; }).concat([1]));
   var h = '<div class="hero"><div><div class="lb">' + t('todaySales') + '</div><div class="big">' + money(d.todaySales) + '</div><div class="lb">' + d.todayCount + ' ' + t('receiptsWord') +
     (d.todayProfit !== undefined ? ' · ' + t('todayProfit') + ': <b>' + money(d.todayProfit) + '</b>' : '') + '</div></div><div class="sp"></div>' +
     (can(['admin', 'seller']) ? '<button class="btn lg" style="background:#fff;color:var(--g3);position:relative;z-index:1" onclick="go(\'pos\')">🛒 ' + t('newSale') + '</button>' : '') + '</div>';
-  h += '<div class="grid g4">' + stat('📅', t('monthSales'), money(d.monthSales), G) +
+  h += '<div class="grid g4">' + (d.monthSales !== undefined ? stat('📅', t('monthSales'), money(d.monthSales), G) : '') +
     (d.monthProfit !== undefined ? stat('💹', t('monthProfit'), money(d.monthProfit), V) : '') +
     stat('🧑‍⚕️', t('patientDue'), money(d.totalDue) + ' <span class="small muted">(' + d.dueCount + ')</span>', O) +
     (d.supplierDue !== undefined ? stat('🚚', t('supplierDue'), money(d.supplierDue), R) : '') +
     (d.stockValue !== undefined ? stat('📦', t('stockValue'), money(d.stockValue), B) : '') +
     stat('💊', t('medicineCount'), d.medicineCount, T) +
     stat('⚠️', t('expiringSoon'), d.expiring.length, O) + stat('📉', t('lowStock'), d.lowStock.length, R) + '</div>';
-  h += '<div class="grid g2" style="margin-top:16px"><div class="card"><h3>📈 ' + t('last7') + '</h3><div class="bars">' + d.last7.map(function (x, i) {
+  h += '<div class="grid g2" style="margin-top:16px">' + (hist ? '<div class="card"><h3>📈 ' + t('last7') + '</h3><div class="bars">' + d.last7.map(function (x, i) {
       return '<div class="' + (i === 6 ? 'today' : '') + '"><span class="small bold" style="color:#334155">' + (x.total ? fmt(x.total) : '') + '</span><span class="bar" style="height:' + Math.max(2, Math.round(x.total / max * 85)) + '%"></span>' + x.date.slice(8) + '/' + x.date.slice(5, 7) + '</div>';
-    }).join('') + '</div></div>' +
+    }).join('') + '</div></div>' : '') +
     '<div class="card"><h3>⚠️ ' + t('expiringSoon') + ' <span class="badge b-yel">' + d.alertLevels.join(' / ') + ' ' + t('daysWord') + '</span></h3>' + expTable(d.expiring.concat(d.expired)) + '</div></div>';
   h += '<div class="card"><h3>📉 ' + t('lowStock') + '</h3>' + (d.lowStock.length ? '<div class="tbl-wrap" style="max-height:340px"><table><tr><th>' + t('medName') + '</th><th class="n">' + t('stock_') + '</th><th class="n">' + t('reorder') + '</th></tr>' +
     d.lowStock.map(function (x) { return '<tr class="click" onclick="medDetail(\'' + x.ID + '\')"><td><b>' + esc(x.Name + ' ' + (x.Strength || '')) + '</b></td><td class="n">' + (x.stock <= 0 ? '<span class="badge b-red">' + x.stock + ' ' + unitT(x.Unit) + '</span>' : '<span class="badge b-org">' + x.stock + ' ' + unitT(x.Unit) + '</span>') + '</td><td class="n">' + x.ReorderLevel + '</td></tr>'; }).join('') + '</table></div>' : '<div class="empty"><div class="e">✅</div>' + t('nothing') + '</div>') + '</div>';
@@ -832,7 +845,7 @@ function receiptHTML(s, size) {
 function doPrint(inner, size) {
   var page = size === 'A5' ? '@page{size:A5 portrait;margin:10mm}' : size === 'A4' ? '@page{size:A4;margin:10mm}' : '@page{size:' + size + 'mm auto;margin:0}';
   var w = size === 'A5' || size === 'A4' ? '100%' : (size === '58' ? '48mm' : '72mm');
-  $('printArea').innerHTML = '<style>' + page + '</style><div style="width:' + w + ';margin:0 auto;padding:' + (size === 'A5' || size === 'A4' ? '0' : '2mm 0') + '">' + inner + '</div>';
+  $('printArea').innerHTML = '<style>' + page + '</style><div style="width:' + w + ';margin:0 auto;padding:' + (size === 'A5' || size === 'A4' ? '0' : '2mm 0') + '">' + inner + '<div class="pcredit">' + CREDIT + ' ' + CREDIT_YEAR + '</div></div>';
   setTimeout(function () { window.print(); }, 150);
 }
 function printSale(s, size) { doPrint(receiptHTML(s, size), size); }
@@ -991,7 +1004,7 @@ function qsForm(m, code) {
   modal('<div class="qs-form">' + head + newPart +
     '<label for="qsQty">' + t('qsQty') + ' *</label>' + unitPart + '<input id="qsQty" class="qs-qty" type="number" min="1" inputmode="numeric" placeholder="0">' +
     '<div class="grid g2" style="margin-top:8px">' + selectField('qsM', t('qsExpM') + ' *', months, '') + selectField('qsY', t('qsExpY') + ' *', years, '') + '</div>' +
-    '<div class="grid g2">' + field('qsSale', t('salePrice'), m ? m.SalePrice : '', 'number', 'step="any" min="0" inputmode="decimal"') + field('qsBuy', t('qsBuy'), '', 'number', 'step="any" min="0" inputmode="decimal"') + '</div>' +
+    '<div class="grid g2">' + field('qsSale', t('salePrice'), m ? m.SalePrice : '', 'number', 'step="any" min="0" inputmode="decimal"') + (st.user.role === 'admin' ? field('qsBuy', t('qsBuy'), '', 'number', 'step="any" min="0" inputmode="decimal"') : '<input type="hidden" id="qsBuy" value="">') + '</div>' +
     field('qsBatch', t('batch'), '') +
     '<div class="row" style="margin-top:14px"><button class="btn o" onclick="closeModal()">' + t('qsCancel') + '</button><div class="f"></div><button class="btn b" onclick="qsSave(false)">' + t('qsSaveOnly') + '</button><button class="btn p lg" onclick="qsSave(true)">✅ ' + t('qsSaveNext') + '</button></div></div>');
   setTimeout(function () { var e = $(m ? 'qsQty' : 'qsName'); if (e) e.focus(); }, 80);
@@ -1258,8 +1271,9 @@ function purView(i) {
 st.salesF = null;
 function pSales() {
   if (!st.salesF) st.salesF = { from: st.today, to: st.today, q: '' };
-  var f = st.salesF;
-  $('main').innerHTML = '<h2>🧾 ' + t('sales') + '</h2><div class="card"><div class="row">' + field('sf', t('from'), f.from, 'date') + field('stt', t('to'), f.to, 'date') +
+  var f = st.salesF, seller = st.user.role === 'seller';
+  if (seller) { f.from = f.to = st.today; }
+  $('main').innerHTML = '<h2>🧾 ' + t('sales') + (seller ? ' <span class="badge b-grn">' + t('todayOnly') + '</span>' : '') + '</h2><div class="card"><div class="row">' + (seller ? '<input type="hidden" id="sf" value="' + st.today + '"><input type="hidden" id="stt" value="' + st.today + '">' : field('sf', t('from'), f.from, 'date') + field('stt', t('to'), f.to, 'date')) +
     '<div class="f">' + field('sqq', t('search'), f.q, 'text', 'placeholder="' + t('invoice') + ' / ' + t('patient') + ' / ' + t('phone') + '"') + '</div><div><label>&nbsp;</label><button class="btn p" onclick="loadSales()">' + t('show') + '</button></div></div></div><div class="card tbl-wrap" style="padding:0" id="salesTbl"></div>';
   $('sqq').onkeydown = function (e) { if (e.key === 'Enter') loadSales(); };
   loadSales();
@@ -1267,7 +1281,7 @@ function pSales() {
 function loadSales() {
   st.salesF = { from: val('sf'), to: val('stt'), q: val('sqq') };
   var q = st.salesF.q.trim();
-  var from = /^INV-/i.test(q) ? '' : st.salesF.from, to = /^INV-/i.test(q) ? '' : st.salesF.to;
+  var from = /^INV-/i.test(q) && st.user.role !== 'seller' ? '' : st.salesF.from, to = /^INV-/i.test(q) && st.user.role !== 'seller' ? '' : st.salesF.to;
   call('getSales', from, to, q).then(function (list) {
     var tot = list.filter(function (s) { return s.Status !== 'VOID'; }).reduce(function (a, s) { return a + s.Net; }, 0);
     setHTML('salesTbl', '<table><tr><th>' + t('invoice') + '</th><th>' + t('time') + '</th><th>' + t('patient') + '</th><th class="n">' + t('total') + '</th><th class="n">' + t('dueAmt') + '</th><th>' + t('payMethod') + '</th><th>' + t('status') + '</th><th class="hide-m">' + t('soldBy') + '</th></tr>' +
