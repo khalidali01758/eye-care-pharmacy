@@ -144,6 +144,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:#f3fbf7}
 #printArea{display:none}
 .bnav{display:none}
 .credit{text-align:center;font-size:12px;color:#64748b;padding:18px 10px 8px;letter-spacing:.2px;cursor:pointer}
+.pwm{height:6px;border-radius:9px;background:#e2e8f0;margin-top:6px;overflow:hidden}.pwm span{display:block;height:100%;width:0;transition:width .2s}
 .about-feat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
 .about-feat div{background:#f0fdf4;border-radius:12px;padding:10px;font-size:14px}
 .about-dev{text-align:center;margin-top:12px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#ecfdf5,#eff6ff)}
@@ -275,6 +276,11 @@ bn: {
   appTitle:'স্টক ও বিক্রয় ব্যবস্থাপনা', login:'লগইন', logout:'লগআউট', username:'ইউজারনেম', password:'পাসওয়ার্ড', name:'নাম',
   firstSetup:'প্রথমবার সেটআপ: অ্যাডমিন অ্যাকাউন্ট তৈরি করুন', createAdmin:'অ্যাডমিন তৈরি করুন', confirmPassword:'পাসওয়ার্ড আবার দিন',
   pwMismatch:'দুই পাসওয়ার্ড মিলছে না', changePassword:'পাসওয়ার্ড পরিবর্তন', oldPassword:'পুরনো পাসওয়ার্ড', newPassword:'নতুন পাসওয়ার্ড',
+  E_LOCKED:'অনেকবার ভুল পাসওয়ার্ড দেওয়া হয়েছে। নিরাপত্তার জন্য {0} মিনিট পর আবার চেষ্টা করুন।', E_OUTSIDE_HOURS:'আপনার কাজের সময় {0} থেকে {1}। এই সময়ের বাইরে সিস্টেম ব্যবহার করা যাবে না।', E_SAME_PASSWORD:'নতুন পাসওয়ার্ড আগেরটার থেকে আলাদা হতে হবে', E_BAD_DATE:'তারিখ সঠিক নয়',
+  pwRule:'কমপক্ষে ৮ অক্ষর, ইংরেজি অক্ষর ও সংখ্যা মিলিয়ে', mustChangeTitle:'পাসওয়ার্ড বদলান', mustChangeMsg:'নিরাপত্তার জন্য আপনার পাসওয়ার্ড দুর্বল। চালিয়ে যেতে একটা শক্ত পাসওয়ার্ড দিন।',
+  staffHours:'কর্মচারীদের কাজের সময় সীমা চালু?', staffStart:'কাজ শুরু', staffEnd:'কাজ শেষ', setHours:'কাজের সময় (কর্মচারী)', hoursHelp:'চালু থাকলে বিক্রেতা ও দর্শক শুধু এই সময়ের মধ্যে লগইন ও কাজ করতে পারবে। সময় শেষ হলে নিজে থেকে লগআউট হয়ে যাবে। অ্যাডমিনের জন্য কোনো সীমা নেই। ইউজার পাতায় কারও জন্য আলাদা সময়ও দেওয়া যায়।',
+  workHours:'কাজের সময়', workHoursHelp:'খালি রাখলে সেটিংসের সাধারণ সময় প্রযোজ্য', hoursEndSoon:'আপনার কাজের সময় {0} মিনিট পর শেষ হবে', anyTime:'যেকোনো সময়',
+  editPast:'এই দিনের হিসাব সংশোধন (অনুমতি লাগবে)', pastEditing:'সংশোধন চলছে, অনুমোদন: {0}', finishPast:'এই দিনের মিলানো শেষ করুন', pastNeedApproval:'আগের দিনের স্টক মিলানো জমা দিতে অ্যাডমিনের অনুমতি লাগবে',
   checkout:'চেকআউট', addMore:'← ওষুধ যোগ', itemsWord:'টি আইটেম', cartEmptyBar:'কার্ট খালি · ওষুধ খুঁজে + চাপুন', posHint:'ওষুধের নাম লিখুন বা 📷 চেপে বারকোড স্ক্যান করুন', added:'যোগ হয়েছে', moreResults:'আরও {0}টি আছে, নাম আরেকটু লিখুন',
   version:'সংস্করণ', about:'সম্পর্কে', developedBy:'ডিজাইন ও ডেভেলপ করেছেন', allRights:'সর্বস্বত্ব সংরক্ষিত', ok:'ঠিক আছে',
   gMorning:'শুভ সকাল', gNoon:'শুভ দুপুর', gAfternoon:'শুভ বিকাল', gEvening:'শুভ সন্ধ্যা', gNight:'শুভ রাত্রি',
@@ -335,7 +341,7 @@ bn: {
   pcsOf:'{0} পিস = {1} পাতা {2}', stripsWord:'পাতা', stock_:'স্টক', sellable:'বিক্রয়যোগ্য', perStripHint:'ট্যাবলেট/ক্যাপসুল হলে দিন, ড্রপ/মলম হলে খালি রাখুন',
   paymentReceipt:'বাকি আদায়ের রিসিট', remainingDue:'অবশিষ্ট বাকি', grand:'সর্বমোট', thankYou:'', viewAll:'সব দেখুন', lang:'English',
   E_AUTH:'লগইন মেয়াদ শেষ, আবার লগইন করুন', E_FORBIDDEN:'আপনার এই কাজের অনুমতি নেই', E_BAD_LOGIN:'ইউজারনেম বা পাসওয়ার্ড ভুল', E_USER_EXISTS:'এই ইউজারনেম আগে থেকেই আছে',
-  E_BAD_USERNAME:'ইউজারনেম ৩-৩০ অক্ষর, শুধু ইংরেজি ছোট হাতের অক্ষর/সংখ্যা', E_WEAK_PASSWORD:'পাসওয়ার্ড কমপক্ষে ৪ অক্ষর', E_LAST_ADMIN:'কমপক্ষে একজন সক্রিয় অ্যাডমিন থাকতে হবে',
+  E_BAD_USERNAME:'ইউজারনেম ৩-৩০ অক্ষর, শুধু ইংরেজি ছোট হাতের অক্ষর/সংখ্যা', E_WEAK_PASSWORD:'পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে, তাতে ইংরেজি অক্ষর ও সংখ্যা দুটোই থাকবে (যেমন Eye2026care)', E_LAST_ADMIN:'কমপক্ষে একজন সক্রিয় অ্যাডমিন থাকতে হবে',
   E_ALREADY_SETUP:'সেটআপ আগেই হয়ে গেছে', E_NAME_REQUIRED:'নাম দিন', E_DUP_MED:'এই নাম ও স্ট্রেংথে ওষুধ আগে থেকেই আছে: {0}', E_DUP_BARCODE:'এই বারকোড আগে থেকেই আছে ({0})',
   E_NOT_FOUND:'পাওয়া যায়নি', E_NO_ITEMS:'কোনো আইটেম নেই', E_LINE_NO_MED:'লাইন {0}: ওষুধ বাছাই করুন', E_LINE_BAD_QTY:'লাইন {0}: পরিমাণ সঠিক নয়', E_LINE_NEED_EXPIRY:'লাইন {0}: মেয়াদ দিন',
   E_BAD_QTY:'{0}: পরিমাণ সঠিক নয়', E_NO_STOCK:'{0}: স্টকে আছে মাত্র {1}', E_DUE_NEEDS_PATIENT:'বাকিতে বিক্রয়ের জন্য রোগীর নাম দিন', E_DUE_NEEDS_PHONE:'বাকিতে বিক্রয়ের জন্য মোবাইল নম্বর দিন',
@@ -353,6 +359,11 @@ en: {
   appTitle:'Stock & Sales Management', login:'Login', logout:'Logout', username:'Username', password:'Password', name:'Name',
   firstSetup:'First-time setup: create the Admin account', createAdmin:'Create Admin', confirmPassword:'Confirm password',
   pwMismatch:'Passwords do not match', changePassword:'Change password', oldPassword:'Old password', newPassword:'New password',
+  E_LOCKED:'Too many wrong passwords. For security, try again in {0} minutes.', E_OUTSIDE_HOURS:'Your working hours are {0} to {1}. The system cannot be used outside these hours.', E_SAME_PASSWORD:'New password must be different', E_BAD_DATE:'Invalid date',
+  pwRule:'At least 8 characters, letters and numbers', mustChangeTitle:'Change password', mustChangeMsg:'Your password is weak. Please set a strong password to continue.',
+  staffHours:'Limit staff working hours?', staffStart:'Work starts', staffEnd:'Work ends', setHours:'Working hours (staff)', hoursHelp:'When on, sellers and viewers can log in and work only within these hours and are logged out automatically after. Admins have no limit. You can also set hours per user on the Users page.',
+  workHours:'Working hours', workHoursHelp:'Leave empty to use the general hours from Settings', hoursEndSoon:'Your working time ends in {0} minutes', anyTime:'Any time',
+  editPast:'Correct this day (needs approval)', pastEditing:'Editing, approved by: {0}', finishPast:'Finish this day\'s count', pastNeedApproval:'Admin approval is needed to submit a past day\'s stock count',
   checkout:'Checkout', addMore:'← Add items', itemsWord:' items', cartEmptyBar:'Cart empty · search and tap +', posHint:'Type a medicine name or tap 📷 to scan a barcode', added:'Added', moreResults:'{0} more, type a bit more',
   version:'Version', about:'About', developedBy:'Designed & developed by', allRights:'All rights reserved', ok:'OK',
   gMorning:'Good morning', gNoon:'Good noon', gAfternoon:'Good afternoon', gEvening:'Good evening', gNight:'Good night',
@@ -413,7 +424,7 @@ en: {
   pcsOf:'{0} pcs = {1} strips {2}', stripsWord:'strips', stock_:'Stock', sellable:'Sellable', perStripHint:'For tablets/capsules; leave blank for drops/ointments',
   paymentReceipt:'Due payment receipt', remainingDue:'Remaining due', grand:'Grand total', thankYou:'', viewAll:'View all', lang:'বাংলা',
   E_AUTH:'Session expired, please log in again', E_FORBIDDEN:'You do not have permission', E_BAD_LOGIN:'Wrong username or password', E_USER_EXISTS:'Username already exists',
-  E_BAD_USERNAME:'Username 3-30 chars, lowercase English letters/numbers only', E_WEAK_PASSWORD:'Password must be at least 4 characters', E_LAST_ADMIN:'At least one active admin is required',
+  E_BAD_USERNAME:'Username 3-30 chars, lowercase English letters/numbers only', E_WEAK_PASSWORD:'Password must be at least 8 characters with both letters and numbers (e.g. Eye2026care)', E_LAST_ADMIN:'At least one active admin is required',
   E_ALREADY_SETUP:'Setup already done', E_NAME_REQUIRED:'Name is required', E_DUP_MED:'Medicine with same name and strength exists: {0}', E_DUP_BARCODE:'Barcode already used by {0}',
   E_NOT_FOUND:'Not found', E_NO_ITEMS:'No items', E_LINE_NO_MED:'Line {0}: select a medicine', E_LINE_BAD_QTY:'Line {0}: invalid quantity', E_LINE_NEED_EXPIRY:'Line {0}: expiry required',
   E_BAD_QTY:'{0}: invalid quantity', E_NO_STOCK:'{0}: only {1} in stock', E_DUE_NEEDS_PATIENT:'Patient name is required for due sale', E_DUE_NEEDS_PHONE:'Mobile number is required for due sale',
@@ -532,7 +543,7 @@ function errText(e) {
 }
 function handleErr(e) {
   var m = String(e && e.message || e);
-  if (m.indexOf('ERR:AUTH') >= 0) { LS.removeItem('token'); st.token = null; closeModal(); renderLogin(); toast(t('E_AUTH'), 'err'); }
+  if (m.indexOf('ERR:AUTH') >= 0 || m.indexOf('ERR:OUTSIDE_HOURS') >= 0) { var msg = m.indexOf('ERR:OUTSIDE_HOURS') >= 0 ? errText(e) : t('E_AUTH'); LS.removeItem('token'); st.token = null; closeModal(); renderLogin(); toast(msg, 'err'); e = new Error('…'); }
   throw e;
 }
 function fail(e) { var m = String(e && e.message || e); if (m.indexOf('ERR:AUTH') < 0 && m !== '…') toast(errText(e), 'err'); }
@@ -600,18 +611,20 @@ function renderLogin() {
 function doLogin(ev) {
   ev.preventDefault();
   rawCall('login', [val('lu').trim().toLowerCase(), val('lp')]).then(function (r) {
-    st.token = r.token; LS.setItem('token', r.token); LS.setItem('lastUser', r.user.username); loadInit();
+    st.token = r.token; LS.setItem('token', r.token); LS.setItem('lastUser', r.user.username); st.mustChange = !!r.mustChange; loadInit();
   }).catch(function (e) { toast(errText(e), 'err'); });
 }
 function renderSetup() {
   $('app').innerHTML = authWrap('<div class="login"><h2>🚀 ' + t('createAdmin') + '</h2><p class="muted" style="margin-top:0">' + t('firstSetup') + '</p>' +
     '<form onsubmit="doSetup(event)"><div class="f">' + field('su', t('username'), 'admin', 'text', 'autocapitalize="none"') + '</div><div class="f">' + field('sn', t('name'), '') + '</div>' +
-    '<div class="f">' + field('sp', t('password'), '', 'password') + '</div><div class="f">' + field('sp2', t('confirmPassword'), '', 'password') + '</div>' +
+    '<div class="f">' + field('sp', t('password'), '', 'password') + pwMeter('sp') + '</div><div class="f">' + field('sp2', t('confirmPassword'), '', 'password') + '</div>' +
     '<button class="btn p lg" style="width:100%;margin-top:18px">' + t('createAdmin') + '</button></form></div>');
+  pwWatch('sp');
 }
 function doSetup(ev) {
   ev.preventDefault();
   if (val('sp') !== val('sp2')) return toast(t('pwMismatch'), 'err');
+  if (!pwOk(val('sp'))) return toast(t('E_WEAK_PASSWORD'), 'err');
   rawCall('createFirstAdmin', [val('su').trim().toLowerCase(), val('sn'), val('sp')]).then(function (r) {
     st.token = r.token; LS.setItem('token', r.token); LS.setItem('lastUser', r.user.username); loadInit();
   }).catch(function (e) { toast(errText(e), 'err'); });
@@ -625,6 +638,8 @@ function loadInit() {
     go(st.user.role === 'seller' ? 'pos' : 'dash');
     expiryPopup();
     countDots();
+    if (st.mustChange) forcePwChange();
+    hoursWatch();
     if (d.countStatus && d.countStatus.missed.length) setTimeout(function () { toast('📋 ' + t('countMissed') + ': ' + d.countStatus.missed.map(dm).join(', '), 'warn'); }, 1500);
   }).catch(function (e) { if (String(e.message || e).indexOf('ERR:AUTH') < 0) { toast(errText(e), 'err'); renderLogin(); } });
 }
@@ -673,11 +688,45 @@ function go(page) {
 }
 function accountMenu() {
   modal('<h3>👤 ' + esc(st.user.name) + ' <span class="badge b-grn">' + t(st.user.role) + '</span></h3><p class="muted">' + esc(st.user.username) + '</p>' +
-    '<div class="grid">' + field('op', t('oldPassword'), '', 'password') + field('np', t('newPassword'), '', 'password') + '</div>' +
+    '<div class="grid">' + field('op', t('oldPassword'), '', 'password') + '<div>' + field('np', t('newPassword'), '', 'password', 'autocomplete="new-password"') + pwMeter('np') + '</div></div>' +
     '<div class="row" style="margin-top:12px"><button class="btn p" onclick="changePw()">' + t('changePassword') + '</button><button class="btn o" onclick="aboutApp()">ℹ️ ' + t('about') + '</button><div class="f"></div><button class="btn r" onclick="closeModal();logout()">' + t('logout') + '</button></div>');
+  pwWatch('np');
 }
 function changePw() {
-  call('changePassword', val('op'), val('np')).then(function () { closeModal(); toast(t('saved'), 'ok'); }).catch(fail);
+  if (!pwOk(val('np'))) return toast(t('E_WEAK_PASSWORD'), 'err');
+  call('changePassword', val('op'), val('np')).then(function () { st.mustChange = false; modalClose = null; closeModal(); toast(t('saved'), 'ok'); }).catch(fail);
+}
+function pwOk(p) { return String(p).length >= 8 && /[A-Za-z]/.test(p) && /\d/.test(p); }
+function pwMeter(id) {
+  return '<div class="pwm" id="' + id + '_m"><span></span></div><div class="small muted">' + t('pwRule') + '</div>';
+}
+function pwWatch(id) {
+  var i = $(id); if (!i) return;
+  i.addEventListener('input', function () {
+    var p = i.value, sc = (p.length >= 8) + (p.length >= 12) + (/[A-Za-z]/.test(p) && /\d/.test(p)) + (/[^A-Za-z0-9]/.test(p)) + (/[a-z]/.test(p) && /[A-Z]/.test(p));
+    var m = $(id + '_m'); if (!m) return;
+    m.firstChild.style.width = Math.min(100, sc * 20) + '%';
+    m.firstChild.style.background = !pwOk(p) ? '#ef4444' : sc >= 4 ? '#10b981' : '#f59e0b';
+  });
+}
+function forcePwChange() {
+  modal('<h3>🔐 ' + t('mustChangeTitle') + '</h3><p class="muted">' + t('mustChangeMsg') + '</p><div class="grid">' + field('op', t('oldPassword'), '', 'password') + '<div>' + field('np', t('newPassword'), '', 'password', 'autocomplete="new-password"') + pwMeter('np') + '</div></div>' +
+    '<div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn o" onclick="st.mustChange=false;logout()">' + t('logout') + '</button><button class="btn p" onclick="changePw()">' + t('changePassword') + '</button></div>', false, function () { if (st.mustChange && st.token) setTimeout(forcePwChange, 50); });
+  var x = document.querySelector('#modal .x'); if (x) x.style.display = 'none';
+  pwWatch('np');
+}
+var hoursTimer = null;
+function hoursWatch() {
+  if (hoursTimer) clearInterval(hoursTimer);
+  var warned = false;
+  hoursTimer = setInterval(function () {
+    var u = st.user; if (!u || !st.token || !u.workEnd || u.role === 'admin') return;
+    var d = new Date(), now = d.getHours() * 60 + d.getMinutes(), p = u.workEnd.split(':'), end = +p[0] * 60 + +p[1];
+    var left = end - now; if (left < 0) left += 1440;
+    if (left <= 10 && left > 0 && !warned) { warned = true; toast('⏰ ' + t('hoursEndSoon', [left]), 'warn'); }
+    if (left > 10) warned = false;
+    if (left === 0) callQuiet('getDashboard').catch(function () {});
+  }, 60000);
 }
 function expiryPopup() {
   var key = 'expPopup_' + st.user.username + '_' + st.today;
@@ -1123,13 +1172,14 @@ function pCount(date) {
 }
 function cntMeds() { return st.meds.filter(function (m) { return m.Active !== 'no'; }).sort(function (a, b) { return String(a.Rack || 'zz').localeCompare(String(b.Rack || 'zz')) || a.Name.localeCompare(b.Name); }); }
 function cntStats() {
-  var meds = st.cnt.past ? [] : cntMeds(), rows = st.cnt.rows, ids = Object.keys(rows);
+  var ro = st.cnt.past && !st.cnt.edit, meds = ro ? [] : cntMeds(), rows = st.cnt.rows, ids = Object.keys(rows);
   var matched = ids.filter(function (i) { return rows[i].Diff === 0; }).length;
-  return { total: st.cnt.past ? ids.length : meds.length, counted: ids.length, matched: matched, mismatch: ids.length - matched };
+  return { total: ro ? ids.length : meds.length, counted: ids.length, matched: matched, mismatch: ids.length - matched };
 }
 function cntTopHTML() {
   var s = cntStats(), c = st.cnt, pct = s.total ? Math.round(s.counted / s.total * 100) : 0;
-  var head = c.past ? '<div class="remind"><span class="e">📅</span><div class="f"><b>' + t('countPast') + '</b></div><button class="btn o" onclick="pCount()">' + t('backToday') + '</button></div>'
+  var head = c.past ? '<div class="remind"><span class="e">📅</span><div class="f"><b>' + t('countPast') + '</b>' + (c.edit ? '<div class="small">✏️ ' + t('pastEditing', [esc(c.edit.by)]) + '</div>' : '') + '</div>' +
+      (can(['admin', 'seller']) && !c.edit ? '<button class="btn b" onclick="cntPastEdit()">✏️ ' + t('editPast') + '</button>' : '') + (c.edit ? '<button class="btn p" onclick="cntFinish()">✅ ' + t('finishPast') + '</button>' : '') + '<button class="btn o" onclick="pCount()">' + t('backToday') + '</button></div>'
     : (c.day && c.day.Status === 'done' ? '<div class="remind good"><span class="e">✅</span><div class="f"><b>' + t('countDoneMsg') + '</b><div class="small muted">' + t('countBy') + ': ' + esc(c.day.User) + ' · ' + esc(String(c.day.DateTime).slice(11, 16)) + '</div></div></div>' : '');
   return head + '<div class="card"><div class="row"><h2 style="margin:0" class="f">📋 ' + t('count') + ' <span class="badge b-grn">' + esc(c.date) + '</span></h2>' +
     '<input type="date" style="width:auto" value="' + c.date + '" max="' + st.today + '" onchange="pCount(this.value)"><button class="btn o sm" onclick="cntPrint()">🖨 ' + t('printCount') + '</button></div>' +
@@ -1142,7 +1192,7 @@ function cntRender() {
   var c = st.cnt;
   setHTML('cntTop', cntTopHTML());
   var fl = ['all', 'remaining', 'matched', 'mismatch'];
-  var tools = c.past ? '' : '<div class="card"><div class="row"><div class="f"><input id="cq" placeholder="' + t('searchMed') + '" oninput="cntList()"></div><button class="btn b" onclick="scanBarcode(cntScanned)">📷</button></div>' +
+  var tools = c.past && !c.edit ? '' : '<div class="card"><div class="row"><div class="f"><input id="cq" placeholder="' + t('searchMed') + '" oninput="cntList()"></div><button class="btn b" onclick="scanBarcode(cntScanned)">📷</button></div>' +
     '<div class="tabs" style="margin:10px 0 0">' + fl.map(function (f) { return '<button class="' + (c.filter === f ? 'on' : '') + '" onclick="st.cnt.filter=\'' + f + '\';cntRender()">' + t(f) + '</button>'; }).join('') + '</div></div>';
   setHTML('cntBody', tools + '<div class="card" style="padding:0;overflow:hidden" id="cntList"></div>' +
     (c.past || !can(['admin', 'seller']) ? '' : '<div class="cnt-bar"><button class="btn p lg f" onclick="cntFinish()">✅ ' + t('countFinish') + '</button></div>'));
@@ -1161,13 +1211,13 @@ function cntRowHTML(m, r) {
   var sys = r ? r.SystemQty : (m.stock || 0), cls = r ? (r.Diff === 0 ? 'ok' : 'bad') : '';
   var name = m ? medLabel(m) : (r.Name + ' ' + (r.Strength || '')), unit = unitT((m || r).Unit);
   return '<div class="cr ' + cls + '" id="cr_' + (m || r).ID + '"><div><div class="nm">' + esc(name) + '</div><div class="sys">' + (m && m.Rack ? '📍 ' + esc(m.Rack) + ' · ' : '') + t('sysQty') + ': <b>' + sys + '</b> ' + esc(unit) + cntQtyHint(m, sys) + '</div></div>' +
-    (st.cnt.past || !can(['admin', 'seller']) ? '<div class="n bold" style="font-size:18px">' + (r ? r.CountedQty : '—') + '</div>' :
+    ((st.cnt.past && !st.cnt.edit) || !can(['admin', 'seller']) ? '<div class="n bold" style="font-size:18px">' + (r ? r.CountedQty : '—') + '</div>' :
       '<input type="number" min="0" inputmode="numeric" enterkeyhint="next" data-id="' + m.ID + '" value="' + (r ? r.CountedQty : '') + '" placeholder="' + t('counted') + '" onkeydown="if(event.key===\'Enter\'){event.preventDefault();cntSave(this)}" onblur="if(this.value!==\'\'&&this.value!==this.getAttribute(\'data-saved\'))cntSave(this,true)"' + (r ? ' data-saved="' + r.CountedQty + '"' : '') + '>') +
     '<div class="stt">' + cntStatusHTML(r) + '</div></div>';
 }
 function cntList() {
   var c = st.cnt, rows = c.rows, h;
-  if (c.past) {
+  if (c.past && !c.edit) {
     var ids = Object.keys(rows);
     h = ids.length ? ids.map(function (id) { var r = rows[id]; r.ID = id; return cntRowHTML(medById(id), r); }).join('') : '<div class="empty"><div class="e">📭</div>' + t('nothing') + '</div>';
   } else {
@@ -1195,7 +1245,7 @@ function cntSave(inp, quiet) {
   inp.setAttribute('data-saved', v);
   var next = null;
   if (!quiet) { var all = Array.prototype.slice.call(document.querySelectorAll('#cntList input')); next = all[all.indexOf(inp) + 1]; if (next) next.focus(); }
-  callQuiet('saveCount', id, Number(v)).then(function (r) {
+  callQuiet('saveCount', id, Number(v), st.cnt.past ? st.cnt.date : '', st.cnt.edit && st.cnt.edit.a).then(function (r) {
     if (!r) return;
     st.cnt.rows[id] = r;
     var row = $('cr_' + id), m = medById(id);
@@ -1207,10 +1257,15 @@ function cntSave(inp, quiet) {
 }
 function cntFinish() {
   var s = cntStats(), left = s.total - s.counted;
-  var go_ = function () { closeModal(); call('finishCount', '').then(function (d) { st.cnt.day = d; st.countStatus.todayDone = true; countDots(); toast('✅ ' + t('countDoneMsg'), 'ok'); setHTML('cntTop', cntTopHTML()); callQuiet('getCountHistory').then(cntHistory); }).catch(fail); };
+  var go_ = function () { closeModal(); call('finishCount', '', st.cnt.past ? st.cnt.date : '', st.cnt.edit && st.cnt.edit.a).then(function (d) { st.cnt.day = d; if (!st.cnt.past) st.countStatus.todayDone = true; callQuiet('getStockCount', st.cnt.date).then(function (x) { if (x) { st.countStatus = x.status; countDots(); } }); toast('✅ ' + t('countDoneMsg'), 'ok'); setHTML('cntTop', cntTopHTML()); callQuiet('getCountHistory').then(cntHistory); }).catch(fail); };
   if (left > 0) modal('<h3>📋 ' + t('countFinish') + '</h3><p>' + t('countRemainQ', [left]) + '</p><div class="row" style="justify-content:flex-end"><button class="btn o" onclick="closeModal()">' + t('cancel') + '</button><button class="btn p" id="cfYes">' + t('countFinishAnyway') + '</button></div>');
   else return go_();
   $('cfYes').onclick = go_;
+}
+function cntPastEdit() {
+  var on = function (by, a) { st.cnt.edit = { by: by, a: a }; cntRender(); };
+  if (isAdmin()) return on(st.user.username, null);
+  askApproval(t('pastNeedApproval')).then(function (a) { on(a.username, a); }).catch(function (e) { if (e !== 'cancel') fail(e); });
 }
 function cntFix(id) {
   var r = st.cnt.rows[id];
@@ -1803,8 +1858,8 @@ function pUsers() {
   $('main').innerHTML = '<h2>👥 ' + t('users') + '</h2><p class="small muted">' + t('roleHelp') + '</p><div style="margin-bottom:10px"><button class="btn p" onclick="userForm()">+ ' + t('addUser') + '</button></div><div class="card tbl-wrap" style="padding:0" id="uTbl"></div>';
   call('getUsers').then(function (list) {
     st.usersList = list;
-    setHTML('uTbl', '<table><tr><th>' + t('username') + '</th><th>' + t('name') + '</th><th>' + t('role') + '</th><th>' + t('active') + '</th><th></th></tr>' + list.map(function (u, i) {
-      return '<tr><td><b>' + esc(u.Username) + '</b></td><td>' + esc(u.Name) + '</td><td><span class="badge ' + (u.Role === 'admin' ? 'b-red' : u.Role === 'seller' ? 'b-grn' : 'b-blu') + '">' + t(u.Role) + '</span></td><td>' + (u.Active === 'no' ? t('no') : t('yes')) + '</td><td class="n"><button class="btn sm o" onclick="userForm(' + i + ')">✏️ ' + t('edit') + '</button></td></tr>';
+    setHTML('uTbl', '<table><tr><th>' + t('username') + '</th><th>' + t('name') + '</th><th>' + t('role') + '</th><th>' + t('workHours') + '</th><th>' + t('active') + '</th><th></th></tr>' + list.map(function (u, i) {
+      return '<tr><td><b>' + esc(u.Username) + '</b></td><td>' + esc(u.Name) + '</td><td><span class="badge ' + (u.Role === 'admin' ? 'b-red' : u.Role === 'seller' ? 'b-grn' : 'b-blu') + '">' + t(u.Role) + '</span></td><td class="small">' + (u.Role === 'admin' ? '—' : u.WorkStart && u.WorkEnd ? esc(u.WorkStart) + ' – ' + esc(u.WorkEnd) : (st.settings.staffHours === 'yes' ? esc(st.settings.staffStart) + ' – ' + esc(st.settings.staffEnd) : t('anyTime'))) + '</td><td>' + (u.Active === 'no' ? t('no') : t('yes')) + '</td><td class="n"><button class="btn sm o" onclick="userForm(' + i + ')">✏️ ' + t('edit') + '</button></td></tr>';
 
     }).join('') + '</table>');
   }).catch(fail);
@@ -1813,10 +1868,14 @@ function userForm(i) {
   var u = i === undefined ? null : st.usersList[i];
   var roles = ['admin', 'seller', 'viewer'].map(function (r) { return { v: r, l: t(r) }; });
   modal('<h3>' + (u ? t('edit') + ': ' + esc(u.Username) : t('addUser')) + '</h3><div class="grid g2">' + (u ? '' : field('uU', t('username'), '', 'text', 'autocapitalize="none"')) + field('uN', t('name'), u ? u.Name : '') +
-    selectField('uR', t('role'), roles, u ? u.Role : 'seller') + (u ? selectField('uA', t('active'), [{ v: 'yes', l: t('yes') }, { v: 'no', l: t('no') }], u.Active || 'yes') : '') + field('uP', u ? t('resetPw') : t('password'), '', 'password') + '</div>' +
+    selectField('uR', t('role'), roles, u ? u.Role : 'seller') + (u ? selectField('uA', t('active'), [{ v: 'yes', l: t('yes') }, { v: 'no', l: t('no') }], u.Active || 'yes') : '') + '<div>' + field('uP', u ? t('resetPw') : t('password'), '', 'password', 'autocomplete="new-password"') + pwMeter('uP') + '</div>' +
+    '<div id="uHoursWrap" style="grid-column:1/-1"><label>⏰ ' + t('workHours') + '</label><div class="grid g2">' + field('uWS', t('staffStart'), u ? u.WorkStart : '', 'time') + field('uWE', t('staffEnd'), u ? u.WorkEnd : '', 'time') + '</div><div class="small muted">' + t('workHoursHelp') + '</div></div></div>' +
     '<div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn o" onclick="closeModal()">' + t('cancel') + '</button><button class="btn p" id="uS">' + t('save') + '</button></div>');
+  pwWatch('uP');
+  var hw = function () { $('uHoursWrap').style.display = val('uR') === 'admin' ? 'none' : ''; }; $('uR').addEventListener('change', hw); hw();
   $('uS').onclick = function () {
-    var data = u ? { Username: u.Username, Name: val('uN'), Role: val('uR'), Active: val('uA'), Password: val('uP') } : { isNew: true, Username: val('uU').trim().toLowerCase(), Name: val('uN'), Role: val('uR'), Password: val('uP') };
+    if ((!u || val('uP')) && !pwOk(val('uP'))) return toast(t('E_WEAK_PASSWORD'), 'err');
+    var data = u ? { Username: u.Username, Name: val('uN'), Role: val('uR'), Active: val('uA'), Password: val('uP'), WorkStart: val('uWS'), WorkEnd: val('uWE') } : { isNew: true, Username: val('uU').trim().toLowerCase(), Name: val('uN'), Role: val('uR'), Password: val('uP'), WorkStart: val('uWS'), WorkEnd: val('uWE') };
     call('saveUser', data).then(function () { closeModal(); toast(t('saved'), 'ok'); pUsers(); }).catch(fail);
   };
 }
@@ -1833,6 +1892,7 @@ function pSettings() {
     '<div class="card"><h3>🧾 ' + t('setReceipt') + '</h3><div class="grid g2">' + f('receiptFooterBn') + f('receiptFooterEn') +
     selectField('set_receiptSize', t('receiptSize'), [{ v: '80', l: '80mm' }, { v: '58', l: '58mm' }, { v: 'A5', l: 'A5' }], s.receiptSize) + f('payMethods') + '</div><p class="small muted">{days} = ' + t('returnDays') + '</p></div>' +
     '<div class="card"><h3>📋 ' + t('setRules') + '</h3><div class="grid g2">' + f('expiryAlertDays') + f('returnDays', 'number') + f('vatPercent', 'number') + f('sellerMaxDiscountPct', 'number') + yn('allowExpiredSale') + yn('staffStockEntry') + '</div></div>' +
+    '<div class="card"><h3>⏰ ' + t('setHours') + '</h3><p class="small muted">' + t('hoursHelp') + '</p><div class="grid g3">' + yn('staffHours') + f('staffStart', 'time') + f('staffEnd', 'time') + '</div></div>' +
     '<div class="card"><h3>📧 ' + t('setEmail') + '</h3><p class="small muted">' + t('emailHelp') + '</p><div class="grid g3">' + yn('dailyEmail') + f('reportEmail', 'email') +
     selectField('set_reportHour', t('reportHour'), Array.apply(null, Array(24)).map(function (_, h) { return { v: String(h), l: (h < 10 ? '0' : '') + h + ':00' }; }), s.reportHour) + '</div>' +
     '<div class="row" style="margin-top:12px"><button class="btn b" onclick="sendTestEmail()">✉️ ' + t('sendTest') + '</button></div></div>' +
