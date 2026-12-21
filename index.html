@@ -108,6 +108,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:#f3fbf7}
 .login{width:100%;max-width:400px;background:#fff;border-radius:24px;padding:30px;box-shadow:0 20px 50px rgba(6,78,59,.12)}
 .login h2{margin-bottom:4px}.login .f{margin-top:14px}
 /* POS */
+.posbar,.co-head,.mres{display:none}
 .pos{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:16px;align-items:start}
 .searchbar{display:flex;gap:10px;align-items:center;background:#fff;border-radius:18px;padding:10px;box-shadow:var(--sh);margin-bottom:14px}
 .searchbar input{border:0;background:#f4f8f6;font-size:16px;padding:13px 16px}
@@ -199,6 +200,38 @@ tr.click{cursor:pointer}tr.click:hover td{background:#f3fbf7}
   .stat{padding-left:64px}.stat .ic{width:40px;height:40px;font-size:19px}.stat .v{font-size:19px}
   .hero .big{font-size:26px}
 }
+@media (max-width:980px){
+  .pos{padding-bottom:84px}
+  .pos .searchbar{position:sticky;top:64px;z-index:15;margin-bottom:10px;box-shadow:0 8px 20px rgba(6,78,59,.12)}
+  .pos .res{display:none}
+  .mres{display:block}
+  .mres .mi{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:10px 12px;margin-bottom:8px;box-shadow:var(--sh);border:1.5px solid transparent;transition:background .3s,border-color .3s}
+  .mres .mi.dis{opacity:.5}
+  .mres .mi.flash{background:#d1fae5;border-color:#34d399}
+  .mres .mi .f{min-width:0}
+  .mres .mi .nm{font-weight:700;font-size:15px;line-height:1.25}
+  .mres .mi .sub{font-size:12.5px;color:var(--mut);margin-top:2px}
+  .mres .mi .pr{font-weight:700;color:var(--g2)}
+  .mres .mi .add{flex:none;border:0;border-radius:14px;min-width:48px;height:48px;font-size:22px;font-weight:700;color:#fff;background:linear-gradient(135deg,#10b981,#0f766e);box-shadow:0 6px 14px rgba(16,185,129,.35);cursor:pointer}
+  .mres .mi .add.st{font-size:12px;min-width:54px;background:linear-gradient(135deg,#f59e0b,#d97706);box-shadow:0 6px 14px rgba(245,158,11,.3)}
+  .mres .hint{text-align:center;padding:34px 16px;color:var(--mut)}
+  .mres .hint .e{font-size:46px;margin-bottom:6px}
+  .pos .cartbox{display:none}
+  .pos.co .cartbox{display:block;position:fixed;inset:0;z-index:60;background:#eef4f1;overflow-y:auto;padding:0 12px calc(24px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+  .pos.co .co-head{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:2;margin:0 -12px 12px;padding:12px;background:linear-gradient(135deg,#065f46,#0f766e);color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+  .co-head b{flex:1;font-size:18px}
+  .co-head button{border:0;border-radius:12px;background:rgba(255,255,255,.18);color:#fff;font:inherit;font-weight:700;padding:9px 12px;cursor:pointer}
+  .posbar{display:flex;align-items:center;gap:10px;position:fixed;left:10px;right:10px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:40;padding:10px 10px 10px 16px;border-radius:20px;background:linear-gradient(135deg,#064e3b,#0f766e);color:#fff;box-shadow:0 12px 30px rgba(6,78,59,.4);cursor:pointer}
+  .posbar.empty{background:#fff;color:var(--mut);box-shadow:var(--sh);cursor:default}
+  .posbar .ic{position:relative;font-size:24px}
+  .posbar .ic span{position:absolute;top:-8px;right:-10px;background:#f43f5e;color:#fff;font-size:11px;font-weight:700;border-radius:99px;min-width:19px;height:19px;line-height:19px;text-align:center;padding:0 4px}
+  .posbar .tx{flex:1;line-height:1.2}.posbar .tx small{display:block;font-size:12px;opacity:.85}.posbar .tx b{font-size:19px}
+  .posbar .go{border:0;border-radius:14px;background:#fff;color:#065f46;font:inherit;font-weight:800;padding:11px 14px;cursor:pointer}
+  .posbar.bump{animation:pop .3s}
+  body.co-open .bnav,body.co-open .posbar{display:none}
+  #toast{top:72px;bottom:auto;width:calc(100% - 24px)}#toast div{max-width:100%}
+  body.co-open{overflow:hidden}
+}
 @media (max-width:520px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.res{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.res .it{padding:11px}.chip .nmx{display:none}}
 @media print{
   body>*:not(#printArea){display:none!important}
@@ -242,6 +275,7 @@ bn: {
   appTitle:'স্টক ও বিক্রয় ব্যবস্থাপনা', login:'লগইন', logout:'লগআউট', username:'ইউজারনেম', password:'পাসওয়ার্ড', name:'নাম',
   firstSetup:'প্রথমবার সেটআপ: অ্যাডমিন অ্যাকাউন্ট তৈরি করুন', createAdmin:'অ্যাডমিন তৈরি করুন', confirmPassword:'পাসওয়ার্ড আবার দিন',
   pwMismatch:'দুই পাসওয়ার্ড মিলছে না', changePassword:'পাসওয়ার্ড পরিবর্তন', oldPassword:'পুরনো পাসওয়ার্ড', newPassword:'নতুন পাসওয়ার্ড',
+  checkout:'চেকআউট', addMore:'← ওষুধ যোগ', itemsWord:'টি আইটেম', cartEmptyBar:'কার্ট খালি · ওষুধ খুঁজে + চাপুন', posHint:'ওষুধের নাম লিখুন বা 📷 চেপে বারকোড স্ক্যান করুন', added:'যোগ হয়েছে', moreResults:'আরও {0}টি আছে, নাম আরেকটু লিখুন',
   version:'সংস্করণ', about:'সম্পর্কে', developedBy:'ডিজাইন ও ডেভেলপ করেছেন', allRights:'সর্বস্বত্ব সংরক্ষিত', ok:'ঠিক আছে',
   gMorning:'শুভ সকাল', gNoon:'শুভ দুপুর', gAfternoon:'শুভ বিকাল', gEvening:'শুভ সন্ধ্যা', gNight:'শুভ রাত্রি',
   count:'স্টক মিলানো', countS:'মিলানো', countHelp:'তাকের ওষুধ গুনে ঘরে সংখ্যা লিখুন, তারপর Enter চাপুন। মিলে গেলে সবুজ, না মিললে লাল গরমিল দেখাবে।',
@@ -319,6 +353,7 @@ en: {
   appTitle:'Stock & Sales Management', login:'Login', logout:'Logout', username:'Username', password:'Password', name:'Name',
   firstSetup:'First-time setup: create the Admin account', createAdmin:'Create Admin', confirmPassword:'Confirm password',
   pwMismatch:'Passwords do not match', changePassword:'Change password', oldPassword:'Old password', newPassword:'New password',
+  checkout:'Checkout', addMore:'← Add items', itemsWord:' items', cartEmptyBar:'Cart empty · search and tap +', posHint:'Type a medicine name or tap 📷 to scan a barcode', added:'Added', moreResults:'{0} more, type a bit more',
   version:'Version', about:'About', developedBy:'Designed & developed by', allRights:'All rights reserved', ok:'OK',
   gMorning:'Good morning', gNoon:'Good noon', gAfternoon:'Good afternoon', gEvening:'Good evening', gNight:'Good night',
   count:'Stock Count', countS:'Count', countHelp:'Count the medicine on the shelf, type the number and press Enter. Green = matched, red = mismatch.',
@@ -704,8 +739,8 @@ function pPOS() {
   var methods = String(st.settings.payMethods || 'Cash').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
   if (methods.indexOf(st.pos.method) < 0) st.pos.method = methods[0];
   $('main').innerHTML = '<div class="pos"><div><div class="searchbar"><div class="f" style="flex:1"><input id="q" placeholder="🔍  ' + t('searchMed') + '" autocomplete="off" oninput="posSearch()" onkeydown="posKey(event)"></div>' +
-    '<button class="btn b lg" onclick="scanBarcode(posScanned)">📷 <span class="hide-m">' + t('scan') + '</span></button></div><div class="res" id="res"></div></div>' +
-    '<div class="cartbox"><div class="card"><div class="row"><h3 class="f" style="margin:0">🛒 ' + t('cart') + ' <span class="badge b-grn" id="cartCount"></span></h3><button class="btn sm o" onclick="clearCart()">🗑 ' + t('clear') + '</button></div><div id="cartBox"></div></div>' +
+    '<button class="btn b lg" onclick="scanBarcode(posScanned)">📷 <span class="hide-m">' + t('scan') + '</span></button></div><div class="res" id="res"></div><div class="mres" id="mres"></div></div>' +
+    '<div class="cartbox" id="cartSheet"><div class="co-head"><button onclick="posSheet(false)">' + t('addMore') + '</button><b>🧾 ' + t('checkout') + '</b></div><div class="card"><div class="row"><h3 class="f" style="margin:0">🛒 ' + t('cart') + ' <span class="badge b-grn" id="cartCount"></span></h3><button class="btn sm o" onclick="clearCart()">🗑 ' + t('clear') + '</button></div><div id="cartBox"></div></div>' +
     '<div class="card"><div class="grid g2">' + field('pPatient', '🧑 ' + t('patient'), st.pos.Patient, 'text', 'oninput="st.pos.Patient=this.value"') + field('pPhone', '📞 ' + t('phone'), st.pos.Phone, 'tel', 'oninput="st.pos.Phone=this.value"') +
     field('pPid', '🆔 ' + t('patientId'), st.pos.PatientID, 'text', 'oninput="st.pos.PatientID=this.value"') + field('pDoctor', '🩺 ' + t('doctor'), st.pos.Doctor, 'text', 'oninput="st.pos.Doctor=this.value"') + '</div></div>' +
     '<div class="card"><div class="row"><div class="f"><label>🏷 ' + t('discount') + '</label><input id="pDisc" type="number" min="0" step="any" value="' + esc(st.pos.Discount || '') + '" oninput="st.pos.Discount=this.value;posTotals()"></div>' +
@@ -715,11 +750,40 @@ function pPOS() {
     '<div class="grid g2" style="margin-top:10px"><div id="refBox" style="' + (st.pos.method === 'Cash' ? 'display:none' : '') + '">' + field('pRef', t('payRef'), st.pos.PayRef, 'text', 'oninput="st.pos.PayRef=this.value"') + '</div>' +
     '<div>' + field('pRecv', '💵 ' + t('received'), st.pos.Received, 'number', 'min="0" step="any" oninput="st.pos.Received=this.value;posTotals()"') + '</div></div>' +
     '<div class="totbox" id="totBox"></div>' +
-    '<button class="btn p lg" style="width:100%;margin-top:12px;font-size:18px;padding:15px" id="sellBtn" onclick="checkout()">✔ ' + t('completeSale') + '</button></div></div></div>';
+    '<button class="btn p lg" style="width:100%;margin-top:12px;font-size:18px;padding:15px" id="sellBtn" onclick="checkout()">✔ ' + t('completeSale') + '</button></div></div>' +
+    '<div class="posbar" id="posBar" onclick="if(st.cart.length)posSheet(true)"></div></div>';
   posSearch(); renderCart();
-  if (window.innerWidth > 900) $('q').focus();
+  if (st.pos.sheet) posSheet(true, true); else document.body.classList.remove('co-open');
+  if (window.innerWidth > 980) $('q').focus();
 }
-function pPOSpay() { var y = window.scrollY; pPOS(); window.scrollTo(0, y); }
+function pPOSpay() { var y = window.scrollY, sh = $('cartSheet'), sy = sh ? sh.scrollTop : 0; pPOS(); window.scrollTo(0, y); if ($('cartSheet')) $('cartSheet').scrollTop = sy; }
+function isMob() { return window.innerWidth <= 980; }
+function posSheet(open, keep) {
+  st.pos.sheet = !!open;
+  var p = document.querySelector('.pos'); if (p) p.classList.toggle('co', !!open);
+  document.body.classList.toggle('co-open', !!open && isMob());
+  if (open && !keep) { var sh = $('cartSheet'); if (sh) sh.scrollTop = 0; if (isMob()) try { history.pushState({ sheet: 1 }, ''); } catch (e) {} }
+  if (!open && history.state && history.state.sheet) try { history.back(); } catch (e) {}
+}
+window.addEventListener('popstate', function () { if (st.pos && st.pos.sheet) { st.pos.sheet = false; var p = document.querySelector('.pos'); if (p) p.classList.remove('co'); document.body.classList.remove('co-open'); } });
+function posBar(bump) {
+  var b = $('posBar'); if (!b) return;
+  var n = st.cart.reduce(function (a, l) { return a + l.qty; }, 0);
+  if (!st.cart.length) { b.className = 'posbar empty'; b.innerHTML = '<span class="ic">🛒</span><div class="tx small">' + t('cartEmptyBar') + '</div>'; return; }
+  b.className = 'posbar';
+  b.innerHTML = '<span class="ic">🛒<span>' + n + '</span></span><div class="tx"><small>' + st.cart.length + t('itemsWord') + '</small><b>' + money(posCalc().total) + '</b></div><button class="go">' + t('checkout') + ' →</button>';
+  if (bump) { void b.offsetWidth; b.classList.add('bump'); }
+}
+function posAdd(id, unit, el) {
+  var before = JSON.stringify(st.cart);
+  addToCart(id, unit);
+  if (JSON.stringify(st.cart) === before) return;
+  if (isMob()) {
+    var m = medById(id); toast('✓ ' + t('added') + ': ' + medLabel(m), 'ok'); var tl = $('toast').lastChild; if (tl) setTimeout(function () { tl.remove(); }, 1600);
+    if (el) { var row = el.closest('.mi'); if (row) { row.classList.add('flash'); setTimeout(function () { row.classList.remove('flash'); }, 600); } }
+    var q = $('q'); if (q && q.value) { setTimeout(function () { q.value = ''; posSearch(); }, 350); }
+  }
+}
 function posMatches(q) {
   q = q.trim().toLowerCase();
   var list = st.meds.filter(function (m) { return m.Active !== 'no'; });
@@ -732,9 +796,19 @@ function posMatches(q) {
 }
 var CAT_COLORS = { 'Eye Drop': 'b-blu', 'Eye Ointment': 'b-grn', 'Eye Gel': 'b-grn', 'Tablet': 'b-yel', 'Capsule': 'b-org', 'Injection': 'b-red' };
 function posSearch() {
-  var list = posMatches(val('q'));
+  var q0 = val('q').trim(), list = posMatches(q0);
+  var mr = $('mres');
+  if (mr) {
+    if (!q0) mr.innerHTML = '<div class="hint"><div class="e">🔎</div>' + t('posHint') + '</div>';
+    else if (!list.length) mr.innerHTML = '<div class="hint"><div class="e">🤷</div>' + t('nothing') + '</div>';
+    else mr.innerHTML = list.slice(0, 15).map(function (m) {
+      var ok = m.sellable > 0;
+      return '<div class="mi' + (ok ? '' : ' dis') + '"><div class="f"><div class="nm">' + esc(medLabel(m)) + '</div><div class="sub"><span class="pr">' + money(m.SalePrice) + '</span>' + (m.PcsPerStrip ? ' · ' + fmt(m.StripPrice) + '/' + t('strip') : '') + ' · ' + (ok ? '📦 ' + stockText(m) : '<span class="red">' + t('noStock') + '</span>') + (m.Rack ? ' · 📍' + esc(m.Rack) : '') + ' ' + expBadge(m.nearestDays) + '</div></div>' +
+        (ok && m.PcsPerStrip ? '<button class="add st" onclick="posAdd(\'' + m.ID + '\',\'strip\',this)">+' + t('strip') + '</button>' : '') + (ok ? '<button class="add" onclick="posAdd(\'' + m.ID + '\',\'pcs\',this)">+</button>' : '') + '</div>';
+    }).join('') + (list.length > 15 ? '<div class="hint small" style="padding:8px">' + t('moreResults', [list.length - 15]) + '</div>' : '');
+  }
   $('res').innerHTML = list.length ? list.map(function (m) {
-    return '<div class="it' + (m.sellable > 0 ? '' : ' dis') + '" onclick="addToCart(\'' + m.ID + '\')"><span class="cat badge ' + (CAT_COLORS[m.Category] || 'b-gry') + '">' + esc(cat(m.Category)) + '</span>' +
+    return '<div class="it' + (m.sellable > 0 ? '' : ' dis') + '" onclick="posAdd(\'' + m.ID + '\')"><span class="cat badge ' + (CAT_COLORS[m.Category] || 'b-gry') + '">' + esc(cat(m.Category)) + '</span>' +
       '<div class="nm" style="padding-right:70px">' + esc(m.Name) + '</div><div class="small muted">' + esc([m.Strength, m.Generic].filter(Boolean).join(' · ')) + '</div>' +
       '<div class="small muted">' + esc(m.Company || '') + (m.Rack ? ' · 📍' + esc(m.Rack) : '') + '</div>' +
       '<div class="row" style="justify-content:space-between;margin-top:auto"><span class="pr">' + money(m.SalePrice) + (m.PcsPerStrip ? '<span class="small muted" style="font-weight:500"> · ' + fmt(m.StripPrice) + '/' + t('strip') + '</span>' : '') + '</span></div>' +
@@ -752,7 +826,7 @@ function posKey(e) {
 function posScanned(code) {
   var m = st.meds.filter(function (x) { return x.Barcode === code; })[0];
   if (!m) { toast(t('notFoundBarcode', [code]), 'err'); return; }
-  addToCart(m.ID);
+  posAdd(m.ID);
 }
 function pcsInCart(id, except) {
   return st.cart.reduce(function (a, l, i) { if (l.id !== id || i === except) return a; var m = medById(id); return a + l.qty * (l.unit === 'strip' ? m.PcsPerStrip : 1); }, 0);
@@ -786,7 +860,7 @@ function linePrice(l) { var m = medById(l.id); return l.unit === 'strip' ? m.Str
 function renderCart() {
   var b = $('cartBox'); if (!b) return;
   var cc = $('cartCount'); if (cc) cc.textContent = st.cart.length ? st.cart.length : '';
-  if (!st.cart.length) { b.innerHTML = '<div class="empty"><div class="e">🛒</div>' + t('emptyCart') + '</div>'; posTotals(); return; }
+  if (!st.cart.length) { b.innerHTML = '<div class="empty"><div class="e">🛒</div>' + t('emptyCart') + '</div>'; posTotals(); posBar(); if (st.pos.sheet && isMob()) posSheet(false); return; }
   b.innerHTML = st.cart.map(function (l, i) {
     var m = medById(l.id), p = linePrice(l);
     return '<div class="cart-l"><div class="row"><div class="f bold">' + esc(medLabel(m)) + '</div><button class="btn sm" style="background:#ffe4e6;color:#be123c" onclick="rmLine(' + i + ')">✕</button></div>' +
@@ -794,7 +868,7 @@ function renderCart() {
       (m.PcsPerStrip > 0 ? '<select style="width:auto" onchange="setUnit(' + i + ',this.value)"><option value="pcs"' + (l.unit === 'pcs' ? ' selected' : '') + '>' + unitT(m.Unit) + '</option><option value="strip"' + (l.unit === 'strip' ? ' selected' : '') + '>' + t('strip') + ' (' + m.PcsPerStrip + ')</option></select>' : '<span class="muted">' + unitT(m.Unit) + '</span>') +
       '<div class="f"></div><span class="muted small">× ' + fmt(p) + '</span><span class="bold" style="font-size:16px;color:var(--g3)">' + money(l.qty * p) + '</span></div></div>';
   }).join('');
-  posTotals();
+  posTotals(); posBar(true);
 }
 function posCalc() {
   var sub = n2(st.cart.reduce(function (a, l) { return a + l.qty * linePrice(l); }, 0));
@@ -807,6 +881,7 @@ function posCalc() {
   return { sub: sub, disc: d, vat: vat, total: total, recv: recv, change: n2(Math.max(recv - total, 0)), due: n2(Math.max(total - recv, 0)), needApproval: needApproval };
 }
 function posTotals() {
+  posBar();
   var c = posCalc(), b = $('totBox'); if (!b) return;
   var row = function (l, v, cls) { return '<div class="tot ' + (cls || '') + '"><span>' + l + '</span><span>' + v + '</span></div>'; };
   b.innerHTML = row(t('subtotal'), money(c.sub)) + (c.disc ? row(t('discount'), '− ' + money(c.disc)) : '') + (c.vat ? row(t('vat') + ' (' + st.settings.vatPercent + '%)', money(c.vat)) : '') +
