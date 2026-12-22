@@ -31,14 +31,35 @@ label{display:block;font-size:12.5px;color:var(--mut);margin:0 0 4px;font-weight
 .btn.p{background:var(--grad);color:#fff;box-shadow:0 6px 16px rgba(13,148,136,.28)}
 .side a .cnt,.bnav a .cnt{margin-left:auto;background:#e11d48;color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;font-weight:700}.bnav a .cnt{position:absolute;top:2px;right:18%;margin:0}.bnav a{position:relative}
 .balmask{letter-spacing:3px}.balbtn{background:rgba(255,255,255,.22);color:#fff;border:1px solid rgba(255,255,255,.5);vertical-align:middle;font-size:13px}
+.otpbox{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:14px;padding:12px;margin-bottom:6px}.otpin{font-size:28px!important;letter-spacing:14px;text-align:center;font-weight:700}
+.ordiv{text-align:center;margin:10px 0;position:relative;color:#94a3b8;font-size:13px}.ordiv:before{content:'';position:absolute;left:0;right:0;top:50%;border-top:1px dashed #cbd5e1}.ordiv span{position:relative;background:#fff;padding:0 10px}
+.lockcard{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#0f172a,#1e293b);color:#e2e8f0;border-radius:22px;padding:18px 20px;margin-bottom:16px;box-shadow:var(--sh)}.lockcard .e{font-size:34px}.lockcard b{color:#fff;font-size:17px}
+.mask{letter-spacing:3px;color:#94a3b8}
+.otpgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}.otpgrid div{border:2px dashed #a7f3d0;border-radius:12px;padding:10px 4px;text-align:center;font-size:22px;font-weight:800;letter-spacing:3px;background:#f0fdf4}.otpgrid div.used{opacity:.4;text-decoration:line-through;background:#f1f5f9;border-color:#cbd5e1}.otpgrid div.cancelled{opacity:.3}
+@media(max-width:600px){.otpgrid{grid-template-columns:repeat(3,1fr)}}
+.tl{position:relative;padding-left:4px}.tl .ev{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--bd);align-items:flex-start}.tl .ev:last-child{border-bottom:0}
+.tl .ic{flex:none;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;background:#ecfdf5}.tl .ic.bad{background:#fee2e2}.tl .ic.key{background:#fef3c7}.tl .ic.out{background:#e0e7ff}
+.tl .tx{flex:1;min-width:0;font-size:14px}.tl .tx .d{font-size:12px;color:var(--mut);word-break:break-word}.tl .tm{font-size:12px;color:var(--mut);white-space:nowrap}
+.aud-stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.aud-stats span{background:#f1f5f9;border-radius:999px;padding:4px 10px;font-size:12.5px}
+.expg{display:grid;gap:6px;margin:4px 0 8px}.expg.mon{grid-template-columns:repeat(6,1fr)}.expg.yr{grid-template-columns:repeat(6,1fr)}
+.expg button{border:1px solid var(--bd);background:#fff;border-radius:10px;padding:9px 2px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;line-height:1.1}.expg button small{display:block;font-size:10px;font-weight:400;color:#94a3b8}
+.expg button.on{background:var(--g3);border-color:var(--g3);color:#fff}.expg button.on small{color:#d1fae5}
+.expshow{padding:8px 12px;border-radius:10px;background:#fff7ed;margin-bottom:8px}.expshow.ok{background:#ecfdf5}
+@media(max-width:420px){.expg.mon{grid-template-columns:repeat(4,1fr)}.expg.yr{grid-template-columns:repeat(3,1fr)}}
+.cobox{position:relative}.colist{display:none;position:absolute;left:0;right:0;top:100%;z-index:60;background:#fff;border:1px solid var(--bd);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.15);max-height:260px;overflow:auto;margin-top:4px}
+.cog{padding:6px 12px;font-size:12px;font-weight:700;color:#64748b;background:#f8fafc;position:sticky;top:0}.coi{padding:10px 12px;cursor:pointer;border-top:1px solid #f1f5f9}.coi:hover{background:#ecfdf5}
 .ventry{border-left:4px solid #fbbf24}
 .btn.r{background:linear-gradient(135deg,#fb7185,#e11d48);color:#fff}
 .btn.o{background:#fff;border:1.5px solid var(--bd)}
 .btn.b{background:linear-gradient(135deg,#3b82f6,#4f46e5);color:#fff;box-shadow:0 6px 16px rgba(59,130,246,.28)}
 .btn.sm{padding:6px 11px;font-size:13px;border-radius:10px}.btn.lg{padding:13px 20px;font-size:17px;border-radius:14px}
 .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
-#pbar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--lime),#10b981,#0ea5e9);z-index:300;transition:width .3s ease,opacity .3s;opacity:0}
-#pbar.on{opacity:1;width:70%;transition:width 8s cubic-bezier(.1,.7,.2,1)}
+#pbar{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.8);z-index:300;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+#pbar.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#pbar .spin{position:relative;width:74px;height:74px;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 10px 40px rgba(6,78,59,.35);display:flex;align-items:center;justify-content:center}
+#pbar .spin i{position:absolute;inset:7px;border-radius:50%;border:5px solid #d1fae5;border-top-color:#059669;border-right-color:#10b981;animation:spin .8s linear infinite}
+#pbar .spin span{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
 /* layout */
 .layout{display:flex;min-height:100vh}
 .side{width:248px;flex-shrink:0;background:linear-gradient(180deg,#064e3b 0%,#0b6e4f 60%,#0d7a5a 100%);color:#d1fae5;padding:16px 12px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column}
@@ -176,6 +197,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:#f3fbf7}
 .auth .credit{position:absolute;left:0;right:0;bottom:8px;padding:0}
 .auth .art .credit{color:#d1fae5}
 .pcredit{text-align:center;font-size:8px;color:#555;margin-top:3mm;border-top:1px dashed #999;padding-top:1mm}
+.pcredit.big{display:flex;justify-content:space-between;font-size:9.5px;border-top:1px solid #ccc;padding-top:2mm;margin-top:6mm;color:#666}.pcredit.big b{color:#0f766e}
 .qs-big{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;padding:26px 10px;border:0;border-radius:22px;background:linear-gradient(135deg,#10b981,#0f766e);color:#fff;font:inherit;font-size:22px;font-weight:700;cursor:pointer;box-shadow:0 10px 24px rgba(16,185,129,.35)}
 .qs-big .i{font-size:44px;line-height:1}
 .qs-head{display:flex;gap:10px;align-items:center;padding:12px;border-radius:14px;background:#ecfdf5;margin-bottom:12px}
@@ -195,7 +217,11 @@ tr.click{cursor:pointer}tr.click:hover td{background:#f3fbf7}
   .pos{grid-template-columns:minmax(0,1fr)}.cartbox{position:static}
   .res{max-height:none;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
   .g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .main{padding:12px 12px 90px}
+  .main{padding:12px 12px 8px}
+  .wrap>.credit{padding:14px 10px calc(92px + env(safe-area-inset-bottom));font-size:12.5px}
+  .side{height:100vh;height:100dvh}
+  .side .foot{margin-top:18px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+  .side .credit-side{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:8px 10px;font-size:12px;opacity:1}
   .hide-m{display:none}
   .auth{grid-template-columns:1fr}.auth .art{padding:28px 24px}.auth .art h1{font-size:26px}.auth .art ul{display:none}
   .bnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
@@ -258,7 +284,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:#f3fbf7}
 <div id="app"></div>
 <div id="modal"></div>
 <div id="toast"></div>
-<div id="pbar"></div><div class="loading" id="loading"></div>
+<div id="pbar"><div class="spin"><i></i><span>⏳</span></div></div><div class="loading" id="loading"></div>
 <div id="printArea"></div>
 <input type="file" id="camFile" accept="image/*" style="display:none">
 
@@ -287,7 +313,13 @@ bn: {
   checkout:'চেকআউট', addMore:'← ওষুধ যোগ', itemsWord:'টি আইটেম', cartEmptyBar:'কার্ট খালি · ওষুধ খুঁজে + চাপুন', posHint:'ওষুধের নাম লিখুন বা 📷 চেপে বারকোড স্ক্যান করুন', added:'যোগ হয়েছে', moreResults:'আরও {0}টি আছে, নাম আরেকটু লিখুন',
   version:'সংস্করণ', about:'সম্পর্কে', developedBy:'ডিজাইন ও ডেভেলপ করেছেন', allRights:'সর্বস্বত্ব সংরক্ষিত', ok:'ঠিক আছে',
   gMorning:'শুভ সকাল', gNoon:'শুভ দুপুর', gAfternoon:'শুভ বিকাল', gEvening:'শুভ সন্ধ্যা', gNight:'শুভ রাত্রি',
- verify:'এন্ট্রি যাচাই', verifyS:'যাচাই', myEntries:'আমার এন্ট্রি', verifyHelp:'কর্মচারীরা যা স্টক বা নতুন ওষুধ এন্ট্রি করেছে, সেগুলো এখানে আসে। ✔ ওকে দিলে তবেই মূল স্টকে যোগ হবে।', myEntriesHelp:'আপনার এন্ট্রিগুলো যাচাইয়ের পরে মূল স্টকে যোগ হয়। এখানে অবস্থা দেখতে পাবেন।', stPending:'অপেক্ষমাণ', stApproved:'যাচাই হয়েছে', stRejected:'বাতিল', verAll:'সব এন্ট্রি', verWho:'কে কত এন্ট্রি করলো', allUsers:'সব ইউজার', noPending:'যাচাইয়ের জন্য কিছু বাকি নেই', verOk:'ঠিক আছে, স্টকে যোগ', verEditOk:'সংশোধন করে ওকে', verNo:'বাতিল করুন', verReason:'বাতিলের কারণ', verAdded:'স্টকে যোগ হয়েছে', verEntries:'মোট এন্ট্রি', verNewMeds:'নতুন ওষুধ', verQty:'মোট পরিমাণ', pendingBanner:'{0}টি এন্ট্রি যাচাইয়ের অপেক্ষায়', pendingHelp:'যাচাই করে ওকে দিলে মূল স্টকে যোগ হবে', verifyNow:'যাচাই করুন', qsSentVerify:'যাচাইয়ের জন্য পাঠানো হয়েছে', verifierQ:'এন্ট্রি যাচাইকারী?', verifierS:'যাচাইকারী', verifyEntries:'কর্মচারীদের স্টক এন্ট্রি যাচাই করে স্টকে যোগ হবে?', hideStaffBalance:'কর্মচারীদের আজকের বিক্রয়ের টাকা লুকানো থাকবে?', balShow:'দেখুন', balHide:'লুকান', popularCo:'জনপ্রিয় কোম্পানি', usedCo:'আগে ব্যবহৃত', allCo:'সব কোম্পানি (A-Z)', otherCo:'অন্য কোম্পানি (নিজে লিখুন)', typeCo:'কোম্পানির নাম লিখুন',
+ verify:'এন্ট্রি যাচাই', verifyS:'যাচাই', myEntries:'আমার এন্ট্রি', verifyHelp:'কর্মচারীরা যা স্টক বা নতুন ওষুধ এন্ট্রি করেছে, সেগুলো এখানে আসে। ✔ ওকে দিলে তবেই মূল স্টকে যোগ হবে।', myEntriesHelp:'আপনার এন্ট্রিগুলো যাচাইয়ের পরে মূল স্টকে যোগ হয়। এখানে অবস্থা দেখতে পাবেন।', stPending:'অপেক্ষমাণ', stApproved:'যাচাই হয়েছে', stRejected:'বাতিল', verAll:'সব এন্ট্রি', verWho:'কে কত এন্ট্রি করলো', allUsers:'সব ইউজার', noPending:'যাচাইয়ের জন্য কিছু বাকি নেই', verOk:'ঠিক আছে, স্টকে যোগ', verEditOk:'সংশোধন করে ওকে', verNo:'বাতিল করুন', verReason:'বাতিলের কারণ', verAdded:'স্টকে যোগ হয়েছে', verEntries:'মোট এন্ট্রি', verNewMeds:'নতুন ওষুধ', verQty:'মোট পরিমাণ', pendingBanner:'{0}টি এন্ট্রি যাচাইয়ের অপেক্ষায়', pendingHelp:'যাচাই করে ওকে দিলে মূল স্টকে যোগ হবে', verifyNow:'যাচাই করুন', qsSentVerify:'যাচাইয়ের জন্য পাঠানো হয়েছে', verifierQ:'এন্ট্রি যাচাইকারী?', verifierS:'যাচাইকারী', verifyEntries:'কর্মচারীদের স্টক এন্ট্রি যাচাই করে স্টকে যোগ হবে?', hideStaffBalance:'কর্মচারীদের আজকের বিক্রয়ের টাকা লুকানো থাকবে?', balShow:'দেখুন', balHide:'লুকান', popularCo:'জনপ্রিয় কোম্পানি', usedCo:'আগে ব্যবহৃত', allCo:'সব কোম্পানি (A-Z)', newCo:'নতুন কোম্পানি হিসেবে রাখা হবে', typeCo:'কোম্পানির নাম লিখে খুঁজুন',
+ details:'বিস্তারিত', copy:'কপি', copied:'কপি হয়েছে', printedAt:'প্রিন্টের সময়', lastNDays:'শেষ {0} দিন', todayYesterday:'আজ + গতকাল', staffSalesDays:'কর্মচারীরা কত দিনের বিক্রয় দেখতে পারবে?', adminBalanceLock:'অ্যাডমিনের ড্যাশবোর্ডে টাকার হিসাব লুকানো থাকবে (পাসওয়ার্ড/পিন দিয়ে খুলবে)?', discountOtp:'ডিসকাউন্টের জন্য অ্যাডমিনের OTP কোড ব্যবহার করা যাবে?',
+  lockNow:'লক করুন', unlockedNote:'হিসাব খোলা আছে, {0} মিনিট পর নিজে থেকে লুকিয়ে যাবে', lockedChart:'বিক্রয়ের গ্রাফ লুকানো আছে', unlockTitle:'হিসাব দেখতে পিন বা পাসওয়ার্ড দিন', unlockHelp:'আপনার ৪-৬ সংখ্যার পিন অথবা লগইন পাসওয়ার্ড দিন। ২ মিনিট পর আবার লুকিয়ে যাবে।', pinOrPw:'পিন বা পাসওয়ার্ড', pinTitle:'ব্যালেন্স পিন', pinHelp:'ড্যাশবোর্ডের টাকার হিসাব দ্রুত খুলতে ৪-৬ সংখ্যার পিন সেট করুন। পিন মুছতে ঘর খালি রেখে সেভ করুন।', newPin:'নতুন পিন (৪-৬ সংখ্যা)',
+  audit:'অডিট', auditHelp:'কে কখন লগইন করলো, কে কখন কী পরিবর্তন করলো, সব এখানে থাকে। লাল চিহ্ন মানে চেষ্টা ব্যর্থ হয়েছে।', auditRecent:'সাম্প্রতিক কার্যকলাপ (অডিট)', seeAll:'সব দেখুন', audLogins:'আজ লগইন', audFails:'ব্যর্থ চেষ্টা', audActions:'মোট কাজ',
+  aud_LOGIN:'লগইন করেছেন', aud_LOGOUT:'লগআউট করেছেন', aud_LOGIN_FAIL:'লগইন ব্যর্থ', aud_OTP_FAIL:'ভুল OTP দিয়েছেন', aud_createSale:'বিক্রয় করেছেন', aud_returnSale:'ফেরত নিয়েছেন', aud_voidSale:'বিক্রয় বাতিল করেছেন', aud_receiveDue:'বাকি আদায়', aud_receiveDueByPhone:'বাকি আদায় (মোবাইল নং দিয়ে)', aud_saveMedicine:'ওষুধ যোগ/এডিট', aud_deleteMedicine:'ওষুধ মুছেছেন', aud_importMedicines:'ওষুধ ইমপোর্ট', aud_savePurchase:'ক্রয় এন্ট্রি', aud_quickStock:'স্ক্যান করে স্টক এন্ট্রি', aud_verifyEntry:'এন্ট্রি যাচাই', aud_adjustStock:'স্টক সমন্বয়', aud_updateBatch:'ব্যাচ এডিট', aud_saveCount:'স্টক গণনা', aud_finishCount:'স্টক মিলানো শেষ', aud_fixCountDiff:'গরমিল ঠিক করেছেন', aud_saveUser:'ইউজার যোগ/এডিট', aud_changePassword:'পাসওয়ার্ড পরিবর্তন', aud_setPin:'পিন পরিবর্তন', aud_saveSettings:'সেটিংস পরিবর্তন', aud_unlockBalance:'হিসাব খুলে দেখেছেন', aud_lockBalance:'হিসাব লক করেছেন', aud_generateOtps:'নতুন OTP তৈরি', aud_resetData:'সব ডাটা মুছেছেন', aud_loadSampleData:'টেস্ট ডাটা যোগ', aud_saveSupplier:'সাপ্লায়ার যোগ/এডিট', aud_saveSupplierPayment:'সাপ্লায়ারকে পেমেন্ট', aud_sendTestReport:'টেস্ট ইমেইল',
+  otpTitle:'ডিসকাউন্ট OTP কোড', otpAdminHelp:'১০টি ৪ সংখ্যার কোড তৈরি করে নিজের কাছে রাখুন। বাইরে থাকলে কর্মচারীকে ফোনে একটা কোড বলে দিন, ডিসকাউন্ট সাথে সাথে অনুমোদন হয়ে যাবে। প্রতিটি কোড একবারই চলে।', otpNew:'নতুন ১০টি কোড তৈরি', otpNone:'এখনো কোনো কোড তৈরি হয়নি', otpLeft:'{1}টির মধ্যে {0}টি কোড বাকি আছে', otpUsedList:'ব্যবহৃত কোড', otpReplace:'নতুন কোড তৈরি করলে আগের না-ব্যবহৃত কোডগুলো বাতিল হয়ে যাবে। চালিয়ে যাবেন?', otpOnce:'প্রতিটি কোড একবারই ব্যবহার করা যাবে', otpAsk:'অ্যাডমিনের দেওয়া ৪ সংখ্যার OTP', otpHelp:'অ্যাডমিন ফোনে যে কোড বলবেন সেটা লিখুন', orWord:'অথবা অ্যাডমিন নিজে লগইন দিন',
+  E_PRICE_REQUIRED:'বিক্রয় মূল্য (টাকা) দিতে হবে', E_COMPANY_REQUIRED:'কোম্পানির নাম দিতে হবে', E_BAD_PIN:'পিন ৪ থেকে ৬ সংখ্যার হতে হবে', E_BAD_OTP:'OTP কোড ভুল বা আগে ব্যবহার হয়েছে', E_OTP_LOCKED:'অনেকবার ভুল OTP দেওয়া হয়েছে, {0} মিনিট পর চেষ্টা করুন', E_OTP_DISABLED:'আজ অনেক ভুল OTP দেওয়া হয়েছে, নিরাপত্তার জন্য আজ OTP বন্ধ। অ্যাডমিন নতুন কোড তৈরি করলে আবার চলবে।', E_OTP_NOT_ALLOWED:'এখানে OTP চলবে না, অ্যাডমিনের পাসওয়ার্ড দিন',
   count:'স্টক মিলানো', countS:'মিলানো', countHelp:'তাকের ওষুধ গুনে ঘরে সংখ্যা লিখুন, তারপর Enter চাপুন। মিলে গেলে সবুজ, না মিললে লাল গরমিল দেখাবে।',
   sysQty:'সিস্টেমে', counted:'গোনা', matched:'মিলেছে', mismatch:'গরমিল', remaining:'বাকি', countedOf:'গোনা হয়েছে',
   countFinish:'আজকের স্টক মিলানো শেষ করুন', countDoneMsg:'আজকের স্টক মিলানো সম্পন্ন', countNotDone:'আজকের স্টক এখনো মিলানো হয়নি', countNow:'এখন মিলান',
@@ -296,7 +328,7 @@ bn: {
   countPast:'এটা আগের দিনের হিসাব (শুধু দেখার জন্য)', backToday:'আজকের পাতায় ফিরুন', countBy:'মিলিয়েছেন', printCount:'প্রিন্ট', allMatched:'সব মিলেছে',
   E_COUNT_EMPTY:'আগে অন্তত একটা ওষুধ গুনে সংখ্যা দিন', E_ALREADY_FIXED:'এটা আগেই ঠিক করা হয়েছে', E_NOTHING_TO_FIX:'কোনো গরমিল নেই', E_COUNT_NO_BATCH:'এই ওষুধের কোনো ব্যাচ নেই। স্টক এন্ট্রি থেকে মেয়াদসহ যোগ করুন', E_BAD_COUNT:'সঠিক সংখ্যা দিন',
   todayOnly:'শুধু আজকের', E_OLD_SALE:'পুরনো বিক্রয় দেখার অনুমতি নেই। অ্যাডমিনের সাথে যোগাযোগ করুন।',
-  qstock:'স্ক্যান করে স্টক এন্ট্রি', qstockS:'স্টক এন্ট্রি', qsScanBig:'বারকোড স্ক্যান করুন', qsOrSearch:'বারকোড নেই? নাম লিখে খুঁজুন', qsHelp:'বাক্সের বারকোড স্ক্যান করুন, তারপর পরিমাণ ও মেয়াদ দিন। নতুন ওষুধ হলে নাম চাইবে।', qsNew:'নতুন ওষুধ', qsFound:'পাওয়া গেছে', qsNowStock:'এখন স্টকে', qsQty:'কয়টা আছে?', qsExpM:'মেয়াদ: মাস', qsExpY:'মেয়াদ: বছর', qsPick:'বাছাই করুন', qsBuy:'ক্রয় মূল্য (জানা থাকলে)', qsSaveNext:'সেভ করে পরেরটা স্ক্যান', qsSaveOnly:'শুধু সেভ', qsSaved:'স্টকে যোগ হয়েছে', qsToday:'এই ফোন থেকে আজকের এন্ট্রি', qsNeedName:'ওষুধের নাম লিখুন', qsNeedQty:'পরিমাণ লিখুন', qsNeedExp:'মেয়াদের মাস ও বছর বাছাই করুন', qsType:'ধরন', qsSize:'সাইজ / শক্তি (যেমন 5ml, 500mg)', qsPerStrip:'এক পাতায় কয়টা', qsNoBarcode:'বারকোড ছাড়া', qsCancel:'বাতিল', staffStockEntry:'বিক্রেতারা স্ক্যান করে স্টক এন্ট্রি করতে পারবে?',
+  qstock:'স্ক্যান করে স্টক এন্ট্রি', qstockS:'স্টক এন্ট্রি', qsScanBig:'বারকোড স্ক্যান করুন', qsOrSearch:'বারকোড নেই? নাম লিখে খুঁজুন', qsHelp:'বাক্সের বারকোড স্ক্যান করুন, তারপর পরিমাণ ও মেয়াদ দিন। নতুন ওষুধ হলে নাম চাইবে।', qsNew:'নতুন ওষুধ', qsFound:'পাওয়া গেছে', qsNowStock:'এখন স্টকে', qsQty:'কয়টা আছে?', qsExpM:'মেয়াদ: মাস', qsExpY:'মেয়াদ: বছর', qsPick:'বাছাই করুন', qsBuy:'ক্রয় মূল্য (জানা থাকলে)', qsSaveNext:'সেভ করে পরেরটা স্ক্যান', qsSaveOnly:'সেভ করুন', qsExpHint:'ওষুধের গায়ে যেমন লেখা: JAN, FEB, MAR…', needPrice:'বিক্রয় মূল্য (টাকা) দিতে হবে', needCompany:'কোম্পানি বাছাই করুন বা লিখুন', qsSaved:'স্টকে যোগ হয়েছে', qsToday:'এই ফোন থেকে আজকের এন্ট্রি', qsNeedName:'ওষুধের নাম লিখুন', qsNeedQty:'পরিমাণ লিখুন', qsNeedExp:'মেয়াদের মাস ও বছর বাছাই করুন', qsType:'ধরন', qsSize:'সাইজ / শক্তি (যেমন 5ml, 500mg)', qsPerStrip:'এক পাতায় কয়টা', qsNoBarcode:'বারকোড ছাড়া', qsCancel:'বাতিল', staffStockEntry:'বিক্রেতারা স্ক্যান করে স্টক এন্ট্রি করতে পারবে?',
   dash:'ড্যাশবোর্ড', pos:'বিক্রয় (POS)', stock:'ওষুধ ও স্টক', purchase:'ক্রয় / স্টক এন্ট্রি', sales:'বিক্রয় তালিকা', due:'রোগীর বাকি',
   suppliers:'সাপ্লায়ার', reports:'রিপোর্ট', users:'ইউজার', settings:'সেটিংস',
   admin:'অ্যাডমিন', seller:'বিক্রেতা', viewer:'ভিউয়ার', role:'ভূমিকা',
@@ -371,7 +403,13 @@ en: {
   checkout:'Checkout', addMore:'← Add items', itemsWord:' items', cartEmptyBar:'Cart empty · search and tap +', posHint:'Type a medicine name or tap 📷 to scan a barcode', added:'Added', moreResults:'{0} more, type a bit more',
   version:'Version', about:'About', developedBy:'Designed & developed by', allRights:'All rights reserved', ok:'OK',
   gMorning:'Good morning', gNoon:'Good noon', gAfternoon:'Good afternoon', gEvening:'Good evening', gNight:'Good night',
- verify:'Verify Entries', verifyS:'Verify', myEntries:'My Entries', verifyHelp:'Stock and new medicines entered by staff come here. They are added to the main stock only after ✔ approval.', myEntriesHelp:'Your entries are added to the main stock after verification. See their status here.', stPending:'Pending', stApproved:'Verified', stRejected:'Rejected', verAll:'All entries', verWho:'Who entered how many', allUsers:'All users', noPending:'Nothing waiting for verification', verOk:'OK, add to stock', verEditOk:'Correct & approve', verNo:'Reject', verReason:'Reason for rejection', verAdded:'Added to stock', verEntries:'Entries', verNewMeds:'New medicines', verQty:'Total qty', pendingBanner:'{0} entries waiting for verification', pendingHelp:'Approve them to add to the main stock', verifyNow:'Verify', qsSentVerify:'Sent for verification', verifierQ:'Entry verifier?', verifierS:'Verifier', verifyEntries:'Staff stock entries need verification before adding to stock?', hideStaffBalance:'Hide today\'s sales amount from staff?', balShow:'Show', balHide:'Hide', popularCo:'Popular companies', usedCo:'Used before', allCo:'All companies (A-Z)', otherCo:'Other company (type)', typeCo:'Type company name',
+ verify:'Verify Entries', verifyS:'Verify', myEntries:'My Entries', verifyHelp:'Stock and new medicines entered by staff come here. They are added to the main stock only after ✔ approval.', myEntriesHelp:'Your entries are added to the main stock after verification. See their status here.', stPending:'Pending', stApproved:'Verified', stRejected:'Rejected', verAll:'All entries', verWho:'Who entered how many', allUsers:'All users', noPending:'Nothing waiting for verification', verOk:'OK, add to stock', verEditOk:'Correct & approve', verNo:'Reject', verReason:'Reason for rejection', verAdded:'Added to stock', verEntries:'Entries', verNewMeds:'New medicines', verQty:'Total qty', pendingBanner:'{0} entries waiting for verification', pendingHelp:'Approve them to add to the main stock', verifyNow:'Verify', qsSentVerify:'Sent for verification', verifierQ:'Entry verifier?', verifierS:'Verifier', verifyEntries:'Staff stock entries need verification before adding to stock?', hideStaffBalance:'Hide today\'s sales amount from staff?', balShow:'Show', balHide:'Hide', popularCo:'Popular companies', usedCo:'Used before', allCo:'All companies (A-Z)', newCo:'Will be saved as a new company', typeCo:'Type to search company',
+ details:'Details', copy:'Copy', copied:'Copied', printedAt:'Printed', lastNDays:'Last {0} days', todayYesterday:'Today + yesterday', staffSalesDays:'How many days of sales can staff see?', adminBalanceLock:'Hide money on the admin dashboard (open with password/PIN)?', discountOtp:'Allow admin OTP codes for discount approval?',
+  lockNow:'Lock', unlockedNote:'Amounts are visible and will hide again in {0} min', lockedChart:'Sales chart is hidden', unlockTitle:'Enter PIN or password to see amounts', unlockHelp:'Enter your 4-6 digit PIN or login password. It hides again after 2 minutes.', pinOrPw:'PIN or password', pinTitle:'Balance PIN', pinHelp:'Set a 4-6 digit PIN to quickly open dashboard amounts. Leave empty and save to remove it.', newPin:'New PIN (4-6 digits)',
+  audit:'Audit', auditHelp:'Who logged in when and who changed what. Red marks are failed attempts.', auditRecent:'Recent activity (audit)', seeAll:'See all', audLogins:'Logins today', audFails:'Failed attempts', audActions:'Actions',
+  aud_LOGIN:'Logged in', aud_LOGOUT:'Logged out', aud_LOGIN_FAIL:'Login failed', aud_OTP_FAIL:'Wrong OTP', aud_createSale:'Made a sale', aud_returnSale:'Took a return', aud_voidSale:'Voided a sale', aud_receiveDue:'Collected due', aud_receiveDueByPhone:'Collected due (by phone no.)', aud_saveMedicine:'Added/edited medicine', aud_deleteMedicine:'Deleted medicine', aud_importMedicines:'Imported medicines', aud_savePurchase:'Purchase entry', aud_quickStock:'Scan stock entry', aud_verifyEntry:'Verified entry', aud_adjustStock:'Stock adjustment', aud_updateBatch:'Edited batch', aud_saveCount:'Stock count', aud_finishCount:'Finished stock count', aud_fixCountDiff:'Fixed count mismatch', aud_saveUser:'Added/edited user', aud_changePassword:'Changed password', aud_setPin:'Changed PIN', aud_saveSettings:'Changed settings', aud_unlockBalance:'Opened amounts', aud_lockBalance:'Locked amounts', aud_generateOtps:'Made new OTP codes', aud_resetData:'Deleted all data', aud_loadSampleData:'Added test data', aud_saveSupplier:'Added/edited supplier', aud_saveSupplierPayment:'Paid supplier', aud_sendTestReport:'Test email',
+  otpTitle:'Discount OTP codes', otpAdminHelp:'Make 10 four-digit codes and keep them. When you are away, tell staff one code by phone and the discount is approved at once. Each code works once.', otpNew:'Make 10 new codes', otpNone:'No codes yet', otpLeft:'{0} of {1} codes left', otpUsedList:'Used codes', otpReplace:'Making new codes cancels the unused old ones. Continue?', otpOnce:'Each code can be used only once', otpAsk:'4-digit OTP from admin', otpHelp:'Type the code the admin tells you by phone', orWord:'or admin logs in',
+  E_PRICE_REQUIRED:'Sale price is required', E_COMPANY_REQUIRED:'Company is required', E_BAD_PIN:'PIN must be 4 to 6 digits', E_BAD_OTP:'Wrong or already used OTP', E_OTP_LOCKED:'Too many wrong OTPs, try again in {0} minutes', E_OTP_DISABLED:'Too many wrong OTPs today; OTP is off for today. It works again when the admin makes new codes.', E_OTP_NOT_ALLOWED:'OTP is not allowed here, use the admin password',
   count:'Stock Count', countS:'Count', countHelp:'Count the medicine on the shelf, type the number and press Enter. Green = matched, red = mismatch.',
   sysQty:'System', counted:'Counted', matched:'Matched', mismatch:'Mismatch', remaining:'Remaining', countedOf:'Counted',
   countFinish:"Finish today's stock count", countDoneMsg:"Today's stock count is complete", countNotDone:"Today's stock has not been counted yet", countNow:'Count now',
@@ -380,7 +418,7 @@ en: {
   countPast:'This is a past day (view only)', backToday:'Back to today', countBy:'Counted by', printCount:'Print', allMatched:'All matched',
   E_COUNT_EMPTY:'Count at least one medicine first', E_ALREADY_FIXED:'Already fixed', E_NOTHING_TO_FIX:'No mismatch', E_COUNT_NO_BATCH:'This medicine has no batch. Add it from Stock entry with expiry', E_BAD_COUNT:'Enter a valid number',
   todayOnly:'Today only', E_OLD_SALE:'You are not allowed to view old sales. Please ask an admin.',
-  qstock:'Scan Stock Entry', qstockS:'Stock in', qsScanBig:'Scan barcode', qsOrSearch:'No barcode? Search by name', qsHelp:'Scan the box barcode, then enter quantity and expiry. For a new medicine it asks the name.', qsNew:'New medicine', qsFound:'Found', qsNowStock:'In stock now', qsQty:'How many?', qsExpM:'Expiry: month', qsExpY:'Expiry: year', qsPick:'Select', qsBuy:'Purchase price (if known)', qsSaveNext:'Save & scan next', qsSaveOnly:'Save only', qsSaved:'Added to stock', qsToday:'Today\'s entries from this phone', qsNeedName:'Enter the medicine name', qsNeedQty:'Enter quantity', qsNeedExp:'Select expiry month and year', qsType:'Type', qsSize:'Size / strength (e.g. 5ml, 500mg)', qsPerStrip:'Pieces per strip', qsNoBarcode:'No barcode', qsCancel:'Cancel', staffStockEntry:'Sellers can add stock by scanning?',
+  qstock:'Scan Stock Entry', qstockS:'Stock in', qsScanBig:'Scan barcode', qsOrSearch:'No barcode? Search by name', qsHelp:'Scan the box barcode, then enter quantity and expiry. For a new medicine it asks the name.', qsNew:'New medicine', qsFound:'Found', qsNowStock:'In stock now', qsQty:'How many?', qsExpM:'Expiry: month', qsExpY:'Expiry: year', qsPick:'Select', qsBuy:'Purchase price (if known)', qsSaveNext:'Save & scan next', qsSaveOnly:'Save', qsExpHint:'as printed on the pack: JAN, FEB, MAR…', needPrice:'Sale price is required', needCompany:'Select or type the company', qsSaved:'Added to stock', qsToday:'Today\'s entries from this phone', qsNeedName:'Enter the medicine name', qsNeedQty:'Enter quantity', qsNeedExp:'Select expiry month and year', qsType:'Type', qsSize:'Size / strength (e.g. 5ml, 500mg)', qsPerStrip:'Pieces per strip', qsNoBarcode:'No barcode', qsCancel:'Cancel', staffStockEntry:'Sellers can add stock by scanning?',
   dash:'Dashboard', pos:'Sale (POS)', stock:'Medicines & Stock', purchase:'Purchase / Stock In', sales:'Sales', due:'Patient Dues',
   suppliers:'Suppliers', reports:'Reports', users:'Users', settings:'Settings',
   admin:'Admin', seller:'Seller', viewer:'Viewer', role:'Role',
@@ -455,7 +493,7 @@ function t(k, p) {
 function esc(s) { return String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function n2(v) { var n = parseFloat(v); return isNaN(n) ? 0 : Math.round(n * 100) / 100; }
 function fmt(v) { return n2(v).toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 2 }); }
-var APP_VERSION = '2.2', CREDIT = 'Designed & Developed by <b>Khalid Ali</b>', CREDIT_YEAR = '© 2026';
+var APP_VERSION = '2.3', CREDIT = 'Designed & Developed by <b>Khalid Ali</b>', CREDIT_YEAR = '© 2026';
 function creditHTML(cls) { return '<div class="' + (cls || 'credit') + '" onclick="aboutApp()" title="' + t('about') + '">' + CREDIT + ' <span class="cy">' + CREDIT_YEAR + ' · v' + APP_VERSION + '</span></div>'; }
 function aboutApp() {
   modal('<div style="text-align:center"><img src="' + LOGO + '" style="width:110px;border-radius:18px;box-shadow:0 8px 20px rgba(0,0,0,.08)"><h2 style="margin:12px 0 2px">' + esc(hosp()) + '</h2><div class="muted">' + t('appTitle') + '</div>' +
@@ -510,8 +548,9 @@ var busy = 0;
 function loading(on) {
   busy += on ? 1 : -1; if (busy < 0) busy = 0;
   var p = $('pbar'); if (!p) return;
-  if (busy) { p.style.width = ''; p.style.opacity = ''; p.className = 'on'; }
-  else { p.className = ''; p.style.width = '100%'; p.style.opacity = '1'; setTimeout(function () { if (!busy) { p.style.width = '0'; p.style.opacity = '0'; } }, 300); }
+  clearTimeout(st._spinT);
+  if (busy) st._spinT = setTimeout(function () { if (busy) p.className = 'on'; }, 150); // short calls stay quiet
+  else p.className = '';
 }
 // Runs inside Google Apps Script (google.script.run) or on any other web address (fetch to the Apps Script URL).
 var HAS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
@@ -652,31 +691,23 @@ function refreshMeds() { return callQuiet('getMedicines').then(function (m) { st
 
 var COMPANIES_TOP = ["Square", "Incepta", "Popular", "ACI", "Beximco", "Renata", "Eskayef (SK+F)", "Opsonin", "Healthcare", "Aristopharma", "Drug International", "Radiant", "ACME", "General", "Ibn Sina", "Ziska", "Navana", "Orion", "Beacon", "Everest"];
 var COMPANIES_ALL = ["ACI HealthCare", "ACME Laboratories", "Active Fine Chemicals", "Ad-din Pharmaceuticals", "Agrovet Pharma", "Ajanta Pharma", "Al Madina Pharmaceuticals", "Albion Laboratories", "Alco Pharma", "Alcon (Novartis)", "Allergan (AbbVie)", "Allied Pharmaceuticals", "Ambee Pharmaceuticals", "Amico Laboratories", "Amulet Pharmaceuticals", "APC Pharmaceuticals", "Apex Pharma", "Apollo Pharmaceutical", "Asiatic Laboratories", "Astra Biopharmaceuticals", "AZTEC Pharmaceuticals", "Bangladesh Antibiotic Industries", "Bausch & Lomb", "Bengal Techno Pharma", "Benham Pharmaceuticals", "Biopharma", "Bios Pharmaceuticals", "Bridge Pharmaceuticals", "Central Pharmaceuticals", "Chemist Laboratories", "Cipla", "Concord Pharmaceuticals", "Cosmic Pharma", "Cosmo Pharma Laboratories", "Dayee Laboratories", "DBL Pharmaceuticals", "Decent Pharma", "Deeplaid Laboratories", "Delta Pharma", "Desh Pharmaceuticals", "Doctor's Chemical Works", "Edruc", "Entod", "Eon Pharmaceuticals", "Essential Drugs Company (EDCL)", "Ethical Drugs", "Euro Pharma", "F n F Pharmaceuticals", "FDC (India)", "G A Company", "Gentry Pharmaceuticals", "Genvio Pharma", "Get Well", "Global Capsules", "Globe Pharmaceuticals", "Globex Pharmaceuticals", "Goodman Pharmaceuticals", "Greenland Pharmaceuticals", "GSK Bangladesh", "Guardian Healthcare", "Hallmark Pharmaceuticals", "Hamdard Laboratories", "Hosaf Gene Cure", "Hudson Pharmaceuticals", "Incepta Vaccine", "Indo-Bangla Pharmaceuticals", "Innova Pharmaceuticals", "Intas", "Jalalabad Pharmaceutical", "Jams Pharmaceuticals", "Jayson Pharmaceuticals", "Jenphar Bangladesh", "JMI Syringes & Medical Devices", "Julphar Bangladesh", "Kemiko Pharmaceuticals", "Kumudini Pharma", "Labaid Pharmaceuticals", "Leon Pharmaceuticals", "Libra Infusions", "MAKS Drug", "Marksman Pharmaceuticals", "Medicon Pharmaceuticals", "Medimet Pharmaceuticals", "MedOne BD", "Millat Pharmaceuticals", "Modern Pharmaceuticals", "Momtaz Pharmaceuticals", "Monicopharma", "MST Pharma & Healthcare", "Mundipharma Bangladesh", "Mystic Pharmaceuticals", "NAAFCO Pharma", "National Laboratories", "Neopharma", "Nipa Pharmaceuticals", "NIPRO JMI Pharma", "Novartis Bangladesh", "Novelta Bestway", "Novo Healthcare & Pharma", "Novo Nordisk", "Nuvista Pharma", "Oasis Laboratories", "One Pharma", "Opso Saline", "Organic Healthcare", "Oriental Laboratories", "Orion Infusion", "Pacific Pharmaceuticals", "Peoples Pharma", "Pharma Solutions", "Pharmadesh Laboratories", "Pharmasia", "Pharmik Laboratories", "Premier Pharmaceuticals", "Prime Pharmaceuticals", "Pristine Pharmaceuticals", "Quality Pharmaceuticals", "Rangs Pharmaceuticals", "Rasa Pharmaceuticals", "Reliance Pharmaceuticals", "Reman Drug Laboratories", "Rephco Pharmaceuticals", "Roche Bangladesh", "Salton Pharmaceuticals", "Sanofi Bangladesh", "Santen", "Seema Pharmaceuticals", "Sharif Pharmaceuticals", "SHINIL Pharma", "Silco Pharmaceuticals", "Silva Pharmaceuticals", "SMC Enterprise", "Somatec Pharmaceuticals", "Sun Pharma (India)", "Sun Pharmaceutical (Bangladesh)", "Sunrise Laboratories", "Super Power Pharmaceuticals", "Supreme Pharmaceuticals", "Synovia Pharma", "Team Pharmaceuticals", "Techno Drugs", "The White Horse Pharmaceuticals", "Therapeutics Bangladesh", "UniMed UniHealth", "Union Pharmaceuticals", "Unique Pharmaceuticals", "United Chemicals & Pharmaceuticals", "Veritas Pharmaceuticals", "Virgo Pharmaceuticals", "Zaman Pharmaceuticals", "Zenith Pharmaceuticals"];
-/** Company dropdown: popular companies first, then all (A-Z), then companies already used, then "Other" (type). The real value lives in the text input #id. */
-function companyField(id, value) {
-  value = value || '';
+/** Company picker with search: type to filter; popular companies first, then companies already used, then all A-Z. Typed text that is not in the list is kept as a new company. */
+function companyField(id, value, req) {
+  return '<div class="cobox"><label for="' + id + '">' + t('company') + (req ? ' *' : '') + '</label><input id="' + id + '" value="' + esc(value || '') + '" autocomplete="off" placeholder="🔍 ' + t('typeCo') + '" onfocus="coList(\'' + id + '\')" oninput="coList(\'' + id + '\')" onblur="setTimeout(function(){var l=$(\'' + id + 'L\');if(l)l.style.display=\'none\'},180)"><div class="colist" id="' + id + 'L"></div></div>';
+}
+function coList(id) {
+  var q = $(id).value.trim().toLowerCase(), L = $(id + 'L');
   var used = {}; (st.meds || []).forEach(function (m) { if (m.Company) used[m.Company] = 1; });
   var known = {}; COMPANIES_TOP.concat(COMPANIES_ALL).forEach(function (c) { known[c] = 1; });
   var extra = Object.keys(used).filter(function (c) { return !known[c]; }).sort();
-  var inList = !value || known[value] || used[value];
-  var opt = function (c) { return '<option value="' + esc(c) + '"' + (c === value ? ' selected' : '') + '>' + esc(c) + '</option>'; };
-  return '<div><label for="' + id + 'Sel">' + t('company') + '</label><select id="' + id + 'Sel" onchange="companyPick(\'' + id + '\')"><option value="">— ' + t('qsPick') + ' —</option>' +
-    '<optgroup label="⭐ ' + t('popularCo') + '">' + COMPANIES_TOP.map(opt).join('') + '</optgroup>' +
-    (extra.length ? '<optgroup label="📁 ' + t('usedCo') + '">' + extra.map(opt).join('') + '</optgroup>' : '') +
-    '<optgroup label="🏭 ' + t('allCo') + '">' + COMPANIES_ALL.map(opt).join('') + '</optgroup>' +
-    '<option value="__other"' + (inList ? '' : ' selected') + '>✏️ ' + t('otherCo') + '</option></select>' +
-    '<input id="' + id + '" value="' + esc(value) + '" placeholder="' + t('typeCo') + '" style="margin-top:6px;' + (inList ? 'display:none' : '') + '"></div>';
+  var f = function (c) { return !q || c.toLowerCase().indexOf(q) >= 0; };
+  var grp = function (title, list) { list = list.filter(f); return list.length ? '<div class="cog">' + title + '</div>' + list.map(function (c) { return '<div class="coi" onmousedown="event.preventDefault();coPick(\'' + id + '\',this.textContent)">' + esc(c) + '</div>'; }).join('') : ''; };
+  var h = grp(t('popularCo'), COMPANIES_TOP) + grp(t('usedCo'), extra) + grp(t('allCo'), COMPANIES_ALL.filter(function (c) { return !q || COMPANIES_TOP.indexOf(c) < 0; }));
+  if (!h) h = '<div class="cog">' + t('newCo') + ': <b>' + esc($(id).value) + '</b></div>';
+  L.innerHTML = h; L.style.display = 'block';
 }
-function companyPick(id) {
-  var v = $(id + 'Sel').value, inp = $(id);
-  if (v === '__other') { inp.style.display = ''; inp.value = ''; inp.focus(); } else { inp.style.display = 'none'; inp.value = v; }
-}
-function setCompany(id, v) {
-  var sel = $(id + 'Sel'), inp = $(id); if (!sel) { if (inp) inp.value = v || ''; return; }
-  inp.value = v || '';
-  var has = Array.prototype.some.call(sel.options, function (o) { return o.value === v; });
-  sel.value = has ? (v || '') : '__other'; inp.style.display = has ? 'none' : '';
-}
+function coPick(id, v) { $(id).value = v; $(id + 'L').style.display = 'none'; $(id).blur(); }
+function setCompany(id, v) { if ($(id)) $(id).value = v || ''; }
 var NAV = [
   { id: 'dash', ic: '📊', r: ['admin', 'seller', 'viewer'] },
   { id: 'pos', ic: '🛒', r: ['admin', 'seller'] },
@@ -689,6 +720,7 @@ var NAV = [
   { id: 'due', ic: '💰', r: ['admin', 'seller', 'viewer'] },
   { id: 'suppliers', ic: '🚚', r: ['admin', 'viewer'] },
   { id: 'reports', ic: '📈', r: ['admin', 'viewer'] },
+  { id: 'audit', ic: '🕵️', r: ['admin'] },
   { id: 'users', ic: '👥', r: ['admin'] },
   { id: 'settings', ic: '⚙️', r: ['admin'] }
 ];
@@ -716,14 +748,14 @@ function go(page) {
   $('side').classList.remove('open');
   var d = new Date();
   $('pageTitle').innerHTML = nav.ic + ' ' + navT(page) + '<small>' + d.toLocaleDateString(LANG === 'bn' ? 'bn-BD' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + '</small>';
-  var fn = { dash: pDash, pos: pPOS, stock: pStock, purchase: pPurchase, qstock: pQStock, count: pCount, verify: pVerify, sales: pSales, due: pDue, suppliers: pSuppliers, reports: pReports, users: pUsers, settings: pSettings }[page];
+  var fn = { dash: pDash, pos: pPOS, stock: pStock, purchase: pPurchase, qstock: pQStock, count: pCount, verify: pVerify, sales: pSales, due: pDue, suppliers: pSuppliers, reports: pReports, audit: pAudit, users: pUsers, settings: pSettings }[page];
   fn();
   window.scrollTo(0, 0);
 }
 function accountMenu() {
   modal('<h3>👤 ' + esc(st.user.name) + ' <span class="badge b-grn">' + t(st.user.role) + '</span></h3><p class="muted">' + esc(st.user.username) + '</p>' +
     '<div class="grid">' + field('op', t('oldPassword'), '', 'password') + '<div>' + field('np', t('newPassword'), '', 'password', 'autocomplete="new-password"') + pwMeter('np') + '</div></div>' +
-    '<div class="row" style="margin-top:12px"><button class="btn p" onclick="changePw()">' + t('changePassword') + '</button><button class="btn o" onclick="aboutApp()">ℹ️ ' + t('about') + '</button><div class="f"></div><button class="btn r" onclick="closeModal();logout()">' + t('logout') + '</button></div>');
+    '<div class="row" style="margin-top:12px"><button class="btn p" onclick="changePw()">' + t('changePassword') + '</button><button class="btn o" onclick="aboutApp()">ℹ️ ' + t('about') + '</button>' + (st.user.role !== 'seller' ? '<button class="btn o" onclick="pinForm()">🔢 ' + t('pinTitle') + '</button>' : '') + '<div class="f"></div><button class="btn r" onclick="closeModal();logout()">' + t('logout') + '</button></div>');
   pwWatch('np');
 }
 function changePw() {
@@ -789,24 +821,33 @@ function renderDash(d) {
   var hist = d.last7 && d.last7.length;
   var max = Math.max.apply(null, (d.last7 || []).map(function (x) { return x.total; }).concat([1]));
   if (d.count) { st.countStatus = d.count; countDots(); }
-  var hide = balHidden();
+  var locked = !!d.locked, hide = balHidden() || locked, M = '<span class="mask">৳ ••••</span>';
+  var mv = function (v) { return hide ? M : v; };
+  var showBtn = '<button class="btn sm balbtn" onclick="' + (locked ? 'unlockAsk()' : 'balShow()') + '">' + (locked ? '🔒 ' : '👁 ') + t('balShow') + '</button>';
+  var hideBtn = d.unlockedFor ? ' <button class="btn sm balbtn" onclick="relock()">🔒 ' + t('lockNow') + '</button>' : balCanHide() ? ' <button class="btn sm balbtn" onclick="balHide()">🙈 ' + t('balHide') + '</button>' : '';
+  if (d.unlockedFor) { clearTimeout(st.unlT); st.unlT = setTimeout(function () { if (st.page === 'dash') pDash(); }, d.unlockedFor * 1000 + 500); }
   var h = '<div class="greet">' + greeting() + ', ' + esc(st.user.name) + ' 👋<small>' + esc(hosp()) + ' · ' + t('appTitle') + '</small></div>' + countReminder(d.count) + pendingReminder(d.pendingEntries) +
-    '<div class="hero"><div><div class="lb">' + t('todaySales') + '</div><div class="big">' + (hide ? '<span class="balmask">৳ ••••••</span> <button class="btn sm balbtn" onclick="balShow()">👁 ' + t('balShow') + '</button>' : money(d.todaySales) + (balCanHide() ? ' <button class="btn sm balbtn" onclick="balHide()">🙈 ' + t('balHide') + '</button>' : '')) + '</div><div class="lb">' + (hide ? '•• ' : d.todayCount + ' ') + t('receiptsWord') +
+    '<div class="hero"><div><div class="lb">' + t('todaySales') + '</div><div class="big">' + (hide ? '<span class="balmask">৳ ••••••</span> ' + showBtn : money(d.todaySales) + hideBtn) + '</div><div class="lb">' + (hide ? '•• ' : d.todayCount + ' ') + t('receiptsWord') +
     (d.todayProfit !== undefined ? ' · ' + t('todayProfit') + ': <b>' + money(d.todayProfit) + '</b>' : '') + '</div></div><div class="sp"></div>' +
     (can(['admin', 'seller']) ? '<button class="btn lg" style="background:#fff;color:var(--g3);position:relative;z-index:1" onclick="go(\'pos\')">🛒 ' + t('newSale') + '</button>' : '') + '</div>';
-  h += '<div class="grid g4">' + (d.monthSales !== undefined ? stat('📅', t('monthSales'), money(d.monthSales), G) : '') +
-    (d.monthProfit !== undefined ? stat('💹', t('monthProfit'), money(d.monthProfit), V) : '') +
-    stat('🧑‍⚕️', t('patientDue'), hide ? '৳ ••••' : money(d.totalDue) + ' <span class="small muted">(' + d.dueCount + ')</span>', O) +
-    (d.supplierDue !== undefined ? stat('🚚', t('supplierDue'), money(d.supplierDue), R) : '') +
-    (d.stockValue !== undefined ? stat('📦', t('stockValue'), money(d.stockValue), B) : '') +
-    stat('💊', t('medicineCount'), d.medicineCount, T) +
+  var full = d.monthSales !== undefined || locked;
+  if (d.unlockedFor) h += '<div class="remind" style="background:#ecfdf5;border-color:#a7f3d0"><span class="e">🔓</span><div class="f"><b>' + t('unlockedNote', [Math.ceil(d.unlockedFor / 60)]) + '</b></div><button class="btn o" onclick="relock()">🔒 ' + t('lockNow') + '</button></div>';
+  h += '<div class="grid g4">' + (full ? stat('📅', t('monthSales'), mv(money(d.monthSales)), G) : '') +
+    (full ? stat('💹', t('monthProfit'), mv(money(d.monthProfit)), V) : '') +
+    stat('🧑‍⚕️', t('patientDue'), mv(money(d.totalDue) + ' <span class="small muted">(' + d.dueCount + ')</span>'), O) +
+    (full ? stat('🚚', t('supplierDue'), mv(money(d.supplierDue)), R) : '') +
+    (full ? stat('📦', t('stockValue'), mv(money(d.stockValue)), B) : '') +
+    stat('💊', t('medicineCount'), locked ? '<span class="mask">••</span>' : d.medicineCount, T) +
     stat('⚠️', t('expiringSoon'), d.expiring.length, O) + stat('📉', t('lowStock'), d.lowStock.length, R) + '</div>';
   h += '<div class="grid g2" style="margin-top:16px">' + (hist ? '<div class="card"><h3>📈 ' + t('last7') + '</h3><div class="bars">' + d.last7.map(function (x, i) {
       return '<div class="' + (i === 6 ? 'today' : '') + '"><span class="small bold" style="color:#334155">' + (x.total ? fmt(x.total) : '') + '</span><span class="bar" style="height:' + Math.max(2, Math.round(x.total / max * 85)) + '%"></span>' + x.date.slice(8) + '/' + x.date.slice(5, 7) + '</div>';
     }).join('') + '</div></div>' : '') +
+    (locked ? '<div class="card"><h3>📈 ' + t('last7') + '</h3><div class="empty"><div class="e">🔒</div>' + t('lockedChart') + '<div style="margin-top:10px"><button class="btn p" onclick="unlockAsk()">🔓 ' + t('balShow') + '</button></div></div></div>' : '') +
     '<div class="card"><h3>⚠️ ' + t('expiringSoon') + ' <span class="badge b-yel">' + d.alertLevels.join(' / ') + ' ' + t('daysWord') + '</span></h3>' + expTable(d.expiring.concat(d.expired)) + '</div></div>';
   h += '<div class="card"><h3>📉 ' + t('lowStock') + '</h3>' + (d.lowStock.length ? '<div class="tbl-wrap" style="max-height:340px"><table><tr><th>' + t('medName') + '</th><th class="n">' + t('stock_') + '</th><th class="n">' + t('reorder') + '</th></tr>' +
     d.lowStock.map(function (x) { return '<tr class="click" onclick="medDetail(\'' + x.ID + '\')"><td><b>' + esc(x.Name + ' ' + (x.Strength || '')) + '</b></td><td class="n">' + (x.stock <= 0 ? '<span class="badge b-red">' + x.stock + ' ' + unitT(x.Unit) + '</span>' : '<span class="badge b-org">' + x.stock + ' ' + unitT(x.Unit) + '</span>') + '</td><td class="n">' + x.ReorderLevel + '</td></tr>'; }).join('') + '</table></div>' : '<div class="empty"><div class="e">✅</div>' + t('nothing') + '</div>') + '</div>';
+  if (d.audit) h += '<div class="card"><div class="row"><h3 class="f" style="margin:0">🕵️ ' + t('auditRecent') + '</h3><button class="btn sm o" onclick="go(\'audit\')">' + t('seeAll') + ' →</button></div>' +
+    '<div class="aud-stats" style="margin-top:8px"><span>🔑 ' + t('audLogins') + ': <b>' + d.auditToday.logins + '</b></span><span>⚠️ ' + t('audFails') + ': <b>' + d.auditToday.failed + '</b></span><span>📝 ' + t('audActions') + ': <b>' + d.auditToday.actions + '</b></span></div>' + auditList(d.audit) + '</div>';
   $('main').innerHTML = h;
 }
 /* ---- staff balance hide: tap "show" to see an up-to-date total, auto-hides after 30 s ---- */
@@ -820,6 +861,74 @@ function balShow() {
   }).catch(fail);
 }
 function balHide() { st.balOpenUntil = 0; clearTimeout(st.balTimer); if (st.dashCache) renderDash(st.dashCache); }
+function unlockAsk() {
+  modal('<h3>🔒 ' + t('unlockTitle') + '</h3><p class="small muted">' + t('unlockHelp') + '</p>' + field('ulP', t('pinOrPw'), '', 'password', 'autocomplete="off"') +
+    '<div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn o" onclick="closeModal()">' + t('cancel') + '</button><button class="btn p" id="ulGo">🔓 ' + t('balShow') + '</button></div>');
+  var go2 = function () { call('unlockBalance', val('ulP')).then(function (d) { closeModal(); st.dashCache = d; if (st.page === 'dash') renderDash(d); }).catch(fail); };
+  $('ulGo').onclick = go2; $('ulP').onkeydown = function (e) { if (e.key === 'Enter') go2(); };
+}
+function relock() { clearTimeout(st.unlT); call('lockBalance').then(function () { pDash(); }).catch(fail); }
+function pinForm() {
+  modal('<h3>🔢 ' + t('pinTitle') + '</h3><p class="small muted">' + t('pinHelp') + '</p><div class="grid">' + field('pnP', t('password'), '', 'password') + field('pnN', t('newPin'), '', 'password', 'inputmode="numeric" maxlength="6"') + '</div>' +
+    '<div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn o" onclick="closeModal()">' + t('cancel') + '</button><button class="btn p" id="pnGo">' + t('save') + '</button></div>');
+  $('pnGo').onclick = function () {
+    if (val('pnN') && !/^\d{4,6}$/.test(val('pnN'))) return toast(t('E_BAD_PIN'), 'err');
+    call('setPin', val('pnP'), val('pnN')).then(function () { closeModal(); toast(t('saved'), 'ok'); }).catch(fail);
+  };
+}
+var AUD_IC = { LOGIN: ['🔑', ''], LOGOUT: ['🚪', 'out'], LOGIN_FAIL: ['⛔', 'bad'], OTP_FAIL: ['⛔', 'bad'], createSale: ['🛒', ''], returnSale: ['↩️', 'key'], voidSale: ['🗑️', 'bad'], receiveDue: ['💰', ''], receiveDueByPhone: ['💰', ''], saveMedicine: ['💊', ''], deleteMedicine: ['🗑️', 'bad'], importMedicines: ['📋', ''], savePurchase: ['📦', ''], quickStock: ['📲', ''], verifyEntry: ['✅', ''], adjustStock: ['⚖️', 'key'], updateBatch: ['🏷️', 'key'], saveCount: ['📋', ''], finishCount: ['🏁', ''], fixCountDiff: ['🛠️', 'key'], saveUser: ['👤', 'key'], changePassword: ['🔐', 'key'], setPin: ['🔢', 'key'], saveSettings: ['⚙️', 'key'], unlockBalance: ['🔓', 'key'], lockBalance: ['🔒', 'out'], generateOtps: ['🎟️', 'key'], resetData: ['🧨', 'bad'], loadSampleData: ['🧪', ''], saveSupplier: ['🚚', ''], saveSupplierPayment: ['💸', ''], sendTestReport: ['✉️', ''] };
+function audName(a) { var k = 'aud_' + a; var v = t(k); return v === k ? a : v; }
+function auditList(list) {
+  if (!list || !list.length) return '<div class="empty"><div class="e">📭</div>' + t('nothing') + '</div>';
+  return '<div class="tl">' + list.map(function (a) {
+    var ic = AUD_IC[a.Action] || ['📝', ''];
+    return '<div class="ev"><div class="ic ' + (a.Result ? 'bad' : ic[1]) + '">' + (a.Result ? '⚠️' : ic[0]) + '</div><div class="tx"><b>' + esc(a.Name || a.User || '?') + '</b> <span class="small muted">' + esc(a.User) + (a.Role ? ' · ' + esc(t(a.Role)) : '') + '</span><br>' + esc(audName(a.Action)) +
+      (a.Result ? ' <span class="badge b-red">' + esc(errText(new Error('ERR:' + a.Result))) + '</span>' : '') + (a.Details ? '<div class="d">' + esc(a.Details) + '</div>' : '') + '</div><div class="tm">' + esc(String(a.DateTime).slice(11, 16)) + '<br><span class="small">' + esc(String(a.DateTime).slice(5, 10)) + '</span></div></div>';
+  }).join('') + '</div>';
+}
+function pAudit() {
+  st.aud = st.aud || { from: st.today, to: st.today, user: '', action: '' };
+  var A = st.aud, acts = Object.keys(AUD_IC);
+  $('main').innerHTML = '<h2>🕵️ ' + t('audit') + '</h2><p class="small muted">' + t('auditHelp') + '</p><div class="card"><div class="row" style="flex-wrap:wrap;gap:8px">' + field('auF', t('from'), A.from, 'date') + field('auT', t('to'), A.to, 'date') +
+    '<div><label>' + t('user') + '</label><select id="auU"><option value="">' + t('allUsers') + '</option></select></div>' +
+    '<div><label>' + t('type') + '</label><select id="auA"><option value="">' + t('all') + '</option>' + acts.map(function (a) { return '<option value="' + a + '"' + (a === A.action ? ' selected' : '') + '>' + esc(audName(a)) + '</option>'; }).join('') + '</select></div>' +
+    '<div><label>&nbsp;</label><button class="btn p" onclick="st.aud={from:val(\'auF\'),to:val(\'auT\'),user:val(\'auU\'),action:val(\'auA\')};pAudit()">🔍 ' + t('show') + '</button></div><div><label>&nbsp;</label><button class="btn o" onclick="audPrint()">🖨 ' + t('print') + '</button></div></div></div>' +
+    '<div class="card" id="audBox"><div class="empty"><div class="e">⏳</div>' + t('loadingTxt') + '</div></div>';
+  callQuiet('getUsers').then(function (us) { (us || []).forEach(function (u) { $('auU').insertAdjacentHTML('beforeend', '<option value="' + esc(u.Username) + '"' + (u.Username === A.user ? ' selected' : '') + '>' + esc(u.Name + ' (' + u.Username + ')') + '</option>'); }); }).catch(function () {});
+  call('getAudit', A.from, A.to, A.user, A.action).then(function (list) {
+    st.audList = list;
+    var fails = list.filter(function (a) { return a.Result || a.Action === 'LOGIN_FAIL'; }).length;
+    setHTML('audBox', '<div class="aud-stats"><span>📝 ' + t('audActions') + ': <b>' + list.length + '</b></span><span>🔑 ' + t('audLogins') + ': <b>' + list.filter(function (a) { return a.Action === 'LOGIN'; }).length + '</b></span><span>⚠️ ' + t('audFails') + ': <b>' + fails + '</b></span></div>' + auditList(list));
+  }).catch(fail);
+}
+function audPrint() {
+  var L = st.audList || [];
+  doPrint('<h2 style="margin:0 0 6px">' + esc(hosp()) + ' — ' + t('audit') + '</h2><div>' + esc(st.aud.from) + ' – ' + esc(st.aud.to) + '</div><table style="width:100%;border-collapse:collapse;font-size:11px;margin-top:8px"><tr><th align="left">' + t('date') + '</th><th align="left">' + t('user') + '</th><th align="left">' + t('type') + '</th><th align="left">' + t('details') + '</th></tr>' +
+    L.map(function (a) { return '<tr style="border-top:1px solid #ddd"><td>' + esc(a.DateTime) + '</td><td>' + esc(a.User) + '</td><td>' + esc(audName(a.Action)) + (a.Result ? ' ⚠️' + esc(a.Result) : '') + '</td><td>' + esc(a.Details) + '</td></tr>'; }).join('') + '</table>', 'A4');
+}
+function otpCard() {
+  setTimeout(otpLoad, 50);
+  return '<div class="card"><h3>🎟️ ' + t('otpTitle') + '</h3><p class="small muted">' + t('otpAdminHelp') + '</p><div id="otpBox"></div>' +
+    '<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn p" onclick="otpNew()">➕ ' + t('otpNew') + '</button><button class="btn o" onclick="otpCopy()">📋 ' + t('copy') + '</button><button class="btn o" onclick="otpPrint()">🖨 ' + t('print') + '</button></div></div>';
+}
+function otpRender(o) {
+  if (!o) return;
+  st.otp = o;
+  var unused = o.codes.filter(function (c) { return c.Status === 'unused'; }).length;
+  setHTML('otpBox', !o.codes.length ? '<p class="muted">' + t('otpNone') + '</p>' : '<div class="small">' + t('otpLeft', [unused, o.codes.length]) + '</div><div class="otpgrid">' + o.codes.map(function (c) { return '<div class="' + esc(c.Status) + '" title="' + esc(c.UsedBy ? c.UsedBy + ' · ' + c.UsedAt + ' · ' + c.Ref : '') + '">' + esc(c.Code) + '</div>'; }).join('') + '</div>' +
+    (o.used.length ? '<details><summary class="small">' + t('otpUsedList') + ' (' + o.used.length + ')</summary><div class="tbl-wrap"><table><tr><th>OTP</th><th>' + t('user') + '</th><th>' + t('date') + '</th><th>' + t('details') + '</th></tr>' + o.used.map(function (c) { return '<tr><td>' + esc(c.Code) + '</td><td>' + esc(c.UsedBy) + '</td><td>' + esc(c.UsedAt) + '</td><td>' + esc(c.Ref) + '</td></tr>'; }).join('') + '</table></div></details>' : ''));
+}
+function otpLoad() { if ($('otpBox')) callQuiet('getOtps').then(otpRender).catch(function () {}); }
+function otpNew() { if ((st.otp && st.otp.codes.some(function (c) { return c.Status === 'unused'; })) && !window.confirm(t('otpReplace'))) return; call('generateOtps').then(function (o) { otpRender(o); toast(t('saved'), 'ok'); }).catch(fail); }
+function otpCopy() {
+  var o = st.otp; if (!o) return;
+  var txt = o.codes.filter(function (c) { return c.Status === 'unused'; }).map(function (c) { return c.Code; }).join('  ');
+  (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { toast(t('copied'), 'ok'); }, function () { window.prompt(t('copy'), txt); });
+}
+function otpPrint() {
+  var o = st.otp; if (!o) return;
+  doPrint('<div class="rc"><div class="c bold">' + esc(hosp()) + '</div><div class="c">' + t('otpTitle') + '</div><div class="ln"></div>' + o.codes.filter(function (c) { return c.Status === 'unused'; }).map(function (c, i) { return '<div class="t"><span>' + (i + 1) + '.</span><span style="font-size:16px;font-weight:700;letter-spacing:3px">' + esc(c.Code) + '</span></div>'; }).join('') + '<div class="ln"></div><div class="c">' + t('otpOnce') + '</div></div>', '80');
+}
 function pendingReminder(n) {
   st.pendingEntries = n || 0; verifyDots();
   if (!n) return '';
@@ -916,7 +1025,7 @@ function pPOS() {
     '<button class="btn b lg" onclick="scanBarcode(posScanned)">📷 <span class="hide-m">' + t('scan') + '</span></button></div><div class="res" id="res"></div><div class="mres" id="mres"></div></div>' +
     '<div class="cartbox" id="cartSheet"><div class="co-head"><button onclick="posSheet(false)">' + t('addMore') + '</button><b>🧾 ' + t('checkout') + '</b></div><div class="card"><div class="row"><h3 class="f" style="margin:0">🛒 ' + t('cart') + ' <span class="badge b-grn" id="cartCount"></span></h3><button class="btn sm o" onclick="clearCart()">🗑 ' + t('clear') + '</button></div><div id="cartBox"></div></div>' +
     '<div class="card"><div class="grid g2">' + field('pPatient', '🧑 ' + t('patient'), st.pos.Patient, 'text', 'oninput="st.pos.Patient=this.value"') + field('pPhone', '📞 ' + t('phone'), st.pos.Phone, 'tel', 'oninput="st.pos.Phone=this.value"') +
-    field('pPid', '🆔 ' + t('patientId'), st.pos.PatientID, 'text', 'oninput="st.pos.PatientID=this.value"') + field('pDoctor', '🩺 ' + t('doctor'), st.pos.Doctor, 'text', 'oninput="st.pos.Doctor=this.value"') + '</div></div>' +
+    '<div style="grid-column:1/-1">' + field('pPid', '🆔 ' + t('patientId'), st.pos.PatientID, 'text', 'oninput="st.pos.PatientID=this.value"') + '</div>' + '</div></div>' +
     '<div class="card"><div class="row"><div class="f"><label>🏷 ' + t('discount') + '</label><input id="pDisc" type="number" min="0" step="any" value="' + esc(st.pos.Discount || '') + '" oninput="st.pos.Discount=this.value;posTotals()"></div>' +
     '<div style="width:90px"><label>&nbsp;</label><select id="pDiscT" onchange="st.pos.discType=this.value;posTotals()"><option value="amount"' + (st.pos.discType === 'amount' ? ' selected' : '') + '>৳</option><option value="percent"' + (st.pos.discType === 'percent' ? ' selected' : '') + '>%</option></select></div></div>' +
     '<div id="discNote" class="small" style="color:#c2410c;margin-top:4px"></div>' +
@@ -1062,13 +1171,17 @@ function posTotals() {
     row(t('total'), money(c.total), 'big') + (c.change ? row(t('change'), money(c.change), 'grn bold') : '') + (c.due ? row(t('dueAmt'), money(c.due), 'red bold') : '');
   $('discNote').textContent = c.needApproval ? '🔒 ' + t('approvalNeeded') : '';
 }
-function askApproval(msg) {
+function askApproval(msg, otpOk) {
+  otpOk = otpOk && st.settings.discountOtp !== 'no';
   return new Promise(function (resolve, reject) {
-    modal('<h3>🔒 ' + t('adminApproval') + '</h3><p>' + esc(msg) + '</p><div class="grid">' + field('apU', t('adminUser'), '', 'text', 'autocapitalize="none"') + field('apP', t('adminPass'), '', 'password') + '</div>' +
+    modal('<h3>🔒 ' + t('adminApproval') + '</h3><p>' + esc(msg) + '</p>' +
+      (otpOk ? '<div class="otpbox"><label for="apO">🔑 ' + t('otpAsk') + '</label><input id="apO" class="otpin" inputmode="numeric" maxlength="4" autocomplete="one-time-code" placeholder="• • • •"><div class="small muted">' + t('otpHelp') + '</div></div><div class="ordiv"><span>' + t('orWord') + '</span></div>' : '') +
+      '<div class="grid">' + field('apU', t('adminUser'), '', 'text', 'autocapitalize="none"') + field('apP', t('adminPass'), '', 'password') + '</div>' +
       '<div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn o" onclick="closeModal()">' + t('cancel') + '</button><button class="btn p" id="apBtn">' + t('approve') + '</button></div>', false, function () { reject('cancel'); });
     $('apBtn').onclick = function () {
-      var a = { username: val('apU').trim().toLowerCase(), password: val('apP') };
-      call('verifyApproval', a).then(function () { modalClose = null; closeModal(); resolve(a); }).catch(fail);
+      var o = $('apO') ? val('apO').trim() : '';
+      var a = o ? { otp: o } : { username: val('apU').trim().toLowerCase(), password: val('apP') };
+      call('verifyApproval', a, !!otpOk).then(function () { modalClose = null; closeModal(); resolve(a); }).catch(fail);
     };
   });
 }
@@ -1077,10 +1190,10 @@ function checkout() {
   var c = posCalc();
   if (c.due > 0 && !String(st.pos.Patient || '').trim()) return toast(t('E_DUE_NEEDS_PATIENT'), 'err');
   if (c.due > 0 && !String(st.pos.Phone || '').trim()) return toast(t('E_DUE_NEEDS_PHONE'), 'err');
-  var p = c.needApproval ? askApproval(t('approvalNeeded') + ': ' + money(c.disc)) : Promise.resolve(null);
+  var p = c.needApproval ? askApproval(t('approvalNeeded') + ': ' + money(c.disc), true) : Promise.resolve(null);
   p.then(function (approval) {
     var sale = {
-      Patient: st.pos.Patient, Phone: st.pos.Phone, PatientID: st.pos.PatientID, Doctor: st.pos.Doctor,
+      Patient: st.pos.Patient, Phone: st.pos.Phone, PatientID: st.pos.PatientID,
       Discount: st.pos.Discount || 0, DiscountType: st.pos.discType, approval: approval,
       Received: st.pos.Received === undefined || st.pos.Received === '' ? '' : st.pos.Received,
       PayMethod: st.pos.method, PayRef: st.pos.method === 'Cash' ? '' : st.pos.PayRef,
@@ -1124,7 +1237,6 @@ function receiptHTML(s, size) {
     (a5 ? '<div class="t"><span><b>' + t('invoice') + ':</b> ' + esc(s.InvoiceNo) + '</span><span><b>' + t('date') + ':</b> ' + esc(s.DateTime) + '</span></div>'
       : '<div>' + t('invoice') + ': <b>' + esc(s.InvoiceNo) + '</b></div><div>' + t('date') + ': ' + esc(s.DateTime) + '</div>');
   if (s.Patient || s.Phone || s.PatientID) h += '<div>' + t('patient') + ': ' + esc(s.Patient || '') + (s.PatientID ? ' (' + t('patientId') + ': ' + esc(s.PatientID) + ')' : '') + '</div>' + (s.Phone ? '<div>' + t('phone') + ': ' + esc(s.Phone) + '</div>' : '');
-  if (s.Doctor) h += '<div>' + t('doctor') + ': ' + esc(s.Doctor) + '</div>';
   if (a5) {
     h += '<div class="ln"></div><table style="width:100%"><tr><th style="text-align:left">#</th><th style="text-align:left">' + t('items') + '</th><th style="text-align:right">' + t('qty') + '</th><th style="text-align:right">' + t('price') + '</th><th style="text-align:right">' + t('amount') + '</th></tr>' +
       s.Items.map(function (i, k) {
@@ -1149,7 +1261,7 @@ function receiptHTML(s, size) {
 function doPrint(inner, size) {
   var page = size === 'A5' ? '@page{size:A5 portrait;margin:10mm}' : size === 'A4' ? '@page{size:A4;margin:10mm}' : '@page{size:' + size + 'mm auto;margin:0}';
   var w = size === 'A5' || size === 'A4' ? '100%' : (size === '58' ? '48mm' : '72mm');
-  $('printArea').innerHTML = '<style>' + page + '</style><div style="width:' + w + ';margin:0 auto;padding:' + (size === 'A5' || size === 'A4' ? '0' : '2mm 0') + '">' + inner + '<div class="pcredit">' + CREDIT + ' ' + CREDIT_YEAR + '</div></div>';
+  $('printArea').innerHTML = '<style>' + page + '</style><div style="width:' + w + ';margin:0 auto;padding:' + (size === 'A5' || size === 'A4' ? '0' : '2mm 0') + '">' + inner + (size === 'A5' || size === 'A4' ? '<div class="pcredit big"><span>' + esc(hosp()) + ' · ' + t('printedAt') + ': ' + new Date().toLocaleString(LANG === 'bn' ? 'bn-BD' : 'en-GB') + '</span><span>' + CREDIT + ' ' + CREDIT_YEAR + '</span></div>' : '<div class="pcredit">— ' + CREDIT + ' ' + CREDIT_YEAR + ' —</div>') + '</div>';
   setTimeout(function () { window.print(); }, 150);
 }
 function printSale(s, size) { doPrint(receiptHTML(s, size), size); }
@@ -1445,24 +1557,34 @@ function qsSearch() {
   setHTML('qsRes', list.map(function (m) { return '<div class="it" onclick="qsForm(medById(\'' + m.ID + '\'),\'\')"><b>' + esc(medLabel(m)) + '</b> <small class="muted">' + t('qsNowStock') + ': ' + (m.stock || 0) + '</small></div>'; }).join('') || '<p class="muted small">' + t('nothing') + '</p>');
 }
 function qsForm(m, code) {
-  var y = new Date().getFullYear(), months = [{ v: '', l: t('qsPick') }], years = [{ v: '', l: t('qsPick') }];
-  for (var i = 1; i <= 12; i++) months.push({ v: (i < 10 ? '0' : '') + i, l: (i < 10 ? '0' : '') + i });
-  for (var k = y; k <= y + 7; k++) years.push({ v: String(k), l: String(k) });
+  var y = new Date().getFullYear();
+  var MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+  var monBtns = MON.map(function (n, i) { var v = (i < 9 ? '0' : '') + (i + 1); return '<button type="button" data-v="' + v + '" onclick="qsPickExp(\'M\',\'' + v + '\')">' + n + '<small>' + v + '</small></button>'; }).join('');
+  var yrBtns = ''; for (var k = y; k <= y + 5; k++) yrBtns += '<button type="button" data-v="' + k + '" onclick="qsPickExp(\'Y\',\'' + k + '\')">' + k + '</button>';
   st.qs = { med: m, code: code || (m && m.Barcode) || '', cat: m ? m.Category : 'Eye Drop', unit: m && m.PcsPerStrip ? 'strip' : 'pcs' };
   var head = m ? '<div class="qs-head"><span style="font-size:30px">✅</span><div><div class="nm">' + esc(medLabel(m)) + '</div><small class="muted">' + t('qsNowStock') + ': <b>' + (m.stock || 0) + '</b> ' + esc(unitT(m.Unit)) + (st.qs.code ? ' · ' + esc(st.qs.code) : '') + '</small></div></div>'
     : '<div class="qs-head new"><span style="font-size:30px">🆕</span><div><div class="nm">' + t('qsNew') + '</div><small class="muted">' + (st.qs.code ? t('barcode') + ': ' + esc(st.qs.code) : t('qsNoBarcode')) + '</small></div></div>';
   var newPart = m ? '' : field('qsName', t('medName') + ' *', '') +
     '<label>' + t('qsType') + '</label><div class="qs-chips" id="qsCats">' + QS_CATS.map(function (c) { return '<button type="button" data-c="' + c[0] + '" onclick="qsCat(\'' + c[0] + '\')"' + (c[0] === st.qs.cat ? ' class="on"' : '') + '>' + c[2] + ' ' + esc(cat(c[0])) + '</button>'; }).join('') + '</div>' +
-    '<div class="grid g2">' + field('qsSize', t('qsSize'), '') + companyField('qsCompany', '') + '</div>' +
+    '<div class="grid g2">' + field('qsSize', t('qsSize'), '') + companyField('qsCompany', '', true) + '</div>' +
     '<div id="qsStripWrap" style="display:none">' + field('qsPerStrip', t('qsPerStrip'), '10', 'number', 'min="0" inputmode="numeric"') + '</div>';
   var unitPart = m && m.PcsPerStrip ? '<div class="qs-chips"><button type="button" id="qsU_strip" class="on" onclick="qsUnit(\'strip\')">' + t('strip') + ' (' + m.PcsPerStrip + ')</button><button type="button" id="qsU_pcs" onclick="qsUnit(\'pcs\')">' + esc(unitT(m.Unit)) + '</button></div>' : '';
   modal('<div class="qs-form">' + head + newPart +
     '<label for="qsQty">' + t('qsQty') + ' *</label>' + unitPart + '<input id="qsQty" class="qs-qty" type="number" min="1" inputmode="numeric" placeholder="0">' +
-    '<div class="grid g2" style="margin-top:8px">' + selectField('qsM', t('qsExpM') + ' *', months, '') + selectField('qsY', t('qsExpY') + ' *', years, '') + '</div>' +
-    '<div class="grid g2">' + field('qsSale', t('salePrice'), m ? m.SalePrice : '', 'number', 'step="any" min="0" inputmode="decimal"') + (st.user.role === 'admin' ? field('qsBuy', t('qsBuy'), '', 'number', 'step="any" min="0" inputmode="decimal"') : '<input type="hidden" id="qsBuy" value="">') + '</div>' +
+    '<label style="margin-top:10px">' + t('qsExpM') + ' * <span class="small muted">(' + t('qsExpHint') + ')</span></label><div class="expg mon" id="qsMg">' + monBtns + '</div><input type="hidden" id="qsM">' +
+    '<label>' + t('qsExpY') + ' *</label><div class="expg yr" id="qsYg">' + yrBtns + '</div><input type="hidden" id="qsY">' +
+    '<div class="expshow" id="qsExpShow">' + t('expiry') + ': —</div>' +
+    '<div class="grid g2">' + field('qsSale', t('salePrice') + ' *', m ? m.SalePrice : '', 'number', 'step="any" min="0" inputmode="decimal"') + (st.user.role === 'admin' ? field('qsBuy', t('qsBuy'), '', 'number', 'step="any" min="0" inputmode="decimal"') : '<input type="hidden" id="qsBuy" value="">') + '</div>' +
     field('qsBatch', t('batch'), '') +
-    '<div class="row" style="margin-top:14px"><button class="btn o" onclick="closeModal()">' + t('qsCancel') + '</button><div class="f"></div><button class="btn b" onclick="qsSave(false)">' + t('qsSaveOnly') + '</button><button class="btn p lg" onclick="qsSave(true)">✅ ' + t('qsSaveNext') + '</button></div></div>');
+    '<div class="row" style="margin-top:14px"><button class="btn o" onclick="closeModal()">' + t('qsCancel') + '</button><div class="f"></div><button class="btn b sm" onclick="qsSave(true)">📷 ' + t('qsSaveNext') + '</button><button class="btn p lg" onclick="qsSave(false)">✅ ' + t('qsSaveOnly') + '</button></div></div>');
   setTimeout(function () { var e = $(m ? 'qsQty' : 'qsName'); if (e) e.focus(); }, 80);
+}
+function qsPickExp(k, v) {
+  $('qs' + k).value = v;
+  document.querySelectorAll('#qs' + k + 'g button').forEach(function (b) { b.className = b.getAttribute('data-v') === v ? 'on' : ''; });
+  var mo = $('qsM').value, yr = $('qsY').value, MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+  $('qsExpShow').innerHTML = t('expiry') + ': <b>' + (mo ? MON[Number(mo) - 1] : '—') + ' ' + (yr || '—') + '</b>';
+  $('qsExpShow').className = 'expshow' + (mo && yr ? ' ok' : '');
 }
 function qsCat(c) {
   st.qs.cat = c;
@@ -1478,6 +1600,7 @@ function qsSave(next) {
   else {
     var name = $('qsName').value.trim();
     if (!name) { toast(t('qsNeedName'), 'err'); $('qsName').focus(); return; }
+    if (!$('qsCompany').value.trim()) { toast(t('needCompany'), 'err'); $('qsCompany').focus(); return; }
     var c = QS_CATS.filter(function (x) { return x[0] === q.cat; })[0] || QS_CATS[QS_CATS.length - 1];
     var strip = (q.cat === 'Tablet' || q.cat === 'Capsule') ? Number($('qsPerStrip').value) || '' : '';
     data.med = { Name: name, Category: q.cat, Unit: c[1], Strength: $('qsSize').value.trim(), Company: $('qsCompany').value.trim(), PcsPerStrip: strip, Barcode: q.code, ReorderLevel: strip ? 20 : 5 };
@@ -1485,6 +1608,7 @@ function qsSave(next) {
   }
   if (!(qty > 0)) { toast(t('qsNeedQty'), 'err'); $('qsQty').focus(); return; }
   if (!data.Expiry) { toast(t('qsNeedExp'), 'err'); return; }
+  if (!(Number(data.SalePrice) > 0)) { toast(t('needPrice'), 'err'); $('qsSale').focus(); return; }
   call('quickStock', data).then(function (r) {
     beep();
     st.qsLog.unshift({ name: label, qty: qty + (data.QtyUnit === 'strip' ? ' ' + t('strip') : ''), exp: mo + '/' + yr });
@@ -1559,7 +1683,7 @@ function medForm(id) {
   var m = id ? medById(id) : { Category: 'Eye Drop', Unit: 'bottle', ReorderLevel: 5, Active: 'yes' };
   modal('<h3>' + (id ? t('editMed') : t('addMed')) + '</h3><div class="grid g2">' +
     field('mName', t('medName') + ' *', m.Name) + field('mGeneric', t('generic'), m.Generic) +
-    selectField('mCat', t('category'), st.cats.map(function (c) { return { v: c, l: cat(c) }; }), m.Category) + companyField('mCompany', m.Company) +
+    selectField('mCat', t('category'), st.cats.map(function (c) { return { v: c, l: cat(c) }; }), m.Category) + companyField('mCompany', m.Company, true) +
     field('mStrength', t('strength'), m.Strength, 'text', 'placeholder="5ml / 500mg"') + selectField('mUnit', t('unit'), UNITS.map(function (u) { return { v: u, l: unitT(u) }; }), m.Unit) +
     field('mPrice', t('salePrice') + ' *', m.SalePrice, 'number', 'step="any" min="0"') + field('mPer', t('pcsPerStrip'), m.PcsPerStrip || '', 'number', 'min="0" placeholder="' + t('perStripHint') + '"') +
     field('mStrip', t('stripPrice'), (id && m.StripPrice && m.StripPrice !== n2(m.SalePrice * m.PcsPerStrip)) ? m.StripPrice : '', 'number', 'step="any" min="0" placeholder="auto"') +
@@ -1584,6 +1708,8 @@ function reopenMedForm() {
 function medSave(id) {
   var m = readMedForm(id);
   if (!m.Name.trim()) return toast(t('E_NAME_REQUIRED'), 'err');
+  if (!String(m.Company).trim()) return toast(t('needCompany'), 'err');
+  if (!(Number(m.SalePrice) > 0)) return toast(t('needPrice'), 'err');
   call('saveMedicine', m).then(function () { closeModal(); toast(t('saved'), 'ok'); return refreshMeds(); }).then(function () { if (st.page === 'stock') renderStock(); }).catch(fail);
 }
 function medDelete(id) {
@@ -1725,17 +1851,20 @@ function purView(i) {
 /* Sales list, detail, returns                                       */
 /* ================================================================ */
 st.salesF = null;
+function addDays(d, n) { var x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + n); return x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2); }
 function pSales() {
   if (!st.salesF) st.salesF = { from: st.today, to: st.today, q: '' };
   var f = st.salesF, seller = st.user.role === 'seller';
-  if (seller) { f.from = f.to = st.today; }
-  $('main').innerHTML = '<h2>🧾 ' + t('sales') + (seller ? ' <span class="badge b-grn">' + t('todayOnly') + '</span>' : '') + '</h2><div class="card"><div class="row">' + (seller ? '<input type="hidden" id="sf" value="' + st.today + '"><input type="hidden" id="stt" value="' + st.today + '">' : field('sf', t('from'), f.from, 'date') + field('stt', t('to'), f.to, 'date')) +
+  var sdays = Math.min(7, Math.max(1, parseInt(st.settings.staffSalesDays, 10) || 1));
+  var minD = addDays(st.today, -(sdays - 1));
+  if (seller) { if (f.from < minD || f.from > st.today) f.from = minD; f.to = st.today; }
+  $('main').innerHTML = '<h2>🧾 ' + t('sales') + (seller ? ' <span class="badge b-grn">' + (sdays === 1 ? t('todayOnly') : t('lastNDays', [sdays])) + '</span>' : '') + '</h2><div class="card"><div class="row">' + (seller ? (sdays === 1 ? '<input type="hidden" id="sf" value="' + st.today + '">' : selectField('sf', t('date'), Array.apply(null, Array(sdays)).map(function (_, i) { var d = addDays(st.today, -i); return { v: d, l: i === 0 ? t('today') : i === 1 ? t('yesterday') : d }; }), f.from)) + '<input type="hidden" id="stt" value="' + st.today + '">' : field('sf', t('from'), f.from, 'date') + field('stt', t('to'), f.to, 'date')) +
     '<div class="f">' + field('sqq', t('search'), f.q, 'text', 'placeholder="' + t('invoice') + ' / ' + t('patient') + ' / ' + t('phone') + '"') + '</div><div><label>&nbsp;</label><button class="btn p" onclick="loadSales()">' + t('show') + '</button></div></div></div><div class="card tbl-wrap" style="padding:0" id="salesTbl"></div>';
   $('sqq').onkeydown = function (e) { if (e.key === 'Enter') loadSales(); };
   loadSales();
 }
 function loadSales() {
-  st.salesF = { from: val('sf'), to: val('stt'), q: val('sqq') };
+  st.salesF = { from: val('sf'), to: st.user.role === 'seller' ? val('sf') : val('stt'), q: val('sqq') };
   var q = st.salesF.q.trim();
   var from = /^INV-/i.test(q) && st.user.role !== 'seller' ? '' : st.salesF.from, to = /^INV-/i.test(q) && st.user.role !== 'seller' ? '' : st.salesF.to;
   call('getSales', from, to, q).then(function (list) {
@@ -1781,7 +1910,7 @@ function returnForm() {
     var items = s.Items.map(function (i, k) { return { MedicineID: i.MedicineID, Unit: i.Unit, Qty: Number(val('rq_' + k)) || 0 }; }).filter(function (x) { return x.Qty > 0; });
     if (!items.length) return toast(t('E_NO_ITEMS'), 'err');
     var note = val('rNote');
-    var p = late && !isAdmin() ? askApproval(t('returnLate', [st.settings.returnDays])) : Promise.resolve(null);
+    var p = late && !isAdmin() ? askApproval(t('returnLate', [st.settings.returnDays]), true) : Promise.resolve(null);
     p.then(function (appr) {
       return call('returnSale', s.InvoiceNo, items, note, appr).then(function (r) {
         toast(t('returnDone', [money(r.Refund)]), 'ok');
@@ -2018,7 +2147,7 @@ function pSettings() {
     '<div class="card"><h3>🏥 ' + t('setHospital') + '</h3><div class="grid g2">' + ['hospitalNameBn', 'hospitalNameEn', 'addressBn', 'addressEn', 'phone', 'email'].map(function (k) { return f(k); }).join('') + '</div></div>' +
     '<div class="card"><h3>🧾 ' + t('setReceipt') + '</h3><div class="grid g2">' + f('receiptFooterBn') + f('receiptFooterEn') +
     selectField('set_receiptSize', t('receiptSize'), [{ v: '80', l: '80mm' }, { v: '58', l: '58mm' }, { v: 'A5', l: 'A5' }], s.receiptSize) + f('payMethods') + '</div><p class="small muted">{days} = ' + t('returnDays') + '</p></div>' +
-    '<div class="card"><h3>📋 ' + t('setRules') + '</h3><div class="grid g2">' + f('expiryAlertDays') + f('returnDays', 'number') + f('vatPercent', 'number') + f('sellerMaxDiscountPct', 'number') + yn('allowExpiredSale') + yn('staffStockEntry') + yn('verifyEntries') + yn('hideStaffBalance') + '</div></div>' +
+    '<div class="card"><h3>📋 ' + t('setRules') + '</h3><div class="grid g2">' + f('expiryAlertDays') + f('returnDays', 'number') + f('vatPercent', 'number') + f('sellerMaxDiscountPct', 'number') + yn('allowExpiredSale') + yn('staffStockEntry') + yn('verifyEntries') + yn('hideStaffBalance') + selectField('set_staffSalesDays', t('staffSalesDays'), [{ v: '1', l: t('today') }, { v: '2', l: t('todayYesterday') }, { v: '3', l: t('lastNDays', [3]) }], s.staffSalesDays || '1') + yn('adminBalanceLock') + yn('discountOtp') + '</div></div>' + otpCard() +
     '<div class="card"><h3>⏰ ' + t('setHours') + '</h3><p class="small muted">' + t('hoursHelp') + '</p><div class="grid g3">' + yn('staffHours') + f('staffStart', 'time') + f('staffEnd', 'time') + '</div></div>' +
     '<div class="card"><h3>📧 ' + t('setEmail') + '</h3><p class="small muted">' + t('emailHelp') + '</p><div class="grid g3">' + yn('dailyEmail') + f('reportEmail', 'email') +
     selectField('set_reportHour', t('reportHour'), Array.apply(null, Array(24)).map(function (_, h) { return { v: String(h), l: (h < 10 ? '0' : '') + h + ':00' }; }), s.reportHour) + '</div>' +
