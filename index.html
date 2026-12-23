@@ -288,7 +288,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:#f3fbf7}
 .thermal .rc img{filter:grayscale(1) contrast(1.4)}
 /* blank paper after the last line so the auto-cutter cuts below the receipt.
    The end line is almost white: print apps that crop pure-white space keep it, but it does not print. */
-.thermal .cutpad{height:20mm;border-bottom:1px solid #fafafa}
+.thermal .cutpad{height:3mm;border-bottom:1px solid #fafafa}
 .rc.a5{font-size:13px}.rc.a5 th,.rc.a5 td{padding:5px 6px;border-bottom:1px solid #ccc;font-size:12px}
 .rc.a5 th{background:#eee}
 .rep{font-family:Arial,"Noto Sans Bengali",sans-serif;font-size:11px}
@@ -1453,10 +1453,23 @@ function receiptHTML(s, size) {
   return h;
 }
 function doPrint(inner, size) {
-  var page = size === 'A5' ? '@page{size:A5 portrait;margin:10mm}' : size === 'A4' ? '@page{size:A4;margin:10mm}' : '@page{size:' + size + 'mm auto;margin:0}';
-  var w = size === 'A5' || size === 'A4' ? '100%' : (size === '58' ? '48mm' : '72mm');
-  var th = !(size === 'A5' || size === 'A4');
-  $('printArea').innerHTML = '<style>' + page + '</style><div' + (th ? ' class="thermal"' : '') + ' style="width:' + w + ';margin:0 auto;padding:' + (size === 'A5' || size === 'A4' ? '0' : '2mm 0') + '">' + inner + (size === 'A5' || size === 'A4' ? '<div class="pcredit big"><span>' + esc(hosp()) + ' · ' + t('printedAt') + ': ' + new Date().toLocaleString(LANG === 'bn' ? 'bn-BD' : 'en-GB') + '</span><span>' + CREDIT + ' ' + CREDIT_YEAR + '</span></div>' : '<div class="pcredit">— ' + CREDIT + ' ' + CREDIT_YEAR + ' —</div>') + (th ? '<div class="cutpad"></div>' : '') + '</div>';
+  var big = size === 'A5' || size === 'A4', th = !big;
+  var w = big ? '100%' : (size === '58' ? '48mm' : '72mm');
+  var page = size === 'A5' ? '@page{size:A5 portrait;margin:10mm}' : size === 'A4' ? '@page{size:A4;margin:10mm}' : '@page{size:' + w + ' 300mm;margin:0}';
+  var printCss = th ? '@media print{html,body{height:auto!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important;background:#fff!important}#printArea{position:static!important;margin:0!important;padding:0!important}}' : '';
+  var html = function (pg) {
+    return '<style>' + pg + printCss + '</style><div' + (th ? ' class="thermal"' : '') + ' style="width:' + w + ';margin:0 auto;padding:0">' + inner + (big ? '<div class="pcredit big"><span>' + esc(hosp()) + ' · ' + t('printedAt') + ': ' + new Date().toLocaleString(LANG === 'bn' ? 'bn-BD' : 'en-GB') + '</span><span>' + CREDIT + ' ' + CREDIT_YEAR + '</span></div>' : '<div class="pcredit">— ' + CREDIT + ' ' + CREDIT_YEAR + ' —</div>') + (th ? '<div class="cutpad"></div>' : '') + '</div>';
+  };
+  var pa = $('printArea');
+  pa.innerHTML = html(page);
+  if (th) {
+    // One page exactly as long as the receipt: measure it, then set the page height to match.
+    pa.style.cssText = 'display:block!important;position:absolute;left:-9999px;top:0;visibility:hidden';
+    var hpx = pa.firstElementChild.nextElementSibling.getBoundingClientRect().height;
+    pa.style.cssText = '';
+    var mm = Math.max(30, Math.ceil(hpx * 25.4 / 96) + 1);
+    pa.innerHTML = html('@page{size:' + w + ' ' + mm + 'mm;margin:0}');
+  }
   setTimeout(function () { window.print(); }, 150);
 }
 function printSale(s, size) { doPrint(receiptHTML(s, size), size); }
