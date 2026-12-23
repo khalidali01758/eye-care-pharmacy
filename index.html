@@ -288,7 +288,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:#f3fbf7}
 .thermal .rc img{filter:grayscale(1) contrast(1.4)}
 /* blank paper after the last line so the auto-cutter cuts below the receipt.
    The end line is almost white: print apps that crop pure-white space keep it, but it does not print. */
-.thermal .cutpad{height:3mm;border-bottom:1px solid #fafafa}
+.thermal .cutpad{height:5mm;border-bottom:1px solid #fafafa}
 .rc.a5{font-size:13px}.rc.a5 th,.rc.a5 td{padding:5px 6px;border-bottom:1px solid #ccc;font-size:12px}
 .rc.a5 th{background:#eee}
 .rep{font-family:Arial,"Noto Sans Bengali",sans-serif;font-size:11px}
@@ -1468,6 +1468,9 @@ function doPrint(inner, size) {
     var hpx = pa.firstElementChild.nextElementSibling.getBoundingClientRect().height;
     pa.style.cssText = '';
     var mm = Math.max(30, Math.ceil(hpx * 25.4 / 96) + 1);
+    // Android's print dialog centres a short page on the chosen roll paper (e.g. 7.2x30cm), leaving blank paper on top.
+    // There the page is made as long as that paper, with the receipt at the top; the print app crops the white end.
+    if (/Android/i.test(navigator.userAgent)) mm = Math.max(mm, 300);
     pa.innerHTML = html('@page{size:' + w + ' ' + mm + 'mm;margin:0}');
   }
   setTimeout(function () { window.print(); }, 150);
