@@ -37,7 +37,7 @@ label{display:block;font-size:12.5px;color:var(--mut);margin:0 0 4px;font-weight
 .mask{letter-spacing:3px;color:#94a3b8}
 .otpgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}.otpgrid div{border:2px dashed #a7f3d0;border-radius:12px;padding:10px 4px;text-align:center;font-size:22px;font-weight:800;letter-spacing:3px;background:#f0fdf4}.otpgrid div.used{opacity:.4;text-decoration:line-through;background:#f1f5f9;border-color:#cbd5e1}.otpgrid div.cancelled{opacity:.3}
 @media(max-width:600px){.otpgrid{grid-template-columns:repeat(3,1fr)}}
-.tl{position:relative;padding-left:4px}.tl .ev{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--bd);align-items:flex-start}.tl .ev:last-child{border-bottom:0}
+.tl{position:relative;padding-left:4px}.tl .ev{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--bd);align-items:flex-start}.tl .ev:last-child{border-bottom:0}.tl .ev .tx{flex:1;min-width:0;overflow-wrap:anywhere}.badge.wrap{white-space:normal;line-height:1.35;max-width:100%}
 .tl .ic{flex:none;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;background:#ecfdf5}.tl .ic.bad{background:#fee2e2}.tl .ic.key{background:#fef3c7}.tl .ic.out{background:#e0e7ff}
 .tl .tx{flex:1;min-width:0;font-size:14px}.tl .tx .d{font-size:12px;color:var(--mut);word-break:break-word}.tl .tm{font-size:12px;color:var(--mut);white-space:nowrap}
 .aud-stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.aud-stats span{background:#f1f5f9;border-radius:999px;padding:4px 10px;font-size:12.5px}
@@ -364,7 +364,7 @@ bn: {
   approvalNeeded:'এই ডিসকাউন্টের জন্য অ্যাডমিনের অনুমতি লাগবে', adminApproval:'অ্যাডমিনের অনুমতি', approve:'অনুমোদন দিন', adminUser:'অ্যাডমিন ইউজারনেম', adminPass:'অ্যাডমিন পাসওয়ার্ড',
   saleDone:'বিক্রয় সম্পন্ন', print80:'প্রিন্ট ৮০মিমি', print58:'প্রিন্ট ৫৮মিমি', printA5:'প্রিন্ট A5', newSale:'নতুন বিক্রয়', print:'প্রিন্ট', close:'বন্ধ',
   invoice:'ইনভয়েস', date:'তারিখ', time:'সময়', soldBy:'বিক্রেতা', items:'আইটেম', status:'অবস্থা', PAID:'পরিশোধিত', DUE:'বাকি', VOID:'বাতিল',
-  pcs:'পিস', strip:'পাতা', bottle:'বোতল', tube:'টিউব', vial:'ভায়াল', ampoule:'অ্যাম্পুল', sachet:'স্যাশে', box:'বক্স', pair:'জোড়া', packet:'প্যাকেট',
+  dropU:'ড্রপ', pcs:'পিস', strip:'পাতা', bottle:'বোতল', tube:'টিউব', vial:'ভায়াল', ampoule:'অ্যাম্পুল', sachet:'স্যাশে', box:'বক্স', pair:'জোড়া', packet:'প্যাকেট',
   medName:'ওষুধের নাম', generic:'জেনেরিক নাম', category:'ধরন', company:'কোম্পানি', strength:'স্ট্রেংথ / সাইজ', unit:'একক (Unit)', pcsPerStrip:'প্রতি পাতায় কয়টি',
   salePrice:'বিক্রয় মূল্য (প্রতি একক)', stripPrice:'পাতার দাম', barcode:'বারকোড', rack:'র‍্যাক / তাক', reorder:'সর্বনিম্ন স্টক (সতর্কতা)', active:'সক্রিয়', yes:'হ্যাঁ', no:'না',
   addMed:'নতুন ওষুধ', editMed:'ওষুধ এডিট', save:'সেভ করুন', cancel:'বাতিল', edit:'এডিট', del:'মুছুন', all:'সব', inactive:'নিষ্ক্রিয়',
@@ -459,7 +459,7 @@ en: {
   approvalNeeded:'This discount needs admin approval', adminApproval:'Admin approval', approve:'Approve', adminUser:'Admin username', adminPass:'Admin password',
   saleDone:'Sale completed', print80:'Print 80mm', print58:'Print 58mm', printA5:'Print A5', newSale:'New sale', print:'Print', close:'Close',
   invoice:'Invoice', date:'Date', time:'Time', soldBy:'Sold by', items:'Items', status:'Status', PAID:'Paid', DUE:'Due', VOID:'Void',
-  pcs:'pcs', strip:'strip', bottle:'bottle', tube:'tube', vial:'vial', ampoule:'ampoule', sachet:'sachet', box:'box', pair:'pair', packet:'packet',
+  dropU:'drop', pcs:'pcs', strip:'strip', bottle:'bottle', tube:'tube', vial:'vial', ampoule:'ampoule', sachet:'sachet', box:'box', pair:'pair', packet:'packet',
   medName:'Medicine name', generic:'Generic name', category:'Category', company:'Company', strength:'Strength / size', unit:'Unit', pcsPerStrip:'Pieces per strip',
   salePrice:'Sale price (per unit)', stripPrice:'Strip price', barcode:'Barcode', rack:'Rack / shelf', reorder:'Minimum stock (alert)', active:'Active', yes:'Yes', no:'No',
   addMed:'New medicine', editMed:'Edit medicine', save:'Save', cancel:'Cancel', edit:'Edit', del:'Delete', all:'All', inactive:'Inactive',
@@ -937,12 +937,19 @@ function pinForm() {
 }
 var AUD_IC = { LOGIN: ['🔑', ''], LOGOUT: ['🚪', 'out'], LOGIN_FAIL: ['⛔', 'bad'], OTP_FAIL: ['⛔', 'bad'], createSale: ['🛒', ''], returnSale: ['↩️', 'key'], voidSale: ['🗑️', 'bad'], receiveDue: ['💰', ''], receiveDueByPhone: ['💰', ''], saveMedicine: ['💊', ''], deleteMedicine: ['🗑️', 'bad'], importMedicines: ['📋', ''], savePurchase: ['📦', ''], quickStock: ['📲', ''], verifyEntry: ['✅', ''], adjustStock: ['⚖️', 'key'], updateBatch: ['🏷️', 'key'], saveCount: ['📋', ''], finishCount: ['🏁', ''], fixCountDiff: ['🛠️', 'key'], saveUser: ['👤', 'key'], changePassword: ['🔐', 'key'], setPin: ['🔢', 'key'], saveSettings: ['⚙️', 'key'], unlockBalance: ['🔓', 'key'], lockBalance: ['🔒', 'out'], generateOtps: ['🎟️', 'key'], resetData: ['🧨', 'bad'], loadSampleData: ['🧪', ''], saveSupplier: ['🚚', ''], saveSupplierPayment: ['💸', ''], sendTestReport: ['✉️', ''] };
 function audName(a) { var k = 'aud_' + a; var v = t(k); return v === k ? a : v; }
+function audResult(a) {
+  // Fill the {0}/{1} of the error text from the details (e.g. "outside working hours 09:00-18:00").
+  var args = [], m = String(a.Details || '').match(/(\d\d:\d\d)-(\d\d:\d\d)/);
+  if (a.Result === 'OUTSIDE_HOURS' && m) args = [m[1], m[2]];
+  var k = 'E_' + a.Result, v = t(k, args);
+  return v === k ? errText(new Error('ERR:' + a.Result)) : v.replace(/\{\d\}/g, '…');
+}
 function auditList(list) {
   if (!list || !list.length) return '<div class="empty"><div class="e">📭</div>' + t('nothing') + '</div>';
   return '<div class="tl">' + list.map(function (a) {
     var ic = AUD_IC[a.Action] || ['📝', ''];
     return '<div class="ev"><div class="ic ' + (a.Result ? 'bad' : ic[1]) + '">' + (a.Result ? '⚠️' : ic[0]) + '</div><div class="tx"><b>' + esc(a.Name || a.User || '?') + '</b> <span class="small muted">' + esc(a.User) + (a.Role ? ' · ' + esc(t(a.Role)) : '') + '</span><br>' + esc(audName(a.Action)) +
-      (a.Result ? ' <span class="badge b-red">' + esc(errText(new Error('ERR:' + a.Result))) + '</span>' : '') + (a.Details ? '<div class="d">' + esc(a.Details) + '</div>' : '') + '</div><div class="tm">' + esc(String(a.DateTime).slice(11, 16)) + '<br><span class="small">' + esc(String(a.DateTime).slice(5, 10)) + '</span></div></div>';
+      (a.Result ? ' <span class="badge b-red wrap">' + esc(audResult(a)) + '</span>' : '') + (a.Details ? '<div class="d">' + esc(a.Details) + '</div>' : '') + '</div><div class="tm">' + esc(String(a.DateTime).slice(11, 16)) + '<br><span class="small">' + esc(String(a.DateTime).slice(5, 10)) + '</span></div></div>';
   }).join('') + '</div>';
 }
 function pAudit() {
@@ -1422,7 +1429,14 @@ function receiptHeader(size) {
     '<div style="font-weight:700;font-size:' + (a5 ? '20px' : '15px') + '">' + esc(hosp()) + '</div>' +
     '<div>' + esc(LANG === 'bn' ? st.settings.addressBn : st.settings.addressEn) + '</div><div>' + esc(st.settings.phone) + (st.settings.email ? ' · ' + esc(st.settings.email) : '') + '</div>' + (a5 ? '<div style="clear:both"></div>' : '') + '</div>';
 }
-function itemUnitLabel(i) { return i.Unit === 'strip' ? t('strip') : i.Unit === 'box' ? t('boxW') : unitT(i.BaseUnit || 'pcs'); }
+function itemUnitLabel(i) {
+  if (i.Unit === 'strip') return t('strip');
+  if (i.Unit === 'box') return t('boxW');
+  var m = i.MedicineID && st.meds ? medById(i.MedicineID) : null;
+  // Eye drops show as "drop" on receipts (instead of "bottle"), so patients understand it.
+  if ((i.BaseUnit || 'pcs') === 'bottle' && m && m.Category === 'Eye Drop') return t('dropU');
+  return unitT(i.BaseUnit || 'pcs');
+}
 function receiptHTML(s, size) {
   var a5 = size === 'A5';
   var footer = (LANG === 'bn' ? st.settings.receiptFooterBn : st.settings.receiptFooterEn || '').replace('{days}', st.settings.returnDays);
