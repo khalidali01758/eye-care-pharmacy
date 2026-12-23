@@ -282,6 +282,13 @@ tr.click{cursor:pointer}tr.click:hover td{background:#f3fbf7}
 .rc table{background:none}.rc th,.rc td{padding:2px 0;border:0;background:none;font-size:11px;position:static}
 .rc .ln{border-top:1px dashed #000;margin:5px 0}
 .rc .t{display:flex;justify-content:space-between}
+/* thermal: pure black text (grey breaks up on the printer); credit readable */
+.thermal,.thermal *{color:#000!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.thermal .pcredit{font-size:10px;font-weight:700;border-top:1px dashed #000}
+.thermal .rc img{filter:grayscale(1) contrast(1.4)}
+/* blank paper after the last line so the auto-cutter cuts below the receipt.
+   The end line is almost white: print apps that crop pure-white space keep it, but it does not print. */
+.thermal .cutpad{height:20mm;border-bottom:1px solid #fafafa}
 .rc.a5{font-size:13px}.rc.a5 th,.rc.a5 td{padding:5px 6px;border-bottom:1px solid #ccc;font-size:12px}
 .rc.a5 th{background:#eee}
 .rep{font-family:Arial,"Noto Sans Bengali",sans-serif;font-size:11px}
@@ -1448,7 +1455,8 @@ function receiptHTML(s, size) {
 function doPrint(inner, size) {
   var page = size === 'A5' ? '@page{size:A5 portrait;margin:10mm}' : size === 'A4' ? '@page{size:A4;margin:10mm}' : '@page{size:' + size + 'mm auto;margin:0}';
   var w = size === 'A5' || size === 'A4' ? '100%' : (size === '58' ? '48mm' : '72mm');
-  $('printArea').innerHTML = '<style>' + page + '</style><div style="width:' + w + ';margin:0 auto;padding:' + (size === 'A5' || size === 'A4' ? '0' : '2mm 0') + '">' + inner + (size === 'A5' || size === 'A4' ? '<div class="pcredit big"><span>' + esc(hosp()) + ' · ' + t('printedAt') + ': ' + new Date().toLocaleString(LANG === 'bn' ? 'bn-BD' : 'en-GB') + '</span><span>' + CREDIT + ' ' + CREDIT_YEAR + '</span></div>' : '<div class="pcredit">— ' + CREDIT + ' ' + CREDIT_YEAR + ' —</div>') + '</div>';
+  var th = !(size === 'A5' || size === 'A4');
+  $('printArea').innerHTML = '<style>' + page + '</style><div' + (th ? ' class="thermal"' : '') + ' style="width:' + w + ';margin:0 auto;padding:' + (size === 'A5' || size === 'A4' ? '0' : '2mm 0') + '">' + inner + (size === 'A5' || size === 'A4' ? '<div class="pcredit big"><span>' + esc(hosp()) + ' · ' + t('printedAt') + ': ' + new Date().toLocaleString(LANG === 'bn' ? 'bn-BD' : 'en-GB') + '</span><span>' + CREDIT + ' ' + CREDIT_YEAR + '</span></div>' : '<div class="pcredit">— ' + CREDIT + ' ' + CREDIT_YEAR + ' —</div>') + (th ? '<div class="cutpad"></div>' : '') + '</div>';
   setTimeout(function () { window.print(); }, 150);
 }
 function printSale(s, size) { doPrint(receiptHTML(s, size), size); }
