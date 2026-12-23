@@ -46,6 +46,14 @@ label{display:block;font-size:12.5px;color:var(--mut);margin:0 0 4px;font-weight
 .expg button.on{background:var(--g3);border-color:var(--g3);color:#fff}.expg button.on small{color:#d1fae5}
 .expshow{padding:8px 12px;border-radius:10px;background:#fff7ed;margin-bottom:8px}.expshow.ok{background:#ecfdf5}
 @media(max-width:420px){.expg.mon{grid-template-columns:repeat(4,1fr)}.expg.yr{grid-template-columns:repeat(3,1fr)}}
+.dupbox{display:flex;gap:12px;align-items:center;background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:12px;margin-bottom:10px}.dupbox .e{font-size:30px}
+.duprow{padding:6px 0;font-size:15px}.duprow.red,.red{color:#be123c}
+.chip-x{display:inline-flex;align-items:center;gap:6px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:999px;padding:4px 6px 4px 12px;margin:3px;font-size:14px}.chip-x button{border:0;background:#fecdd3;color:#be123c;border-radius:999px;width:22px;height:22px;cursor:pointer}
+.mres .mi .add.st.bx{background:linear-gradient(135deg,#8b5cf6,#6d28d9);box-shadow:0 6px 14px rgba(124,58,237,.3)}
+.camp-l{border-bottom:1px dashed var(--bd);padding:10px 0}.camp-l .nm{font-weight:700}.camp-g{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1fr auto;gap:8px;align-items:end;margin-top:6px}
+.camp-g .sold{font-weight:800;font-size:18px;color:var(--g3);padding:8px 0}.camp-tot{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.camp-tot div{flex:1;min-width:110px;background:#f8fafc;border-radius:14px;padding:10px 12px}.camp-tot b{display:block;font-size:20px}
+.camp-card{border-left:5px solid #f59e0b}.camp-card.closed{border-left-color:#10b981}
+@media(max-width:700px){.camp-g{grid-template-columns:1fr 1fr 1fr}}
 .cobox{position:relative}.colist{display:none;position:absolute;left:0;right:0;top:100%;z-index:60;background:#fff;border:1px solid var(--bd);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.15);max-height:260px;overflow:auto;margin-top:4px}
 .cog{padding:6px 12px;font-size:12px;font-weight:700;color:#64748b;background:#f8fafc;position:sticky;top:0}.coi{padding:10px 12px;cursor:pointer;border-top:1px solid #f1f5f9}.coi:hover{background:#ecfdf5}
 .ventry{border-left:4px solid #fbbf24}
@@ -320,6 +328,11 @@ bn: {
   aud_LOGIN:'লগইন করেছেন', aud_LOGOUT:'লগআউট করেছেন', aud_LOGIN_FAIL:'লগইন ব্যর্থ', aud_OTP_FAIL:'ভুল OTP দিয়েছেন', aud_createSale:'বিক্রয় করেছেন', aud_returnSale:'ফেরত নিয়েছেন', aud_voidSale:'বিক্রয় বাতিল করেছেন', aud_receiveDue:'বাকি আদায়', aud_receiveDueByPhone:'বাকি আদায় (মোবাইল নং দিয়ে)', aud_saveMedicine:'ওষুধ যোগ/এডিট', aud_deleteMedicine:'ওষুধ মুছেছেন', aud_importMedicines:'ওষুধ ইমপোর্ট', aud_savePurchase:'ক্রয় এন্ট্রি', aud_quickStock:'স্ক্যান করে স্টক এন্ট্রি', aud_verifyEntry:'এন্ট্রি যাচাই', aud_adjustStock:'স্টক সমন্বয়', aud_updateBatch:'ব্যাচ এডিট', aud_saveCount:'স্টক গণনা', aud_finishCount:'স্টক মিলানো শেষ', aud_fixCountDiff:'গরমিল ঠিক করেছেন', aud_saveUser:'ইউজার যোগ/এডিট', aud_changePassword:'পাসওয়ার্ড পরিবর্তন', aud_setPin:'পিন পরিবর্তন', aud_saveSettings:'সেটিংস পরিবর্তন', aud_unlockBalance:'হিসাব খুলে দেখেছেন', aud_lockBalance:'হিসাব লক করেছেন', aud_generateOtps:'নতুন OTP তৈরি', aud_resetData:'সব ডাটা মুছেছেন', aud_loadSampleData:'টেস্ট ডাটা যোগ', aud_saveSupplier:'সাপ্লায়ার যোগ/এডিট', aud_saveSupplierPayment:'সাপ্লায়ারকে পেমেন্ট', aud_sendTestReport:'টেস্ট ইমেইল',
   otpTitle:'ডিসকাউন্ট OTP কোড', otpAdminHelp:'১০টি ৪ সংখ্যার কোড তৈরি করে নিজের কাছে রাখুন। বাইরে থাকলে কর্মচারীকে ফোনে একটা কোড বলে দিন, ডিসকাউন্ট সাথে সাথে অনুমোদন হয়ে যাবে। প্রতিটি কোড একবারই চলে।', otpNew:'নতুন ১০টি কোড তৈরি', otpNone:'এখনো কোনো কোড তৈরি হয়নি', otpLeft:'{1}টির মধ্যে {0}টি কোড বাকি আছে', otpUsedList:'ব্যবহৃত কোড', otpReplace:'নতুন কোড তৈরি করলে আগের না-ব্যবহৃত কোডগুলো বাতিল হয়ে যাবে। চালিয়ে যাবেন?', otpOnce:'প্রতিটি কোড একবারই ব্যবহার করা যাবে', otpAsk:'অ্যাডমিনের দেওয়া ৪ সংখ্যার OTP', otpHelp:'অ্যাডমিন ফোনে যে কোড বলবেন সেটা লিখুন', orWord:'অথবা অ্যাডমিন নিজে লগইন দিন',
   E_PRICE_REQUIRED:'বিক্রয় মূল্য (টাকা) দিতে হবে', E_COMPANY_REQUIRED:'কোম্পানির নাম দিতে হবে', E_BAD_PIN:'পিন ৪ থেকে ৬ সংখ্যার হতে হবে', E_BAD_OTP:'OTP কোড ভুল বা আগে ব্যবহার হয়েছে', E_OTP_LOCKED:'অনেকবার ভুল OTP দেওয়া হয়েছে, {0} মিনিট পর চেষ্টা করুন', E_OTP_DISABLED:'আজ অনেক ভুল OTP দেওয়া হয়েছে, নিরাপত্তার জন্য আজ OTP বন্ধ। অ্যাডমিন নতুন কোড তৈরি করলে আবার চলবে।', E_OTP_NOT_ALLOWED:'এখানে OTP চলবে না, অ্যাডমিনের পাসওয়ার্ড দিন',
+ back:'ফিরে যান', add:'যোগ করুন', optional:'ঐচ্ছিক', boxW:'বক্স', boxQty:'এক বক্সে কয়টা (পাতা/পিস)', boxQtyHint:'ট্যাবলেট হলে পাতা, ড্রপ হলে পিস', boxPrice:'বক্সের দাম', qsBoxQ:'এক বক্সে কয়টা (পাতা/পিস)',
+  maybeDouble:'সম্ভাব্য ডাবল এন্ট্রি ({0}-এর মতো)', dupTitle:'এই ওষুধ আগে থেকেই সিস্টেমে আছে', dupStock:'{0}: সিস্টেমে এখন স্টক {1}', dupSameExp:'একই মেয়াদের স্টক আগে থেকেই আছে: {0}', dupPending:'একই ওষুধের {0}টি এন্ট্রি যাচাইয়ের অপেক্ষায় আছে:', dupSameAll:'একই পরিমাণ ও মেয়াদ!', dupNameExists:'এই নামে ওষুধ তালিকায় আগেই আছে। নতুন ওষুধ না বানিয়ে ওটাতেই যোগ করা ভালো।', dupAsk:'ডাবল এন্ট্রি না হলে তবেই যোগ করুন।', dupYes:'হ্যাঁ, তবুও যোগ করুন', dupUseExisting:'আগের ওষুধেই যোগ করুন',
+  coNotListed:'এই নামে কোনো কোম্পানি তালিকায় নেই', coAddThis:'"{0}" তালিকায় যোগ করুন', coAskAdmin:'নতুন কোম্পানি লাগলে অ্যাডমিনকে বলুন', coListTitle:'কোম্পানির তালিকা', coListHelp:'ওষুধ এন্ট্রিতে শুধু তালিকার কোম্পানি বাছাই করা যায় ({0}টি আগে থেকেই আছে)। তালিকার বাইরে কোম্পানি লাগলে এখানে যোগ করুন।', coNewPh:'নতুন কোম্পানির নাম', coNoExtra:'আপনার যোগ করা কোনো কোম্পানি নেই',
+  camp:'ক্যাম্প', campS:'ক্যাম্প', campHelp:'সকালে ক্যাম্পে যা নেওয়া হয় আর বিকেলে যা ফেরত আসে, তার হিসাব। নেওয়া − ফেরত = বিক্রি। শুধু বিক্রির অংশ স্টক থেকে কাটবে আর বিক্রয়ে যোগ হবে।', campNew:'নতুন ক্যাম্প হিসাব', campOpenB:'চলছে', campItems:'টি ওষুধ', campTaken:'নেওয়া', campReturned:'ফেরত', campSold:'বিক্রি', campCount:'ফেরত লিখে হিসাব করুন', campPlace:'ক্যাম্পের নাম / জায়গা', campPlacePh:'যেমন: ছাতক চক্ষু ক্যাম্প', campTip:'পরামর্শ: সকালে ওষুধ নেওয়ার সময়ই "নেওয়া" লিখে সেভ করে রাখুন, তাহলে খাতার দরকার হবে না। বিকেলে শুধু "ফেরত" লিখে হিসাব শেষ করুন।', campMeds:'ক্যাম্পের ওষুধ', campAddMed:'উপরে খুঁজে বা স্ক্যান করে ওষুধ যোগ করুন', campAlready:'এই ওষুধ আগেই যোগ করা আছে', campSaveOpen:'সেভ করুন (পরে শেষ করব)', campClose:'হিসাব শেষ করুন', campSavedOpen:'ক্যাম্প চলছে, পরে ফেরত লিখে শেষ করুন', campConfirm:'{0}টি বিক্রি (৳ {1}) স্টক থেকে কাটা হবে আর বিক্রয়ে যোগ হবে। নিশ্চিত?', campDone:'ক্যাম্পের হিসাব শেষ', campMissing:'{0}টি ওষুধের ফেরত এখনো লেখা হয়নি', campByCo:'কোম্পানি অনুযায়ী', campReport:'ক্যাম্পের হিসাব', campSignStaff:'কর্মচারীর স্বাক্ষর', campSignAdmin:'অ্যাডমিনের স্বাক্ষর',
+  E_COMPANY_NOT_LISTED:'"{0}" কোম্পানির তালিকায় নেই। তালিকা থেকে বাছাই করুন বা অ্যাডমিনকে যোগ করতে বলুন।', E_COMPANY_EXISTS:'এই কোম্পানি তালিকায় আগেই আছে: {0}', E_COMPANY_IN_USE:'এই কোম্পানির {0}টি ওষুধ আছে, তাই মুছা যাবে না', E_CAMP_NEED_PLACE:'ক্যাম্পের নাম/জায়গা লিখুন', E_CAMP_BAD_RETURN:'{0}: ফেরত নেওয়ার চেয়ে বেশি হতে পারে না', E_CAMP_NEED_RETURN:'{0}: ফেরত কয়টা এসেছে লিখুন (না এলে 0)', E_CAMP_CLOSED:'এই ক্যাম্পের হিসাব আগেই শেষ হয়েছে', E_CAMP_DUP_LINE:'{0} দুইবার যোগ করা হয়েছে',
   count:'স্টক মিলানো', countS:'মিলানো', countHelp:'তাকের ওষুধ গুনে ঘরে সংখ্যা লিখুন, তারপর Enter চাপুন। মিলে গেলে সবুজ, না মিললে লাল গরমিল দেখাবে।',
   sysQty:'সিস্টেমে', counted:'গোনা', matched:'মিলেছে', mismatch:'গরমিল', remaining:'বাকি', countedOf:'গোনা হয়েছে',
   countFinish:'আজকের স্টক মিলানো শেষ করুন', countDoneMsg:'আজকের স্টক মিলানো সম্পন্ন', countNotDone:'আজকের স্টক এখনো মিলানো হয়নি', countNow:'এখন মিলান',
@@ -410,6 +423,11 @@ en: {
   aud_LOGIN:'Logged in', aud_LOGOUT:'Logged out', aud_LOGIN_FAIL:'Login failed', aud_OTP_FAIL:'Wrong OTP', aud_createSale:'Made a sale', aud_returnSale:'Took a return', aud_voidSale:'Voided a sale', aud_receiveDue:'Collected due', aud_receiveDueByPhone:'Collected due (by phone no.)', aud_saveMedicine:'Added/edited medicine', aud_deleteMedicine:'Deleted medicine', aud_importMedicines:'Imported medicines', aud_savePurchase:'Purchase entry', aud_quickStock:'Scan stock entry', aud_verifyEntry:'Verified entry', aud_adjustStock:'Stock adjustment', aud_updateBatch:'Edited batch', aud_saveCount:'Stock count', aud_finishCount:'Finished stock count', aud_fixCountDiff:'Fixed count mismatch', aud_saveUser:'Added/edited user', aud_changePassword:'Changed password', aud_setPin:'Changed PIN', aud_saveSettings:'Changed settings', aud_unlockBalance:'Opened amounts', aud_lockBalance:'Locked amounts', aud_generateOtps:'Made new OTP codes', aud_resetData:'Deleted all data', aud_loadSampleData:'Added test data', aud_saveSupplier:'Added/edited supplier', aud_saveSupplierPayment:'Paid supplier', aud_sendTestReport:'Test email',
   otpTitle:'Discount OTP codes', otpAdminHelp:'Make 10 four-digit codes and keep them. When you are away, tell staff one code by phone and the discount is approved at once. Each code works once.', otpNew:'Make 10 new codes', otpNone:'No codes yet', otpLeft:'{0} of {1} codes left', otpUsedList:'Used codes', otpReplace:'Making new codes cancels the unused old ones. Continue?', otpOnce:'Each code can be used only once', otpAsk:'4-digit OTP from admin', otpHelp:'Type the code the admin tells you by phone', orWord:'or admin logs in',
   E_PRICE_REQUIRED:'Sale price is required', E_COMPANY_REQUIRED:'Company is required', E_BAD_PIN:'PIN must be 4 to 6 digits', E_BAD_OTP:'Wrong or already used OTP', E_OTP_LOCKED:'Too many wrong OTPs, try again in {0} minutes', E_OTP_DISABLED:'Too many wrong OTPs today; OTP is off for today. It works again when the admin makes new codes.', E_OTP_NOT_ALLOWED:'OTP is not allowed here, use the admin password',
+ back:'Back', add:'Add', optional:'optional', boxW:'box', boxQty:'Per box (strips/pcs)', boxQtyHint:'strips for tablets, pieces for drops', boxPrice:'Box price', qsBoxQ:'Per box (strips/pcs)',
+  maybeDouble:'Possible double entry (like {0})', dupTitle:'This medicine is already in the system', dupStock:'{0}: stock now {1}', dupSameExp:'Stock with the same expiry already exists: {0}', dupPending:'{0} entries of the same medicine are waiting for verification:', dupSameAll:'Same qty and expiry!', dupNameExists:'A medicine with this name already exists. Better add to it than make a new one.', dupAsk:'Add only if this is not a double entry.', dupYes:'Yes, add anyway', dupUseExisting:'Add to the existing medicine',
+  coNotListed:'No company with this name in the list', coAddThis:'Add "{0}" to the list', coAskAdmin:'Ask the admin to add a new company', coListTitle:'Company list', coListHelp:'Medicine entry allows only companies from the list ({0} built in). Add other companies here.', coNewPh:'New company name', coNoExtra:'No companies added by you',
+  camp:'Camp', campS:'Camp', campHelp:'What goes to a camp in the morning and what comes back in the evening. Taken − returned = sold. Only the sold part leaves stock and becomes a sale.', campNew:'New camp', campOpenB:'Running', campItems:'medicines', campTaken:'Taken', campReturned:'Returned', campSold:'Sold', campCount:'Enter returns & finish', campPlace:'Camp name / place', campPlacePh:'e.g. Chhatak eye camp', campTip:'Tip: enter "taken" in the morning and save, so no paper book is needed. In the evening just enter "returned" and finish.', campMeds:'Camp medicines', campAddMed:'Search or scan above to add medicines', campAlready:'Already added', campSaveOpen:'Save (finish later)', campClose:'Finish camp', campSavedOpen:'Camp is running; enter returns later to finish', campConfirm:'{0} sold (৳ {1}) will leave stock and become a sale. Sure?', campDone:'Camp finished', campMissing:'Returns not entered for {0} medicines', campByCo:'By company', campReport:'Camp report', campSignStaff:'Staff signature', campSignAdmin:'Admin signature',
+  E_COMPANY_NOT_LISTED:'"{0}" is not in the company list. Pick from the list or ask the admin to add it.', E_COMPANY_EXISTS:'Already in the list: {0}', E_COMPANY_IN_USE:'{0} medicines use this company, so it cannot be removed', E_CAMP_NEED_PLACE:'Enter the camp name/place', E_CAMP_BAD_RETURN:'{0}: returned cannot be more than taken', E_CAMP_NEED_RETURN:'{0}: enter how many came back (0 if none)', E_CAMP_CLOSED:'This camp is already finished', E_CAMP_DUP_LINE:'{0} is added twice',
   count:'Stock Count', countS:'Count', countHelp:'Count the medicine on the shelf, type the number and press Enter. Green = matched, red = mismatch.',
   sysQty:'System', counted:'Counted', matched:'Matched', mismatch:'Mismatch', remaining:'Remaining', countedOf:'Counted',
   countFinish:"Finish today's stock count", countDoneMsg:"Today's stock count is complete", countNotDone:"Today's stock has not been counted yet", countNow:'Count now',
@@ -493,7 +511,7 @@ function t(k, p) {
 function esc(s) { return String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function n2(v) { var n = parseFloat(v); return isNaN(n) ? 0 : Math.round(n * 100) / 100; }
 function fmt(v) { return n2(v).toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 2 }); }
-var APP_VERSION = '2.3', CREDIT = 'Designed & Developed by <b>Khalid Ali</b>', CREDIT_YEAR = '© 2026';
+var APP_VERSION = '2.4', CREDIT = 'Designed & Developed by <b>Khalid Ali</b>', CREDIT_YEAR = '© 2026';
 function creditHTML(cls) { return '<div class="' + (cls || 'credit') + '" onclick="aboutApp()" title="' + t('about') + '">' + CREDIT + ' <span class="cy">' + CREDIT_YEAR + ' · v' + APP_VERSION + '</span></div>'; }
 function aboutApp() {
   modal('<div style="text-align:center"><img src="' + LOGO + '" style="width:110px;border-radius:18px;box-shadow:0 8px 20px rgba(0,0,0,.08)"><h2 style="margin:12px 0 2px">' + esc(hosp()) + '</h2><div class="muted">' + t('appTitle') + '</div>' +
@@ -533,13 +551,28 @@ function expBadge(days) {
   if (days <= lv[0]) return '<span class="badge b-yel">' + txt + '</span>';
   return '';
 }
+/* pack sizes: piece -> strip (pata) -> box */
+function perU(m, u) { if (!m) return 1; if (u === 'strip') return Number(m.PcsPerStrip) || 0; if (u === 'box') return Number(m.PcsPerBox) || 0; return 1; }
+function uPrice(m, u) { return u === 'strip' ? m.StripPrice : u === 'box' ? m.BoxPrice : m.SalePrice; }
+function uName(m, u) { return u === 'strip' ? t('strip') : u === 'box' ? t('boxW') : unitT((m && m.Unit) || 'pcs'); }
+function unitOpts(m, withCount) {
+  var o = [{ v: 'pcs', l: unitT(m.Unit || 'pcs') }];
+  if (m.PcsPerStrip > 0) o.push({ v: 'strip', l: t('strip') + (withCount ? ' (' + m.PcsPerStrip + ')' : '') });
+  if (m.PcsPerBox > 0) o.push({ v: 'box', l: t('boxW') + (withCount ? ' (' + m.PcsPerBox + ')' : '') });
+  return o;
+}
+/** "77 pcs (1 box + 2 strip + 7)" */
+function packText(m, q) {
+  var parts = [], r = q;
+  if (m.PcsPerBox > 0 && r >= m.PcsPerBox) { parts.push(Math.floor(r / m.PcsPerBox) + ' ' + t('boxW')); r = r % m.PcsPerBox; }
+  if (m.PcsPerStrip > 0 && r >= m.PcsPerStrip) { parts.push(Math.floor(r / m.PcsPerStrip) + ' ' + t('strip')); r = r % m.PcsPerStrip; }
+  if (r || !parts.length) parts.push(r + (parts.length ? '' : ' ' + unitT(m.Unit || 'pcs')));
+  return parts.join(' + ');
+}
 function stockText(m, q) {
   if (q === undefined) q = m.sellable;
   var u = unitT(m.Unit || 'pcs');
-  if (m.PcsPerStrip > 0) {
-    var s = Math.floor(q / m.PcsPerStrip), r = q % m.PcsPerStrip;
-    return q + ' ' + u + ' <span class="muted small">(' + s + ' ' + t('strip') + (r ? ' + ' + r : '') + ')</span>';
-  }
+  if ((m.PcsPerStrip > 0 && q >= m.PcsPerStrip) || (m.PcsPerBox > 0 && q >= m.PcsPerBox)) return q + ' ' + u + ' <span class="muted small">(' + packText(m, q) + ')</span>';
   return q + ' ' + u;
 }
 
@@ -677,7 +710,7 @@ function logout() { rawCall('logout', [st.token], true).catch(function () {}); L
 
 function loadInit() {
   return call('getInitData').then(function (d) {
-    st.user = d.user; st.settings = d.settings; st.meds = d.medicines; st.suppliers = d.suppliers; st.cats = d.categories; st.today = d.today; st.countStatus = d.countStatus;
+    st.user = d.user; st.settings = d.settings; st.meds = d.medicines; st.suppliers = d.suppliers; st.cats = d.categories; if (d.companies) { COMPANIES_TOP = d.companies.top; COMPANIES_ALL = d.companies.all; COMPANIES_EXTRA = d.companies.extra || []; } st.today = d.today; st.countStatus = d.countStatus;
     renderShell();
     go(st.user.role === 'seller' ? 'pos' : 'dash');
     expiryPopup();
@@ -690,6 +723,7 @@ function loadInit() {
 function refreshMeds() { return callQuiet('getMedicines').then(function (m) { st.meds = m; return m; }); }
 
 var COMPANIES_TOP = ["Square", "Incepta", "Popular", "ACI", "Beximco", "Renata", "Eskayef (SK+F)", "Opsonin", "Healthcare", "Aristopharma", "Drug International", "Radiant", "ACME", "General", "Ibn Sina", "Ziska", "Navana", "Orion", "Beacon", "Everest"];
+var COMPANIES_EXTRA = [];
 var COMPANIES_ALL = ["ACI HealthCare", "ACME Laboratories", "Active Fine Chemicals", "Ad-din Pharmaceuticals", "Agrovet Pharma", "Ajanta Pharma", "Al Madina Pharmaceuticals", "Albion Laboratories", "Alco Pharma", "Alcon (Novartis)", "Allergan (AbbVie)", "Allied Pharmaceuticals", "Ambee Pharmaceuticals", "Amico Laboratories", "Amulet Pharmaceuticals", "APC Pharmaceuticals", "Apex Pharma", "Apollo Pharmaceutical", "Asiatic Laboratories", "Astra Biopharmaceuticals", "AZTEC Pharmaceuticals", "Bangladesh Antibiotic Industries", "Bausch & Lomb", "Bengal Techno Pharma", "Benham Pharmaceuticals", "Biopharma", "Bios Pharmaceuticals", "Bridge Pharmaceuticals", "Central Pharmaceuticals", "Chemist Laboratories", "Cipla", "Concord Pharmaceuticals", "Cosmic Pharma", "Cosmo Pharma Laboratories", "Dayee Laboratories", "DBL Pharmaceuticals", "Decent Pharma", "Deeplaid Laboratories", "Delta Pharma", "Desh Pharmaceuticals", "Doctor's Chemical Works", "Edruc", "Entod", "Eon Pharmaceuticals", "Essential Drugs Company (EDCL)", "Ethical Drugs", "Euro Pharma", "F n F Pharmaceuticals", "FDC (India)", "G A Company", "Gentry Pharmaceuticals", "Genvio Pharma", "Get Well", "Global Capsules", "Globe Pharmaceuticals", "Globex Pharmaceuticals", "Goodman Pharmaceuticals", "Greenland Pharmaceuticals", "GSK Bangladesh", "Guardian Healthcare", "Hallmark Pharmaceuticals", "Hamdard Laboratories", "Hosaf Gene Cure", "Hudson Pharmaceuticals", "Incepta Vaccine", "Indo-Bangla Pharmaceuticals", "Innova Pharmaceuticals", "Intas", "Jalalabad Pharmaceutical", "Jams Pharmaceuticals", "Jayson Pharmaceuticals", "Jenphar Bangladesh", "JMI Syringes & Medical Devices", "Julphar Bangladesh", "Kemiko Pharmaceuticals", "Kumudini Pharma", "Labaid Pharmaceuticals", "Leon Pharmaceuticals", "Libra Infusions", "MAKS Drug", "Marksman Pharmaceuticals", "Medicon Pharmaceuticals", "Medimet Pharmaceuticals", "MedOne BD", "Millat Pharmaceuticals", "Modern Pharmaceuticals", "Momtaz Pharmaceuticals", "Monicopharma", "MST Pharma & Healthcare", "Mundipharma Bangladesh", "Mystic Pharmaceuticals", "NAAFCO Pharma", "National Laboratories", "Neopharma", "Nipa Pharmaceuticals", "NIPRO JMI Pharma", "Novartis Bangladesh", "Novelta Bestway", "Novo Healthcare & Pharma", "Novo Nordisk", "Nuvista Pharma", "Oasis Laboratories", "One Pharma", "Opso Saline", "Organic Healthcare", "Oriental Laboratories", "Orion Infusion", "Pacific Pharmaceuticals", "Peoples Pharma", "Pharma Solutions", "Pharmadesh Laboratories", "Pharmasia", "Pharmik Laboratories", "Premier Pharmaceuticals", "Prime Pharmaceuticals", "Pristine Pharmaceuticals", "Quality Pharmaceuticals", "Rangs Pharmaceuticals", "Rasa Pharmaceuticals", "Reliance Pharmaceuticals", "Reman Drug Laboratories", "Rephco Pharmaceuticals", "Roche Bangladesh", "Salton Pharmaceuticals", "Sanofi Bangladesh", "Santen", "Seema Pharmaceuticals", "Sharif Pharmaceuticals", "SHINIL Pharma", "Silco Pharmaceuticals", "Silva Pharmaceuticals", "SMC Enterprise", "Somatec Pharmaceuticals", "Sun Pharma (India)", "Sun Pharmaceutical (Bangladesh)", "Sunrise Laboratories", "Super Power Pharmaceuticals", "Supreme Pharmaceuticals", "Synovia Pharma", "Team Pharmaceuticals", "Techno Drugs", "The White Horse Pharmaceuticals", "Therapeutics Bangladesh", "UniMed UniHealth", "Union Pharmaceuticals", "Unique Pharmaceuticals", "United Chemicals & Pharmaceuticals", "Veritas Pharmaceuticals", "Virgo Pharmaceuticals", "Zaman Pharmaceuticals", "Zenith Pharmaceuticals"];
 /** Company picker with search: type to filter; popular companies first, then companies already used, then all A-Z. Typed text that is not in the list is kept as a new company. */
 function companyField(id, value, req) {
@@ -697,15 +731,32 @@ function companyField(id, value, req) {
 }
 function coList(id) {
   var q = $(id).value.trim().toLowerCase(), L = $(id + 'L');
-  var used = {}; (st.meds || []).forEach(function (m) { if (m.Company) used[m.Company] = 1; });
-  var known = {}; COMPANIES_TOP.concat(COMPANIES_ALL).forEach(function (c) { known[c] = 1; });
-  var extra = Object.keys(used).filter(function (c) { return !known[c]; }).sort();
+  var extra = COMPANIES_EXTRA.slice();
   var f = function (c) { return !q || c.toLowerCase().indexOf(q) >= 0; };
   var grp = function (title, list) { list = list.filter(f); return list.length ? '<div class="cog">' + title + '</div>' + list.map(function (c) { return '<div class="coi" onmousedown="event.preventDefault();coPick(\'' + id + '\',this.textContent)">' + esc(c) + '</div>'; }).join('') : ''; };
   var h = grp(t('popularCo'), COMPANIES_TOP) + grp(t('usedCo'), extra) + grp(t('allCo'), COMPANIES_ALL.filter(function (c) { return !q || COMPANIES_TOP.indexOf(c) < 0; }));
-  if (!h) h = '<div class="cog">' + t('newCo') + ': <b>' + esc($(id).value) + '</b></div>';
+  if (!h) h = '<div class="cog red">' + t('coNotListed') + '</div>' + (isAdmin() ? '<div class="coi" onmousedown="event.preventDefault();coAdd(\'' + id + '\')">➕ ' + t('coAddThis', [esc($(id).value.trim())]) + '</div>' : '<div class="cog">' + t('coAskAdmin') + '</div>');
   L.innerHTML = h; L.style.display = 'block';
 }
+function companyCanon(v) {
+  var k = String(v || '').toLowerCase().replace(/\s+/g, ''); if (!k) return '';
+  var all = COMPANIES_TOP.concat(COMPANIES_ALL, COMPANIES_EXTRA);
+  for (var i = 0; i < all.length; i++) if (all[i].toLowerCase().replace(/\s+/g, '') === k) return all[i];
+  return '';
+}
+function coAdd(id) {
+  var v = $(id).value.trim(); if (!v) return;
+  call('addCompany', v).then(function (c) { COMPANIES_EXTRA = c.extra; coPick(id, companyCanon(v) || v); toast(t('saved'), 'ok'); }).catch(fail);
+}
+function coCard() {
+  return '<div class="card"><h3>🏭 ' + t('coListTitle') + '</h3><p class="small muted">' + t('coListHelp', [COMPANIES_TOP.length + COMPANIES_ALL.length]) + '</p>' +
+    '<div class="row" style="gap:8px"><div class="f"><input id="coNew" placeholder="' + t('coNewPh') + '"></div><button class="btn p" onclick="coAddNew()">➕ ' + t('add') + '</button></div><div id="coExtra" style="margin-top:10px">' + coExtraHTML() + '</div></div>';
+}
+function coExtraHTML() {
+  return COMPANIES_EXTRA.length ? COMPANIES_EXTRA.map(function (c) { return '<span class="chip-x">' + esc(c) + ' <button onclick="coRemove(this.parentNode.firstChild.textContent.trim())">✕</button></span>'; }).join('') : '<span class="muted small">' + t('coNoExtra') + '</span>';
+}
+function coAddNew() { var v = val('coNew').trim(); if (!v) return; call('addCompany', v).then(function (c) { COMPANIES_EXTRA = c.extra; $('coNew').value = ''; setHTML('coExtra', coExtraHTML()); toast(t('saved'), 'ok'); }).catch(fail); }
+function coRemove(v) { if (!window.confirm(t('confirm'))) return; call('removeCompany', v).then(function (c) { COMPANIES_EXTRA = c.extra; setHTML('coExtra', coExtraHTML()); }).catch(fail); }
 function coPick(id, v) { $(id).value = v; $(id + 'L').style.display = 'none'; $(id).blur(); }
 function setCompany(id, v) { if ($(id)) $(id).value = v || ''; }
 var NAV = [
@@ -715,6 +766,7 @@ var NAV = [
   { id: 'qstock', ic: '📲', r: ['admin', 'seller'] },
   { id: 'count', ic: '📋', r: ['admin', 'seller', 'viewer'] },
   { id: 'verify', ic: '✅', r: ['admin', 'seller', 'viewer'] },
+  { id: 'camp', ic: '🏕️', r: ['admin', 'seller', 'viewer'] },
   { id: 'purchase', ic: '📦', r: ['admin'] },
   { id: 'sales', ic: '🧾', r: ['admin', 'seller', 'viewer'] },
   { id: 'due', ic: '💰', r: ['admin', 'seller', 'viewer'] },
@@ -748,7 +800,7 @@ function go(page) {
   $('side').classList.remove('open');
   var d = new Date();
   $('pageTitle').innerHTML = nav.ic + ' ' + navT(page) + '<small>' + d.toLocaleDateString(LANG === 'bn' ? 'bn-BD' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + '</small>';
-  var fn = { dash: pDash, pos: pPOS, stock: pStock, purchase: pPurchase, qstock: pQStock, count: pCount, verify: pVerify, sales: pSales, due: pDue, suppliers: pSuppliers, reports: pReports, audit: pAudit, users: pUsers, settings: pSettings }[page];
+  var fn = { dash: pDash, pos: pPOS, stock: pStock, purchase: pPurchase, qstock: pQStock, count: pCount, verify: pVerify, camp: pCamp, sales: pSales, due: pDue, suppliers: pSuppliers, reports: pReports, audit: pAudit, users: pUsers, settings: pSettings }[page];
   fn();
   window.scrollTo(0, 0);
 }
@@ -929,6 +981,141 @@ function otpPrint() {
   var o = st.otp; if (!o) return;
   doPrint('<div class="rc"><div class="c bold">' + esc(hosp()) + '</div><div class="c">' + t('otpTitle') + '</div><div class="ln"></div>' + o.codes.filter(function (c) { return c.Status === 'unused'; }).map(function (c, i) { return '<div class="t"><span>' + (i + 1) + '.</span><span style="font-size:16px;font-weight:700;letter-spacing:3px">' + esc(c.Code) + '</span></div>'; }).join('') + '<div class="ln"></div><div class="c">' + t('otpOnce') + '</div></div>', '80');
 }
+/* ================================================================ */
+/* Camp: medicines go out in the morning, returns counted at day end */
+/* ================================================================ */
+function pCamp() {
+  st.campF = st.campF || { from: addDays(st.today, -30), to: st.today };
+  if (st.camp) return campEdit();
+  var F = st.campF, w = can(['admin', 'seller']);
+  $('main').innerHTML = '<h2>🏕️ ' + t('camp') + '</h2><p class="small muted">' + t('campHelp') + '</p>' +
+    (w ? '<div style="margin-bottom:12px"><button class="btn p lg" onclick="campNew()">➕ ' + t('campNew') + '</button></div>' : '') +
+    '<div id="campOpen"></div><div class="card"><div class="row" style="flex-wrap:wrap;gap:8px">' + field('cfF', t('from'), F.from, 'date') + field('cfT', t('to'), F.to, 'date') +
+    '<div><label>&nbsp;</label><button class="btn p" onclick="st.campF={from:val(\'cfF\'),to:val(\'cfT\')};pCamp()">🔍 ' + t('show') + '</button></div><div><label>&nbsp;</label><button class="btn o" onclick="campPrintList()">🖨 ' + t('print') + '</button></div></div></div>' +
+    '<div class="card tbl-wrap" style="padding:0" id="campList"><div class="empty"><div class="e">⏳</div>' + t('loadingTxt') + '</div></div>';
+  call('getCamps', F.from, F.to).then(function (list) {
+    st.camps = list;
+    var open = list.filter(function (c) { return c.Status === 'open'; }), done = list.filter(function (c) { return c.Status === 'closed'; });
+    setHTML('campOpen', open.map(function (c) {
+      return '<div class="card camp-card"><div class="row" style="flex-wrap:wrap;gap:8px"><div class="f"><b style="font-size:17px">🏕️ ' + esc(c.Place) + '</b> <span class="badge b-yel">⏳ ' + t('campOpenB') + '</span><div class="small muted">' + esc(c.Date) + ' · ' + esc(c.User) + ' · ' + c.items.length + ' ' + t('campItems') + ' · ' + t('campTaken') + ' ' + c.Taken + '</div></div>' +
+        (w ? '<button class="btn p" onclick="campOpenEdit(\'' + esc(c.ID) + '\')">✍️ ' + t('campCount') + '</button>' : '') + '</div></div>';
+    }).join(''));
+    var tot = function (k) { return done.reduce(function (a, c) { return a + (Number(c[k]) || 0); }, 0); };
+    setHTML('campList', done.length ? '<table><tr><th>' + t('date') + '</th><th>' + t('campPlace') + '</th><th class="n">' + t('campTaken') + '</th><th class="n">' + t('campReturned') + '</th><th class="n">' + t('campSold') + '</th><th class="n">' + t('amount') + '</th><th>' + t('invoice') + '</th><th class="hide-m">' + t('user') + '</th></tr>' +
+      done.map(function (c, i) { return '<tr class="click" onclick="campDetail(\'' + esc(c.ID) + '\')"><td>' + esc(c.Date) + '</td><td><b>' + esc(c.Place) + '</b></td><td class="n">' + c.Taken + '</td><td class="n">' + c.Returned + '</td><td class="n"><b>' + c.Sold + '</b></td><td class="n">' + fmt(c.Amount) + '</td><td>' + esc(c.InvoiceNo || '—') + '</td><td class="hide-m">' + esc(c.ClosedBy || c.User) + '</td></tr>'; }).join('') +
+      '<tr class="bold"><td colspan="2">' + t('total') + ' (' + done.length + ')</td><td class="n">' + tot('Taken') + '</td><td class="n">' + tot('Returned') + '</td><td class="n">' + tot('Sold') + '</td><td class="n">' + fmt(tot('Amount')) + '</td><td colspan="2"></td></tr></table>'
+      : '<div class="empty"><div class="e">🏕️</div>' + t('nothing') + '</div>');
+  }).catch(fail);
+}
+function campNew() { st.camp = { Date: st.today, Place: '', Note: '', items: [] }; campEdit(); }
+function campOpenEdit(id) {
+  var c = (st.camps || []).filter(function (x) { return x.ID === id; })[0]; if (!c) return;
+  st.camp = { ID: c.ID, Date: c.Date, Place: c.Place, Note: c.Note, items: c.items.map(function (x) { return { MedicineID: x.MedicineID, Unit: x.Unit, Taken: x.Taken, Returned: x.Returned }; }) };
+  campEdit();
+}
+function campEdit() {
+  var C = st.camp;
+  $('main').innerHTML = '<div class="row" style="margin-bottom:8px"><button class="btn o" onclick="st.camp=null;pCamp()">← ' + t('back') + '</button><h2 class="f" style="margin:0 0 0 8px">🏕️ ' + (C.ID ? esc(C.ID) : t('campNew')) + '</h2></div>' +
+    '<div class="card"><div class="grid g3">' + field('cpD', t('date'), C.Date, 'date', 'onchange="st.camp.Date=this.value"') + field('cpP', t('campPlace') + ' *', C.Place, 'text', 'oninput="st.camp.Place=this.value" placeholder="' + t('campPlacePh') + '"') + field('cpN', t('note'), C.Note, 'text', 'oninput="st.camp.Note=this.value"') + '</div>' +
+    '<div class="small muted" style="margin-top:8px">💡 ' + t('campTip') + '</div></div>' +
+    '<div class="card"><h3>💊 ' + t('campMeds') + '</h3><div class="row" style="gap:8px"><div class="f cobox"><input id="cpQ" placeholder="🔍 ' + t('searchMed') + '" autocomplete="off" oninput="campSearch()" onfocus="campSearch()" onblur="setTimeout(function(){var l=$(\'cpQL\');if(l)l.style.display=\'none\'},180)"><div class="colist" id="cpQL"></div></div>' +
+    '<button class="btn b" onclick="scanBarcode(campScanned)">📷</button></div><div id="cpLines"></div><div id="cpTot"></div></div>' +
+    '<div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:20px">' + (C.ID ? '<button class="btn r" onclick="campDelete()">🗑 ' + t('del') + '</button>' : '') + '<div class="f"></div><button class="btn o lg" onclick="campSave(false)">💾 ' + t('campSaveOpen') + '</button><button class="btn p lg" onclick="campSave(true)">✅ ' + t('campClose') + '</button></div>';
+  campLines();
+}
+function campSearch() {
+  var q = val('cpQ').trim().toLowerCase(), L = $('cpQL');
+  var list = st.meds.filter(function (m) { return m.Active !== 'no' && (!q || (m.Name + ' ' + (m.Strength || '') + ' ' + (m.Company || '') + ' ' + (m.Barcode || '')).toLowerCase().indexOf(q) >= 0); }).slice(0, 12);
+  L.innerHTML = list.length ? list.map(function (m) { return '<div class="coi" onmousedown="event.preventDefault();campAdd(\'' + m.ID + '\')"><b>' + esc(medLabel(m)) + '</b> <span class="small muted">' + esc(m.Company || '') + ' · ' + t('stock_') + ' ' + m.sellable + '</span></div>'; }).join('') : '<div class="cog">' + t('nothing') + '</div>';
+  L.style.display = 'block';
+}
+function campScanned(code) { var m = st.meds.filter(function (x) { return x.Barcode === code; })[0]; if (!m) return toast(t('notFoundBarcode', [code]), 'err'); campAdd(m.ID); }
+function campAdd(id) {
+  var m = medById(id); if (!m) return;
+  if (st.camp.items.some(function (x) { return x.MedicineID === id; })) { toast(t('campAlready'), 'warn'); }
+  else st.camp.items.push({ MedicineID: id, Unit: 'pcs', Taken: '', Returned: '' });
+  $('cpQ').value = ''; $('cpQL').style.display = 'none';
+  campLines();
+  var i = st.camp.items.length - 1; setTimeout(function () { var e = $('cpT_' + i); if (e) e.focus(); }, 30);
+}
+function campLines() {
+  var C = st.camp;
+  setHTML('cpLines', C.items.length ? C.items.map(function (x, i) {
+    var m = medById(x.MedicineID) || { Name: '?', Unit: 'pcs' };
+    var sold = x.Taken !== '' && x.Returned !== '' ? Number(x.Taken) - Number(x.Returned) : '';
+    var price = uPrice(m, x.Unit) || 0;
+    return '<div class="camp-l"><div class="row"><div class="f"><span class="nm">' + (i + 1) + '. ' + esc(medLabel(m)) + '</span> <span class="small muted">' + esc(m.Company || '') + ' · ' + t('stock_') + ' ' + stockText(m, m.sellable) + '</span></div><button class="btn sm o" onclick="st.camp.items.splice(' + i + ',1);campLines()">✕</button></div>' +
+      '<div class="camp-g">' + (unitOpts(m).length > 1 ? selectField('cpU_' + i, t('unit'), unitOpts(m, true), x.Unit, 'onchange="st.camp.items[' + i + '].Unit=this.value;campLines()"') : '<div><label>' + t('unit') + '</label><div style="padding:8px 0">' + esc(unitT(m.Unit)) + '</div></div>') +
+      field('cpT_' + i, '📤 ' + t('campTaken'), x.Taken, 'number', 'min="1" inputmode="numeric" oninput="st.camp.items[' + i + '].Taken=this.value;campTot()"') +
+      field('cpR_' + i, '📥 ' + t('campReturned'), x.Returned, 'number', 'min="0" inputmode="numeric" oninput="st.camp.items[' + i + '].Returned=this.value;campTot()"') +
+      '<div><label>🛒 ' + t('campSold') + '</label><div class="sold" id="cpS_' + i + '">' + (sold === '' ? '—' : sold) + '</div></div><div><label>' + t('amount') + '</label><div style="padding:8px 0" id="cpA_' + i + '">' + (sold === '' ? '—' : fmt(sold * price)) + '</div></div></div></div>';
+  }).join('') : '<div class="empty"><div class="e">💊</div>' + t('campAddMed') + '</div>');
+  campTot();
+}
+function campTot() {
+  var C = st.camp, tk = 0, rt = 0, sd = 0, amt = 0, missing = 0;
+  C.items.forEach(function (x, i) {
+    var m = medById(x.MedicineID) || {}, T = Number(x.Taken) || 0, R = x.Returned === '' ? null : Number(x.Returned) || 0;
+    tk += T; if (R === null) missing++; else { rt += R; sd += T - R; amt += (T - R) * (uPrice(m, x.Unit) || 0); }
+    var s = $('cpS_' + i), a = $('cpA_' + i);
+    if (s) { s.textContent = R === null || !T ? '—' : (T - R); s.style.color = R !== null && R > T ? '#be123c' : ''; }
+    if (a) a.textContent = R === null || !T ? '—' : fmt((T - R) * (uPrice(m, x.Unit) || 0));
+  });
+  setHTML('cpTot', C.items.length ? '<div class="camp-tot"><div>📤 ' + t('campTaken') + '<b>' + tk + '</b></div><div>📥 ' + t('campReturned') + '<b>' + rt + '</b></div><div>🛒 ' + t('campSold') + '<b>' + sd + '</b></div><div>💵 ' + t('amount') + '<b>' + money(amt) + '</b></div></div>' + (missing ? '<div class="small muted" style="margin-top:6px">⏳ ' + t('campMissing', [missing]) + '</div>' : '') : '');
+}
+function campPayload() {
+  var C = st.camp;
+  return { ID: C.ID, Date: C.Date, Place: C.Place, Note: C.Note, items: C.items.map(function (x) { return { MedicineID: x.MedicineID, Unit: x.Unit, Taken: x.Taken, Returned: x.Returned }; }) };
+}
+function campSave(close) {
+  var C = st.camp;
+  if (!String(C.Place || '').trim()) { toast(t('E_CAMP_NEED_PLACE'), 'err'); $('cpP').focus(); return; }
+  if (!C.items.length) return toast(t('campAddMed'), 'err');
+  for (var i = 0; i < C.items.length; i++) {
+    var x = C.items[i], m = medById(x.MedicineID);
+    if (!(Number(x.Taken) > 0)) { toast(t('qsNeedQty') + ': ' + medLabel(m), 'err'); $('cpT_' + i).focus(); return; }
+    if (x.Returned !== '' && Number(x.Returned) > Number(x.Taken)) { toast(t('E_CAMP_BAD_RETURN', [medLabel(m)]), 'err'); $('cpR_' + i).focus(); return; }
+    if (close && x.Returned === '') { toast(t('E_CAMP_NEED_RETURN', [medLabel(m)]), 'err'); $('cpR_' + i).focus(); return; }
+  }
+  call('saveCamp', campPayload()).then(function (c) {
+    st.camp.ID = c.ID;
+    if (!close) { toast(t('saved') + ' · ' + t('campSavedOpen'), 'ok'); st.camp = null; return pCamp(); }
+    if (!window.confirm(t('campConfirm', [c.Sold, fmt(c.Amount)]))) { campEdit(); return; }
+    return call('closeCamp', c.ID).then(function (r) {
+      st.camp = null; toast('✅ ' + t('campDone') + (r.InvoiceNo ? ' · ' + r.InvoiceNo : ''), 'ok');
+      refreshMeds(); pCamp(); setTimeout(function () { campDetail(r.ID, r); }, 300);
+    });
+  }).catch(fail);
+}
+function campDelete() {
+  if (!st.camp.ID || !window.confirm(t('confirm'))) return;
+  call('deleteCamp', st.camp.ID).then(function () { st.camp = null; pCamp(); }).catch(fail);
+}
+function campTable(c) {
+  var byCo = {};
+  c.items.forEach(function (x) { var k = x.Company || '—'; byCo[k] = byCo[k] || { t: 0, r: 0, s: 0, a: 0 }; byCo[k].t += Number(x.Taken) || 0; byCo[k].r += Number(x.Returned) || 0; byCo[k].s += Number(x.Sold) || 0; byCo[k].a += Number(x.Amount) || 0; });
+  var U = function (x) { return x.Unit === 'strip' ? t('strip') : x.Unit === 'box' ? t('boxW') : unitT(x.BaseUnit || 'pcs'); };
+  return '<table style="width:100%;border-collapse:collapse"><tr><th align="left">' + t('medName') + '</th><th align="left">' + t('company') + '</th><th align="right">' + t('campTaken') + '</th><th align="right">' + t('campReturned') + '</th><th align="right">' + t('campSold') + '</th><th align="right">' + t('price') + '</th><th align="right">' + t('amount') + '</th></tr>' +
+    c.items.map(function (x) { return '<tr style="border-top:1px solid #e2e8f0"><td>' + esc(x.Name + ' ' + (x.Strength || '')) + '</td><td>' + esc(x.Company) + '</td><td align="right">' + x.Taken + ' ' + esc(U(x)) + '</td><td align="right">' + x.Returned + '</td><td align="right"><b>' + x.Sold + '</b></td><td align="right">' + fmt(x.Price) + '</td><td align="right">' + fmt(x.Amount) + '</td></tr>'; }).join('') +
+    '<tr style="border-top:2px solid #334155;font-weight:700"><td colspan="2">' + t('total') + '</td><td align="right">' + c.Taken + '</td><td align="right">' + c.Returned + '</td><td align="right">' + c.Sold + '</td><td></td><td align="right">' + fmt(c.Amount) + '</td></tr></table>' +
+    (Object.keys(byCo).length > 1 ? '<h4 style="margin:14px 0 6px">🏭 ' + t('campByCo') + '</h4><table style="width:100%;border-collapse:collapse"><tr><th align="left">' + t('company') + '</th><th align="right">' + t('campTaken') + '</th><th align="right">' + t('campReturned') + '</th><th align="right">' + t('campSold') + '</th><th align="right">' + t('amount') + '</th></tr>' +
+      Object.keys(byCo).sort().map(function (k) { var v = byCo[k]; return '<tr style="border-top:1px solid #e2e8f0"><td>' + esc(k) + '</td><td align="right">' + v.t + '</td><td align="right">' + v.r + '</td><td align="right">' + v.s + '</td><td align="right">' + fmt(v.a) + '</td></tr>'; }).join('') + '</table>' : '');
+}
+function campDetail(id, c) {
+  c = c || (st.camps || []).filter(function (x) { return x.ID === id; })[0]; if (!c) return;
+  st.campView = c;
+  modal('<h3>🏕️ ' + esc(c.Place) + ' <span class="badge b-grn">' + esc(c.ID) + '</span></h3><div class="small muted">' + esc(c.Date) + ' · ' + t('user') + ': ' + esc(c.User) + (c.ClosedBy ? ' · ✅ ' + esc(c.ClosedBy) + ' ' + esc(c.ClosedAt) : '') + (c.InvoiceNo ? ' · ' + t('invoice') + ': <b>' + esc(c.InvoiceNo) + '</b>' : '') + '</div>' + (c.Note ? '<p>📝 ' + esc(c.Note) + '</p>' : '') +
+    '<div class="tbl-wrap" style="margin-top:10px">' + campTable(c) + '</div><div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn o" onclick="doPrint(campPrintHTML(st.campView),\'A4\')">🖨 ' + t('print') + '</button><button class="btn p" onclick="closeModal()">OK</button></div>', true);
+}
+function campPrintHTML(c) {
+  return '<h2 style="margin:0">' + esc(hosp()) + '</h2><div style="font-size:16px;font-weight:700;margin:4px 0">🏕️ ' + t('campReport') + ': ' + esc(c.Place) + '</div><div>' + esc(c.ID) + ' · ' + esc(c.Date) + (c.InvoiceNo ? ' · ' + t('invoice') + ': ' + esc(c.InvoiceNo) : '') + '</div>' + (c.Note ? '<div>' + esc(c.Note) + '</div>' : '') + '<div style="margin-top:10px;font-size:12px">' + campTable(c) + '</div>' +
+    '<div style="display:flex;justify-content:space-between;margin-top:40px;font-size:12px"><span>____________________<br>' + t('campSignStaff') + '</span><span>____________________<br>' + t('campSignAdmin') + '</span></div>';
+}
+function campPrintList() {
+  var done = (st.camps || []).filter(function (c) { return c.Status === 'closed'; });
+  doPrint('<h2 style="margin:0">' + esc(hosp()) + '</h2><div style="font-size:16px;font-weight:700;margin:4px 0">🏕️ ' + t('campReport') + '</div><div>' + esc(st.campF.from) + ' – ' + esc(st.campF.to) + '</div>' +
+    done.map(function (c) { return '<h4 style="margin:16px 0 4px">' + esc(c.Date) + ' · ' + esc(c.Place) + ' · ' + esc(c.InvoiceNo || '') + '</h4><div style="font-size:11px">' + campTable(c) + '</div>'; }).join(''), 'A4');
+}
 function pendingReminder(n) {
   st.pendingEntries = n || 0; verifyDots();
   if (!n) return '';
@@ -963,13 +1150,13 @@ function pVerify(tab) {
   }).catch(fail);
 }
 function stBadge(s) { return s === 'pending' ? '<span class="badge b-yel">⏳ ' + t('stPending') + '</span>' : s === 'approved' ? '<span class="badge b-grn">✔ ' + t('stApproved') + '</span>' : '<span class="badge b-red">✖ ' + t('stRejected') + '</span>'; }
-function entryQty(e) { return esc(e.Qty) + ' ' + (e.QtyUnit === 'strip' ? t('strip') : t('pcs')); }
+function entryQty(e) { return esc(e.Qty) + ' ' + (e.QtyUnit === 'strip' ? t('strip') : e.QtyUnit === 'box' ? t('boxW') : t('pcs')); }
 function verList(list, pendingTab) {
   if (!list.length) return '<div class="card empty"><div class="e">' + (pendingTab ? '🎉' : '📭') + '</div>' + t(pendingTab ? 'noPending' : 'nothing') + '</div>';
   var V = st.user.verifier;
   return list.map(function (e, i) {
     var d = e.data || {}, m = d.med;
-    return '<div class="card ventry"><div class="row" style="align-items:flex-start;gap:10px"><div class="f"><div style="font-size:16px"><b>' + esc(e.MedName) + '</b> ' + (e.Type === 'newmed' ? '<span class="badge b-blu">🆕 ' + t('qsNew') + '</span>' : '') + ' ' + stBadge(e.Status) + '</div>' +
+    return '<div class="card ventry"><div class="row" style="align-items:flex-start;gap:10px"><div class="f"><div style="font-size:16px"><b>' + esc(e.MedName) + '</b> ' + (e.Type === 'newmed' ? '<span class="badge b-blu">🆕 ' + t('qsNew') + '</span>' : '') + ' ' + stBadge(e.Status) + (e.dupOf && e.Status === 'pending' ? ' <span class="badge b-red">⚠️ ' + t('maybeDouble', [esc(e.dupOf)]) + '</span>' : '') + '</div>' +
       '<div class="small muted" style="margin-top:4px">👤 ' + esc(e.UserName || e.User) + ' · 🕒 ' + esc(e.DateTime) + '</div>' +
       '<div class="grid g4 small" style="margin-top:8px"><div><span class="muted">' + t('qty') + ':</span> <b>' + entryQty(e) + '</b></div><div><span class="muted">' + t('expiry') + ':</span> <b>' + esc(e.Expiry) + '</b></div>' +
       (d.BatchNo ? '<div><span class="muted">' + t('batch') + ':</span> ' + esc(d.BatchNo) + '</div>' : '') + (d.SalePrice ? '<div><span class="muted">' + t('price') + ':</span> ' + money(d.SalePrice) + '</div>' : '') +
@@ -993,7 +1180,7 @@ function verOk(i) {
 function verEdit(i) {
   var e = st.verData.list[i], d = e.data || {};
   modal('<h3>✏️ ' + esc(e.MedName) + '</h3><p class="small muted">👤 ' + esc(e.UserName || e.User) + ' · ' + esc(e.DateTime) + '</p><div class="grid g2">' +
-    field('veQ', t('qty'), d.Qty, 'number', 'min="1" step="1"') + selectField('veU', t('unit'), [{ v: 'pcs', l: t('pcs') }, { v: 'strip', l: t('strip') }], d.QtyUnit) +
+    field('veQ', t('qty'), d.Qty, 'number', 'min="1" step="1"') + selectField('veU', t('unit'), [{ v: 'pcs', l: t('pcs') }, { v: 'strip', l: t('strip') }, { v: 'box', l: t('boxW') }], d.QtyUnit) +
     field('veE', t('expiry'), d.Expiry, 'date') + field('veB', t('batch'), d.BatchNo || '') + field('veS', t('price'), d.SalePrice || '', 'number', 'step="any"') +
     (isAdmin() ? field('veP', t('qsBuy'), '', 'number', 'step="any"') : '') + field('veN', t('note'), '') + '</div>' +
     '<div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn o" onclick="closeModal()">' + t('cancel') + '</button><button class="btn p" id="veGo">✔ ' + t('verOk') + '</button></div>');
@@ -1064,7 +1251,7 @@ function posAdd(id, unit, el) {
   if (isMob()) {
     var m = medById(id); toast('✓ ' + t('added') + ': ' + medLabel(m), 'ok'); var tl = $('toast').lastChild; if (tl) setTimeout(function () { tl.remove(); }, 1600);
     if (el) { var row = el.closest('.mi'); if (row) { row.classList.add('flash'); setTimeout(function () { row.classList.remove('flash'); }, 600); } }
-    var q = $('q'); if (q && q.value) { setTimeout(function () { q.value = ''; posSearch(); }, 350); }
+    var q = $('q'); if (q && q.value) { setTimeout(function () { if (!$('res')) return; q.value = ''; posSearch(); }, 350); }
   }
 }
 function posMatches(q) {
@@ -1087,7 +1274,7 @@ function posSearch() {
     else mr.innerHTML = list.slice(0, 15).map(function (m) {
       var ok = m.sellable > 0;
       return '<div class="mi' + (ok ? '' : ' dis') + '"><div class="f"><div class="nm">' + esc(medLabel(m)) + '</div><div class="sub"><span class="pr">' + money(m.SalePrice) + '</span>' + (m.PcsPerStrip ? ' · ' + fmt(m.StripPrice) + '/' + t('strip') : '') + ' · ' + (ok ? '📦 ' + stockText(m) : '<span class="red">' + t('noStock') + '</span>') + (m.Rack ? ' · 📍' + esc(m.Rack) : '') + ' ' + expBadge(m.nearestDays) + '</div></div>' +
-        (ok && m.PcsPerStrip ? '<button class="add st" onclick="posAdd(\'' + m.ID + '\',\'strip\',this)">+' + t('strip') + '</button>' : '') + (ok ? '<button class="add" onclick="posAdd(\'' + m.ID + '\',\'pcs\',this)">+</button>' : '') + '</div>';
+        (ok && m.PcsPerBox && m.sellable >= m.PcsPerBox ? '<button class="add st bx" onclick="posAdd(\'' + m.ID + '\',\'box\',this)">+' + t('boxW') + '</button>' : '') + (ok && m.PcsPerStrip ? '<button class="add st" onclick="posAdd(\'' + m.ID + '\',\'strip\',this)">+' + t('strip') + '</button>' : '') + (ok ? '<button class="add" onclick="posAdd(\'' + m.ID + '\',\'pcs\',this)">+</button>' : '') + '</div>';
     }).join('') + (list.length > 15 ? '<div class="hint small" style="padding:8px">' + t('moreResults', [list.length - 15]) + '</div>' : '');
   }
   $('res').innerHTML = list.length ? list.map(function (m) {
@@ -1112,12 +1299,12 @@ function posScanned(code) {
   posAdd(m.ID);
 }
 function pcsInCart(id, except) {
-  return st.cart.reduce(function (a, l, i) { if (l.id !== id || i === except) return a; var m = medById(id); return a + l.qty * (l.unit === 'strip' ? m.PcsPerStrip : 1); }, 0);
+  return st.cart.reduce(function (a, l, i) { if (l.id !== id || i === except) return a; var m = medById(id); return a + l.qty * perU(m, l.unit); }, 0);
 }
 function addToCart(id, unit) {
   var m = medById(id); if (!m) return;
-  unit = unit || 'pcs';
-  var per = unit === 'strip' ? m.PcsPerStrip : 1;
+  unit = unit || 'pcs'; if (!perU(m, unit)) unit = 'pcs';
+  var per = perU(m, unit);
   if (pcsInCart(id) + per > m.sellable) { toast(medLabel(m) + ': ' + t('notEnough', [m.sellable]), 'err'); return; }
   var line = st.cart.filter(function (l) { return l.id === id && l.unit === unit; })[0];
   if (line) line.qty++; else st.cart.push({ id: id, unit: unit, qty: 1 });
@@ -1126,7 +1313,7 @@ function addToCart(id, unit) {
 }
 function setQty(i, q) {
   var l = st.cart[i], m = medById(l.id); q = Math.max(1, Math.floor(Number(q) || 1));
-  var per = l.unit === 'strip' ? m.PcsPerStrip : 1;
+  var per = perU(m, l.unit);
   var max = Math.floor((m.sellable - pcsInCart(l.id, i)) / per);
   if (q > max) { toast(t('notEnough', [m.sellable]), 'err'); q = Math.max(max, 1); }
   l.qty = q; renderCart();
@@ -1139,7 +1326,7 @@ function setUnit(i, u) {
 }
 function rmLine(i) { st.cart.splice(i, 1); renderCart(); }
 function clearCart() { st.cart = []; st.pos = { method: st.pos.method, discType: 'amount' }; pPOS(); }
-function linePrice(l) { var m = medById(l.id); return l.unit === 'strip' ? m.StripPrice : m.SalePrice; }
+function linePrice(l) { var m = medById(l.id); return uPrice(m, l.unit); }
 function renderCart() {
   var b = $('cartBox'); if (!b) return;
   var cc = $('cartCount'); if (cc) cc.textContent = st.cart.length ? st.cart.length : '';
@@ -1148,7 +1335,7 @@ function renderCart() {
     var m = medById(l.id), p = linePrice(l);
     return '<div class="cart-l"><div class="row"><div class="f bold">' + esc(medLabel(m)) + '</div><button class="btn sm" style="background:#ffe4e6;color:#be123c" onclick="rmLine(' + i + ')">✕</button></div>' +
       '<div class="row" style="margin-top:6px"><div class="qty"><button onclick="setQty(' + i + ',' + (l.qty - 1) + ')">−</button><input type="number" min="1" value="' + l.qty + '" onchange="setQty(' + i + ',this.value)"><button onclick="setQty(' + i + ',' + (l.qty + 1) + ')">+</button></div>' +
-      (m.PcsPerStrip > 0 ? '<select style="width:auto" onchange="setUnit(' + i + ',this.value)"><option value="pcs"' + (l.unit === 'pcs' ? ' selected' : '') + '>' + unitT(m.Unit) + '</option><option value="strip"' + (l.unit === 'strip' ? ' selected' : '') + '>' + t('strip') + ' (' + m.PcsPerStrip + ')</option></select>' : '<span class="muted">' + unitT(m.Unit) + '</span>') +
+      (unitOpts(m).length > 1 ? '<select style="width:auto" onchange="setUnit(' + i + ',this.value)">' + unitOpts(m, true).map(function (o) { return '<option value="' + o.v + '"' + (l.unit === o.v ? ' selected' : '') + '>' + esc(o.l) + '</option>'; }).join('') + '</select>' : '<span class="muted">' + unitT(m.Unit) + '</span>') +
       '<div class="f"></div><span class="muted small">× ' + fmt(p) + '</span><span class="bold" style="font-size:16px;color:var(--g3)">' + money(l.qty * p) + '</span></div></div>';
   }).join('');
   posTotals(); posBar(true);
@@ -1228,7 +1415,7 @@ function receiptHeader(size) {
     '<div style="font-weight:700;font-size:' + (a5 ? '20px' : '15px') + '">' + esc(hosp()) + '</div>' +
     '<div>' + esc(LANG === 'bn' ? st.settings.addressBn : st.settings.addressEn) + '</div><div>' + esc(st.settings.phone) + (st.settings.email ? ' · ' + esc(st.settings.email) : '') + '</div>' + (a5 ? '<div style="clear:both"></div>' : '') + '</div>';
 }
-function itemUnitLabel(i) { return i.Unit === 'strip' ? t('strip') : unitT(i.BaseUnit || 'pcs'); }
+function itemUnitLabel(i) { return i.Unit === 'strip' ? t('strip') : i.Unit === 'box' ? t('boxW') : unitT(i.BaseUnit || 'pcs'); }
 function receiptHTML(s, size) {
   var a5 = size === 'A5';
   var footer = (LANG === 'bn' ? st.settings.receiptFooterBn : st.settings.receiptFooterEn || '').replace('{days}', st.settings.returnDays);
@@ -1562,13 +1749,14 @@ function qsForm(m, code) {
   var monBtns = MON.map(function (n, i) { var v = (i < 9 ? '0' : '') + (i + 1); return '<button type="button" data-v="' + v + '" onclick="qsPickExp(\'M\',\'' + v + '\')">' + n + '<small>' + v + '</small></button>'; }).join('');
   var yrBtns = ''; for (var k = y; k <= y + 5; k++) yrBtns += '<button type="button" data-v="' + k + '" onclick="qsPickExp(\'Y\',\'' + k + '\')">' + k + '</button>';
   st.qs = { med: m, code: code || (m && m.Barcode) || '', cat: m ? m.Category : 'Eye Drop', unit: m && m.PcsPerStrip ? 'strip' : 'pcs' };
+  var dupNote = m ? '' : '';
   var head = m ? '<div class="qs-head"><span style="font-size:30px">✅</span><div><div class="nm">' + esc(medLabel(m)) + '</div><small class="muted">' + t('qsNowStock') + ': <b>' + (m.stock || 0) + '</b> ' + esc(unitT(m.Unit)) + (st.qs.code ? ' · ' + esc(st.qs.code) : '') + '</small></div></div>'
     : '<div class="qs-head new"><span style="font-size:30px">🆕</span><div><div class="nm">' + t('qsNew') + '</div><small class="muted">' + (st.qs.code ? t('barcode') + ': ' + esc(st.qs.code) : t('qsNoBarcode')) + '</small></div></div>';
   var newPart = m ? '' : field('qsName', t('medName') + ' *', '') +
     '<label>' + t('qsType') + '</label><div class="qs-chips" id="qsCats">' + QS_CATS.map(function (c) { return '<button type="button" data-c="' + c[0] + '" onclick="qsCat(\'' + c[0] + '\')"' + (c[0] === st.qs.cat ? ' class="on"' : '') + '>' + c[2] + ' ' + esc(cat(c[0])) + '</button>'; }).join('') + '</div>' +
     '<div class="grid g2">' + field('qsSize', t('qsSize'), '') + companyField('qsCompany', '', true) + '</div>' +
-    '<div id="qsStripWrap" style="display:none">' + field('qsPerStrip', t('qsPerStrip'), '10', 'number', 'min="0" inputmode="numeric"') + '</div>';
-  var unitPart = m && m.PcsPerStrip ? '<div class="qs-chips"><button type="button" id="qsU_strip" class="on" onclick="qsUnit(\'strip\')">' + t('strip') + ' (' + m.PcsPerStrip + ')</button><button type="button" id="qsU_pcs" onclick="qsUnit(\'pcs\')">' + esc(unitT(m.Unit)) + '</button></div>' : '';
+    '<div class="grid g2"><div id="qsStripWrap" style="display:none">' + field('qsPerStrip', t('qsPerStrip'), '10', 'number', 'min="0" inputmode="numeric"') + '</div>' + field('qsBox', t('qsBoxQ'), '', 'number', 'min="0" inputmode="numeric" placeholder="' + t('optional') + '"') + '</div>';
+  var unitPart = m && unitOpts(m).length > 1 ? '<div class="qs-chips" id="qsUnits">' + unitOpts(m, true).map(function (o) { return '<button type="button" data-u="' + o.v + '" class="' + (o.v === st.qs.unit ? 'on' : '') + '" onclick="qsUnit(\'' + o.v + '\')">' + esc(o.l) + '</button>'; }).join('') + '</div>' : '';
   modal('<div class="qs-form">' + head + newPart +
     '<label for="qsQty">' + t('qsQty') + ' *</label>' + unitPart + '<input id="qsQty" class="qs-qty" type="number" min="1" inputmode="numeric" placeholder="0">' +
     '<label style="margin-top:10px">' + t('qsExpM') + ' * <span class="small muted">(' + t('qsExpHint') + ')</span></label><div class="expg mon" id="qsMg">' + monBtns + '</div><input type="hidden" id="qsM">' +
@@ -1591,34 +1779,57 @@ function qsCat(c) {
   document.querySelectorAll('#qsCats button').forEach(function (b) { b.className = b.getAttribute('data-c') === c ? 'on' : ''; });
   $('qsStripWrap').style.display = (c === 'Tablet' || c === 'Capsule') ? 'block' : 'none';
 }
-function qsUnit(u) { st.qs.unit = u; $('qsU_strip').className = u === 'strip' ? 'on' : ''; $('qsU_pcs').className = u === 'pcs' ? 'on' : ''; }
+function qsUnit(u) { st.qs.unit = u; document.querySelectorAll('#qsUnits button').forEach(function (b) { b.className = b.getAttribute('data-u') === u ? 'on' : ''; }); }
 function qsSave(next) {
   var q = st.qs, m = q.med, qty = Number($('qsQty').value), mo = $('qsM').value, yr = $('qsY').value;
-  var data = { Qty: qty, QtyUnit: m && m.PcsPerStrip ? q.unit : 'pcs', Expiry: mo && yr ? monthEnd(yr + '-' + mo) : '', SalePrice: $('qsSale').value, PurchasePrice: $('qsBuy').value, BatchNo: $('qsBatch').value.trim() };
+  var data = { Qty: qty, QtyUnit: m && perU(m, q.unit) ? q.unit : 'pcs', Expiry: mo && yr ? monthEnd(yr + '-' + mo) : '', SalePrice: $('qsSale').value, PurchasePrice: $('qsBuy').value, BatchNo: $('qsBatch').value.trim() };
   var label;
   if (m) { data.MedicineID = m.ID; label = medLabel(m); }
   else {
     var name = $('qsName').value.trim();
     if (!name) { toast(t('qsNeedName'), 'err'); $('qsName').focus(); return; }
     if (!$('qsCompany').value.trim()) { toast(t('needCompany'), 'err'); $('qsCompany').focus(); return; }
+    var cc = companyCanon($('qsCompany').value); if (!cc) { toast(t('E_COMPANY_NOT_LISTED', [$('qsCompany').value.trim()]), 'err'); $('qsCompany').focus(); return; }
+    $('qsCompany').value = cc;
     var c = QS_CATS.filter(function (x) { return x[0] === q.cat; })[0] || QS_CATS[QS_CATS.length - 1];
     var strip = (q.cat === 'Tablet' || q.cat === 'Capsule') ? Number($('qsPerStrip').value) || '' : '';
-    data.med = { Name: name, Category: q.cat, Unit: c[1], Strength: $('qsSize').value.trim(), Company: $('qsCompany').value.trim(), PcsPerStrip: strip, Barcode: q.code, ReorderLevel: strip ? 20 : 5 };
+    data.med = { Name: name, Category: q.cat, Unit: c[1], Strength: $('qsSize').value.trim(), Company: $('qsCompany').value.trim(), PcsPerStrip: strip, BoxQty: Number($('qsBox').value) || '', Barcode: q.code, ReorderLevel: strip ? 20 : 5 };
     label = name + (data.med.Strength ? ' ' + data.med.Strength : '');
   }
   if (!(qty > 0)) { toast(t('qsNeedQty'), 'err'); $('qsQty').focus(); return; }
   if (!data.Expiry) { toast(t('qsNeedExp'), 'err'); return; }
   if (!(Number(data.SalePrice) > 0)) { toast(t('needPrice'), 'err'); $('qsSale').focus(); return; }
+  qsSend(data, label, next, mo + '/' + yr);
+}
+function qsSend(data, label, next, expTxt) {
   call('quickStock', data).then(function (r) {
+    if (r.needConfirm) return qsDupAsk(data, label, next, expTxt, r.dup);
     beep();
-    st.qsLog.unshift({ name: label, qty: qty + (data.QtyUnit === 'strip' ? ' ' + t('strip') : ''), exp: mo + '/' + yr });
+    var unitTxt = data.QtyUnit === 'strip' ? ' ' + t('strip') : data.QtyUnit === 'box' ? ' ' + t('boxW') : '';
+    st.qsLog.unshift({ name: label, qty: data.Qty + unitTxt, exp: expTxt, pending: !!r.pending });
     if (r.pending) toast('⏳ ' + t('qsSentVerify') + ': ' + label, 'ok'); else toast(t('qsSaved') + ': ' + label + ' (' + t('qsNowStock') + ' ' + r.stock + ')', 'ok');
-    st.qsLog[0].pending = !!r.pending;
     closeModal();
     callQuiet('getMedicines').then(function (list) { if (list) st.meds = list; });
     if (st.page === 'qstock') pQStock();
     if (next) setTimeout(qsScan, 250);
   }).catch(fail);
+}
+/** Double-entry popup: shows what is already in the system and asks before adding. */
+function qsDupAsk(data, label, next, expTxt, d) {
+  var m = d.medicine, u = m ? unitT(m.Unit) : '';
+  var h = '<div class="dupbox"><div class="e">⚠️</div><div><b>' + t('dupTitle') + '</b><div class="small muted">' + esc(label) + ' · ' + t('qty') + ' ' + esc(data.Qty) + ' · ' + t('expiry') + ' ' + esc(data.Expiry.slice(0, 7)) + '</div></div></div>';
+  if (m) h += '<div class="duprow">📦 ' + t('dupStock', [esc(m.Name + ' ' + (m.Strength || '')), d.stock + ' ' + esc(u)]) + (m.Company ? ' <span class="muted small">(' + esc(m.Company) + ')</span>' : '') + '</div>';
+  if (d.sameExpiryStock) h += '<div class="duprow red">🗓️ ' + t('dupSameExp', [d.sameExpiryStock + ' ' + esc(u)]) + '</div>';
+  if (d.batches && d.batches.length) h += '<div class="small muted" style="margin:4px 0 8px">' + d.batches.map(function (b) { return esc(b.Expiry.slice(0, 7)) + ': ' + b.Qty; }).join(' · ') + '</div>';
+  if (d.pending.length) h += '<div class="duprow red">⏳ ' + t('dupPending', [d.pending.length]) + '</div>' + d.pending.map(function (x) { return '<div class="small" style="margin:2px 0 2px 24px">' + esc(x.ID) + ' · ' + esc(x.User) + ' · ' + esc(String(x.DateTime).slice(11, 16)) + ' · ' + t('qty') + ' ' + x.Qty + ' · ' + esc(String(x.Expiry).slice(0, 7)) + (x.same ? ' <b class="red">' + t('dupSameAll') + '</b>' : '') + '</div>'; }).join('');
+  if (d.newNameExists) h += '<div class="duprow">💡 ' + t('dupNameExists') + '</div>';
+  h += '<p class="small muted" style="margin-top:10px">' + t('dupAsk') + '</p><div class="row" style="justify-content:flex-end;gap:8px;flex-wrap:wrap"><button class="btn o" id="dpNo">' + t('cancel') + '</button>' +
+    (d.newNameExists ? '<button class="btn b" id="dpLink">🔗 ' + t('dupUseExisting') + '</button>' : '') + '<button class="btn p" id="dpYes">✅ ' + t('dupYes') + '</button></div>';
+  var form = $('modal').innerHTML;
+  modal(h);
+  $('dpNo').onclick = function () { closeModal(); };
+  $('dpYes').onclick = function () { data.confirmDup = true; qsSend(data, label, next, expTxt); };
+  if ($('dpLink')) $('dpLink').onclick = function () { var d2 = { Qty: data.Qty, QtyUnit: 'pcs', Expiry: data.Expiry, SalePrice: data.SalePrice, PurchasePrice: data.PurchasePrice, BatchNo: data.BatchNo, MedicineID: m.ID, confirmDup: true }; qsSend(d2, m.Name + ' ' + (m.Strength || ''), next, expTxt); };
 }
 
 /* ================================================================ */
@@ -1659,7 +1870,7 @@ function medDetail(id) {
   var admin = isAdmin(), showCost = can(['admin', 'viewer']);
   modal('<h3>💊 ' + esc(medLabel(m)) + ' ' + (m.Active === 'no' ? '<span class="badge b-gry">' + t('inactive') + '</span>' : '') + '</h3>' +
     '<div class="grid g3 small"><div><span class="muted">' + t('generic') + ':</span> ' + esc(m.Generic) + '</div><div><span class="muted">' + t('category') + ':</span> ' + esc(cat(m.Category)) + '</div><div><span class="muted">' + t('company') + ':</span> ' + esc(m.Company) + '</div>' +
-    '<div><span class="muted">' + t('salePrice') + ':</span> ' + money(m.SalePrice) + '</div>' + (m.PcsPerStrip ? '<div><span class="muted">' + t('stripPrice') + ':</span> ' + money(m.StripPrice) + ' (' + m.PcsPerStrip + ')</div>' : '') +
+    '<div><span class="muted">' + t('salePrice') + ':</span> ' + money(m.SalePrice) + '</div>' + (m.PcsPerStrip ? '<div><span class="muted">' + t('stripPrice') + ':</span> ' + money(m.StripPrice) + ' (' + m.PcsPerStrip + ')</div>' : '') + (m.PcsPerBox ? '<div><span class="muted">' + t('boxPrice') + ':</span> ' + money(m.BoxPrice) + ' (' + m.BoxQty + (m.PcsPerStrip ? ' ' + t('strip') : '') + ' = ' + m.PcsPerBox + ')</div>' : '') +
     '<div><span class="muted">' + t('barcode') + ':</span> ' + esc(m.Barcode) + '</div><div><span class="muted">' + t('rack') + ':</span> ' + esc(m.Rack) + '</div><div><span class="muted">' + t('reorder') + ':</span> ' + m.ReorderLevel + '</div>' +
     '<div><span class="muted">' + t('stock_') + ':</span> <b>' + stockText(m, m.stock) + '</b></div></div>' +
     '<h3>' + t('batches') + '</h3><div class="tbl-wrap"><table><tr><th>' + t('batch') + '</th><th>' + t('expiry') + '</th><th class="n">' + t('qty') + '</th><th class="n">' + t('mrp') + '</th>' + (showCost ? '<th class="n">' + t('cost') + '</th>' : '') + (admin ? '<th></th>' : '') + '</tr>' +
@@ -1687,6 +1898,8 @@ function medForm(id) {
     field('mStrength', t('strength'), m.Strength, 'text', 'placeholder="5ml / 500mg"') + selectField('mUnit', t('unit'), UNITS.map(function (u) { return { v: u, l: unitT(u) }; }), m.Unit) +
     field('mPrice', t('salePrice') + ' *', m.SalePrice, 'number', 'step="any" min="0"') + field('mPer', t('pcsPerStrip'), m.PcsPerStrip || '', 'number', 'min="0" placeholder="' + t('perStripHint') + '"') +
     field('mStrip', t('stripPrice'), (id && m.StripPrice && m.StripPrice !== n2(m.SalePrice * m.PcsPerStrip)) ? m.StripPrice : '', 'number', 'step="any" min="0" placeholder="auto"') +
+    field('mBox', t('boxQty'), m.BoxQty || '', 'number', 'min="0" placeholder="' + t('boxQtyHint') + '"') +
+    field('mBoxP', t('boxPrice'), (id && m.BoxPrice && m.BoxQty && m.BoxPrice !== n2((m.PcsPerStrip ? m.StripPrice : m.SalePrice) * m.BoxQty)) ? m.BoxPrice : '', 'number', 'step="any" min="0" placeholder="auto"') +
     '<div><label>' + t('barcode') + '</label><div class="row"><div class="f"><input id="mBarcode" value="' + esc(m.Barcode || '') + '"></div><button class="btn b sm" onclick="scanBarcode(function(c){medForm_bc=c;reopenMedForm()})" type="button">📷</button></div></div>' +
     field('mRack', t('rack'), m.Rack) + field('mReorder', t('reorder'), m.ReorderLevel, 'number', 'min="0"') +
     selectField('mActive', t('active'), [{ v: 'yes', l: t('yes') }, { v: 'no', l: t('no') }], m.Active || 'yes') + '</div>' +
@@ -1695,20 +1908,22 @@ function medForm(id) {
 }
 var medForm_bc = null, medFormState = '', medFormDraft = null;
 function readMedForm(id) {
-  return { ID: id, Name: val('mName'), Generic: val('mGeneric'), Category: val('mCat'), Company: val('mCompany'), Strength: val('mStrength'), Unit: val('mUnit'), SalePrice: val('mPrice'), PcsPerStrip: val('mPer'), StripPrice: val('mStrip'), Barcode: val('mBarcode'), Rack: val('mRack'), ReorderLevel: val('mReorder'), Active: val('mActive') };
+  return { ID: id, Name: val('mName'), Generic: val('mGeneric'), Category: val('mCat'), Company: val('mCompany'), Strength: val('mStrength'), Unit: val('mUnit'), SalePrice: val('mPrice'), PcsPerStrip: val('mPer'), StripPrice: val('mStrip'), BoxQty: val('mBox'), BoxPrice: val('mBoxP'), Barcode: val('mBarcode'), Rack: val('mRack'), ReorderLevel: val('mReorder'), Active: val('mActive') };
 }
 // keep the form values while the scanner modal was open
 var _origScan = scanBarcode;
 scanBarcode = function (cb) { if ($('mName')) medFormDraft = readMedForm(medFormState); else medFormDraft = null; _origScan(cb); };
 function reopenMedForm() {
   var d = medFormDraft; medForm(medFormState || undefined);
-  if (d) { $('mName').value = d.Name; $('mGeneric').value = d.Generic; $('mCat').value = d.Category; setCompany('mCompany', d.Company); $('mStrength').value = d.Strength; $('mUnit').value = d.Unit; $('mPrice').value = d.SalePrice; $('mPer').value = d.PcsPerStrip; $('mStrip').value = d.StripPrice; $('mRack').value = d.Rack; $('mReorder').value = d.ReorderLevel; $('mActive').value = d.Active; }
+  if (d) { $('mName').value = d.Name; $('mGeneric').value = d.Generic; $('mCat').value = d.Category; setCompany('mCompany', d.Company); $('mStrength').value = d.Strength; $('mUnit').value = d.Unit; $('mPrice').value = d.SalePrice; $('mPer').value = d.PcsPerStrip; $('mStrip').value = d.StripPrice; $('mBox').value = d.BoxQty || ''; $('mBoxP').value = d.BoxPrice || ''; $('mRack').value = d.Rack; $('mReorder').value = d.ReorderLevel; $('mActive').value = d.Active; }
   if (medForm_bc) $('mBarcode').value = medForm_bc; medForm_bc = null;
 }
 function medSave(id) {
   var m = readMedForm(id);
   if (!m.Name.trim()) return toast(t('E_NAME_REQUIRED'), 'err');
   if (!String(m.Company).trim()) return toast(t('needCompany'), 'err');
+  var old = id ? medById(id) : null;
+  if (!(old && old.Company === m.Company)) { var cc = companyCanon(m.Company); if (!cc) return toast(t('E_COMPANY_NOT_LISTED', [m.Company]), 'err'); m.Company = cc; }
   if (!(Number(m.SalePrice) > 0)) return toast(t('needPrice'), 'err');
   call('saveMedicine', m).then(function () { closeModal(); toast(t('saved'), 'ok'); return refreshMeds(); }).then(function () { if (st.page === 'stock') renderStock(); }).catch(fail);
 }
@@ -1810,12 +2025,12 @@ function purLines() {
   var L = st.pur.lines;
   $('puLines').innerHTML = L.length ? L.map(function (l, i) {
     var m = medById(l.MedicineID);
-    var unitOpts = [{ v: 'pcs', l: unitT(m.Unit) }].concat(m.PcsPerStrip ? [{ v: 'strip', l: t('strip') + ' (' + m.PcsPerStrip + ')' }] : []);
+    var uo = unitOpts(m, true);
     var on = function (k) { return 'oninput="st.pur.lines[' + i + '].' + k + '=this.value;purTotals()"'; };
     return '<div style="border-bottom:1px dashed var(--bd);padding:8px 0"><div class="row"><b class="f">' + (i + 1) + '. ' + esc(medLabel(m)) + '</b><button class="btn sm o" onclick="st.pur.lines.splice(' + i + ',1);purLines()">✕</button></div><div class="grid g4" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr))">' +
       field('pl_b_' + i, t('batch'), l.BatchNo, 'text', on('BatchNo')) + field('pl_e_' + i, t('expiry') + ' *', l.ExpMonth, 'month', 'onchange="st.pur.lines[' + i + '].ExpMonth=this.value"') +
-      field('pl_q_' + i, t('qty') + ' *', l.Qty, 'number', 'min="1" ' + on('Qty')) + selectField('pl_u_' + i, t('unit'), unitOpts, l.QtyUnit, 'onchange="st.pur.lines[' + i + '].QtyUnit=this.value;purLines()"') +
-      field('pl_p_' + i, t('purchasePrice', [l.QtyUnit === 'strip' ? t('strip') : unitT(m.Unit)]), l.PurchasePrice, 'number', 'step="any" min="0" ' + on('PurchasePrice')) +
+      field('pl_q_' + i, t('qty') + ' *', l.Qty, 'number', 'min="1" ' + on('Qty')) + selectField('pl_u_' + i, t('unit'), uo, l.QtyUnit, 'onchange="st.pur.lines[' + i + '].QtyUnit=this.value;purLines()"') +
+      field('pl_p_' + i, t('purchasePrice', [uName(m, l.QtyUnit)]), l.PurchasePrice, 'number', 'step="any" min="0" ' + on('PurchasePrice')) +
       field('pl_m_' + i, t('mrpPerUnit'), l.MRP, 'number', 'step="any" min="0" ' + on('MRP')) + '<div><label>' + t('lineTotal') + '</label><div class="bold" style="padding:8px 0" id="pl_t_' + i + '"></div></div></div></div>';
   }).join('') : '<p class="muted">' + t('emptyCart').split('.')[0] + '</p>';
   purTotals();
@@ -1843,7 +2058,7 @@ function purList(list) {
 function purView(i) {
   var p = st.purListCache[i];
   modal('<h3>📦 ' + esc(p.ID) + ' · ' + esc(p.Date) + '</h3><p>' + t('supplier') + ': <b>' + esc(p.SupplierName || t('openingStock')) + '</b> ' + (p.InvoiceNo ? '· ' + esc(p.InvoiceNo) : '') + ' ' + (p.Note ? '· ' + esc(p.Note) : '') + '</p><div class="tbl-wrap"><table><tr><th>' + t('medName') + '</th><th>' + t('batch') + '</th><th>' + t('expiry') + '</th><th class="n">' + t('qty') + '</th><th class="n">' + t('price') + '</th><th class="n">' + t('total') + '</th></tr>' +
-    p.Items.map(function (it) { return '<tr><td>' + esc(it.Name + ' ' + (it.Strength || '')) + '</td><td>' + esc(it.BatchNo) + '</td><td>' + esc(it.Expiry) + '</td><td class="n">' + it.Qty + ' ' + (it.QtyUnit === 'strip' ? t('strip') : t('pcs')) + '</td><td class="n">' + fmt(it.PurchasePrice) + '</td><td class="n">' + fmt(it.LineTotal) + '</td></tr>'; }).join('') +
+    p.Items.map(function (it) { return '<tr><td>' + esc(it.Name + ' ' + (it.Strength || '')) + '</td><td>' + esc(it.BatchNo) + '</td><td>' + esc(it.Expiry) + '</td><td class="n">' + it.Qty + ' ' + (it.QtyUnit === 'strip' ? t('strip') : it.QtyUnit === 'box' ? t('boxW') : t('pcs')) + '</td><td class="n">' + fmt(it.PurchasePrice) + '</td><td class="n">' + fmt(it.LineTotal) + '</td></tr>'; }).join('') +
     '</table></div><div style="text-align:right;margin-top:8px">' + t('subtotal') + ': ' + money(p.SubTotal) + '<br>' + t('discount') + ': ' + money(p.Discount) + '<br><b>' + t('total') + ': ' + money(p.Total) + '</b><br>' + t('paid') + ': ' + money(p.Paid) + '</div>', true);
 }
 
@@ -2147,7 +2362,7 @@ function pSettings() {
     '<div class="card"><h3>🏥 ' + t('setHospital') + '</h3><div class="grid g2">' + ['hospitalNameBn', 'hospitalNameEn', 'addressBn', 'addressEn', 'phone', 'email'].map(function (k) { return f(k); }).join('') + '</div></div>' +
     '<div class="card"><h3>🧾 ' + t('setReceipt') + '</h3><div class="grid g2">' + f('receiptFooterBn') + f('receiptFooterEn') +
     selectField('set_receiptSize', t('receiptSize'), [{ v: '80', l: '80mm' }, { v: '58', l: '58mm' }, { v: 'A5', l: 'A5' }], s.receiptSize) + f('payMethods') + '</div><p class="small muted">{days} = ' + t('returnDays') + '</p></div>' +
-    '<div class="card"><h3>📋 ' + t('setRules') + '</h3><div class="grid g2">' + f('expiryAlertDays') + f('returnDays', 'number') + f('vatPercent', 'number') + f('sellerMaxDiscountPct', 'number') + yn('allowExpiredSale') + yn('staffStockEntry') + yn('verifyEntries') + yn('hideStaffBalance') + selectField('set_staffSalesDays', t('staffSalesDays'), [{ v: '1', l: t('today') }, { v: '2', l: t('todayYesterday') }, { v: '3', l: t('lastNDays', [3]) }], s.staffSalesDays || '1') + yn('adminBalanceLock') + yn('discountOtp') + '</div></div>' + otpCard() +
+    '<div class="card"><h3>📋 ' + t('setRules') + '</h3><div class="grid g2">' + f('expiryAlertDays') + f('returnDays', 'number') + f('vatPercent', 'number') + f('sellerMaxDiscountPct', 'number') + yn('allowExpiredSale') + yn('staffStockEntry') + yn('verifyEntries') + yn('hideStaffBalance') + selectField('set_staffSalesDays', t('staffSalesDays'), [{ v: '1', l: t('today') }, { v: '2', l: t('todayYesterday') }, { v: '3', l: t('lastNDays', [3]) }], s.staffSalesDays || '1') + yn('adminBalanceLock') + yn('discountOtp') + '</div></div>' + coCard() + otpCard() +
     '<div class="card"><h3>⏰ ' + t('setHours') + '</h3><p class="small muted">' + t('hoursHelp') + '</p><div class="grid g3">' + yn('staffHours') + f('staffStart', 'time') + f('staffEnd', 'time') + '</div></div>' +
     '<div class="card"><h3>📧 ' + t('setEmail') + '</h3><p class="small muted">' + t('emailHelp') + '</p><div class="grid g3">' + yn('dailyEmail') + f('reportEmail', 'email') +
     selectField('set_reportHour', t('reportHour'), Array.apply(null, Array(24)).map(function (_, h) { return { v: String(h), l: (h < 10 ? '0' : '') + h + ':00' }; }), s.reportHour) + '</div>' +
