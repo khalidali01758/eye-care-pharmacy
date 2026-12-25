@@ -37,7 +37,7 @@ label{display:block;font-size:12.5px;color:var(--mut);margin:0 0 4px;font-weight
 .mask{letter-spacing:3px;color:#94a3b8}
 .otpgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}.otpgrid div{border:2px dashed #a7f3d0;border-radius:12px;padding:10px 4px;text-align:center;font-size:22px;font-weight:800;letter-spacing:3px;background:#f0fdf4}.otpgrid div.used{opacity:.4;text-decoration:line-through;background:#f1f5f9;border-color:#cbd5e1}.otpgrid div.cancelled{opacity:.3}
 @media(max-width:600px){.otpgrid{grid-template-columns:repeat(3,1fr)}}
-.tl{position:relative;padding-left:4px}.tl .ev{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--bd);align-items:flex-start}.tl .ev:last-child{border-bottom:0}.tl .ev .tx{flex:1;min-width:0;overflow-wrap:anywhere}.badge.wrap{white-space:normal;line-height:1.35;max-width:100%}
+.tl{position:relative;padding-left:4px}.tl .ev{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--bd);align-items:flex-start}.tl .ev:last-child{border-bottom:0}.tl .ev .tx{flex:1;min-width:0;overflow-wrap:anywhere}.packbox{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:10px 12px;margin:8px 0}.packbox .pk-t{font-weight:700;margin-bottom:4px}.pk-out{font-size:13.5px;margin-top:6px;line-height:1.5}.pk-pr{font-size:14.5px}.pk-pr b{color:#047857}.badge.wrap{white-space:normal;line-height:1.35;max-width:100%}
 .tl .ic{flex:none;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;background:#ecfdf5}.tl .ic.bad{background:#fee2e2}.tl .ic.key{background:#fef3c7}.tl .ic.out{background:#e0e7ff}
 .tl .tx{flex:1;min-width:0;font-size:14px}.tl .tx .d{font-size:12px;color:var(--mut);word-break:break-word}.tl .tm{font-size:12px;color:var(--mut);white-space:nowrap}
 .aud-stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.aud-stats span{background:#f1f5f9;border-radius:999px;padding:4px 10px;font-size:12.5px}
@@ -364,6 +364,7 @@ bn: {
   approvalNeeded:'এই ডিসকাউন্টের জন্য অ্যাডমিনের অনুমতি লাগবে', adminApproval:'অ্যাডমিনের অনুমতি', approve:'অনুমোদন দিন', adminUser:'অ্যাডমিন ইউজারনেম', adminPass:'অ্যাডমিন পাসওয়ার্ড',
   saleDone:'বিক্রয় সম্পন্ন', print80:'প্রিন্ট ৮০মিমি', print58:'প্রিন্ট ৫৮মিমি', printA5:'প্রিন্ট A5', newSale:'নতুন বিক্রয়', print:'প্রিন্ট', close:'বন্ধ',
   invoice:'ইনভয়েস', date:'তারিখ', time:'সময়', soldBy:'বিক্রেতা', items:'আইটেম', status:'অবস্থা', PAID:'পরিশোধিত', DUE:'বাকি', VOID:'বাতিল',
+  packTitle:'প্যাকেট / বক্সের হিসাব', boxStrips:'এক বক্সে কয়টা পাতা', boxPcs:'এক বক্সে কয়টা পিস', salePricePc:'বিক্রয় মূল্য (এক পিস)', packHint:'বক্সের দাম দিলে এক পিসের দাম নিজে থেকে বের হবে', pk1Strip:'১ পাতা = {0} পিস', pk1Box:'১ বক্স = {0} পিস', pkPc:'১ পিস', pkStrip:'১ পাতা', pkBox:'১ বক্স', pkMismatch:'পিসের দাম ধরে বক্স হয় {0}, কিন্তু বক্সের দাম লেখা {1}', boxCountNote:'কয়টা বক্স এলো', onlyNote:'শুধু নোট',
   dropU:'ড্রপ', pcs:'পিস', strip:'পাতা', bottle:'বোতল', tube:'টিউব', vial:'ভায়াল', ampoule:'অ্যাম্পুল', sachet:'স্যাশে', box:'বক্স', pair:'জোড়া', packet:'প্যাকেট',
   medName:'ওষুধের নাম', generic:'জেনেরিক নাম', category:'ধরন', company:'কোম্পানি', strength:'স্ট্রেংথ / সাইজ', unit:'একক (Unit)', pcsPerStrip:'প্রতি পাতায় কয়টি',
   salePrice:'বিক্রয় মূল্য (প্রতি একক)', stripPrice:'পাতার দাম', barcode:'বারকোড', rack:'র‍্যাক / তাক', reorder:'সর্বনিম্ন স্টক (সতর্কতা)', active:'সক্রিয়', yes:'হ্যাঁ', no:'না',
@@ -459,6 +460,7 @@ en: {
   approvalNeeded:'This discount needs admin approval', adminApproval:'Admin approval', approve:'Approve', adminUser:'Admin username', adminPass:'Admin password',
   saleDone:'Sale completed', print80:'Print 80mm', print58:'Print 58mm', printA5:'Print A5', newSale:'New sale', print:'Print', close:'Close',
   invoice:'Invoice', date:'Date', time:'Time', soldBy:'Sold by', items:'Items', status:'Status', PAID:'Paid', DUE:'Due', VOID:'Void',
+  packTitle:'Pack / box', boxStrips:'Strips per box', boxPcs:'Pieces per box', salePricePc:'Sale price (one piece)', packHint:'Enter the box price and the price of one piece is worked out', pk1Strip:'1 strip = {0} pcs', pk1Box:'1 box = {0} pcs', pkPc:'1 pc', pkStrip:'1 strip', pkBox:'1 box', pkMismatch:'Piece price makes the box {0}, but the box price says {1}', boxCountNote:'Boxes received', onlyNote:'note only',
   dropU:'drop', pcs:'pcs', strip:'strip', bottle:'bottle', tube:'tube', vial:'vial', ampoule:'ampoule', sachet:'sachet', box:'box', pair:'pair', packet:'packet',
   medName:'Medicine name', generic:'Generic name', category:'Category', company:'Company', strength:'Strength / size', unit:'Unit', pcsPerStrip:'Pieces per strip',
   salePrice:'Sale price (per unit)', stripPrice:'Strip price', barcode:'Barcode', rack:'Rack / shelf', reorder:'Minimum stock (alert)', active:'Active', yes:'Yes', no:'No',
@@ -1173,7 +1175,8 @@ function verList(list, pendingTab) {
     return '<div class="card ventry"><div class="row" style="align-items:flex-start;gap:10px"><div class="f"><div style="font-size:16px"><b>' + esc(e.MedName) + '</b> ' + (e.Type === 'newmed' ? '<span class="badge b-blu">🆕 ' + t('qsNew') + '</span>' : '') + ' ' + stBadge(e.Status) + (e.dupOf && e.Status === 'pending' ? ' <span class="badge b-red">⚠️ ' + t('maybeDouble', [esc(e.dupOf)]) + '</span>' : '') + '</div>' +
       '<div class="small muted" style="margin-top:4px">👤 ' + esc(e.UserName || e.User) + ' · 🕒 ' + esc(e.DateTime) + '</div>' +
       '<div class="grid g4 small" style="margin-top:8px"><div><span class="muted">' + t('qty') + ':</span> <b>' + entryQty(e) + '</b></div><div><span class="muted">' + t('expiry') + ':</span> <b>' + esc(e.Expiry) + '</b></div>' +
-      (d.BatchNo ? '<div><span class="muted">' + t('batch') + ':</span> ' + esc(d.BatchNo) + '</div>' : '') + (d.SalePrice ? '<div><span class="muted">' + t('price') + ':</span> ' + money(d.SalePrice) + '</div>' : '') +
+      (d.BatchNo ? '<div><span class="muted">' + t('batch') + ':</span> ' + esc(d.BatchNo) + '</div>' : '') + (d.SalePrice ? '<div><span class="muted">' + t('price') + ':</span> ' + money(d.SalePrice) + '</div>' : '') + (d.BoxCount ? '<div><span class="muted">📦 ' + t('boxCountNote') + ':</span> <b>' + esc(d.BoxCount) + '</b></div>' : '') +
+      (m && (m.PcsPerStrip || m.BoxQty) ? '<div><span class="muted">' + t('packTitle') + ':</span> ' + (m.PcsPerStrip ? esc(t('pk1Strip', [m.PcsPerStrip])) + ' ' : '') + (m.BoxQty ? esc(t('pk1Box', [m.BoxQty * (m.PcsPerStrip || 1)])) : '') + (m.BoxPrice ? ' · ' + money(m.BoxPrice) : '') + '</div>' : '') +
       (m ? '<div><span class="muted">' + t('company') + ':</span> ' + esc(m.Company || '—') + '</div><div><span class="muted">' + t('category') + ':</span> ' + esc(cat(m.Category)) + '</div>' + (m.Barcode ? '<div><span class="muted">' + t('barcode') + ':</span> ' + esc(m.Barcode) + '</div>' : '') : '') + '</div>' +
       (e.Status !== 'pending' ? '<div class="small muted" style="margin-top:6px">' + (e.Status === 'approved' ? '✔' : '✖') + ' ' + esc(e.VerifiedBy) + ' · ' + esc(e.VerifiedAt) + (e.Note ? ' · 📝 ' + esc(e.Note) : '') + '</div>' : '') + '</div>' +
       (V && e.Status === 'pending' ? '<div class="col" style="display:flex;flex-direction:column;gap:6px;min-width:140px"><button class="btn p" onclick="verOk(' + i + ')">✔ ' + t('verOk') + '</button><button class="btn o" onclick="verEdit(' + i + ')">✏️ ' + t('verEditOk') + '</button><button class="btn r" onclick="verNo(' + i + ')">✖ ' + t('verNo') + '</button></div>' : '') +
@@ -1793,16 +1796,20 @@ function qsForm(m, code) {
   var newPart = m ? '' : field('qsName', t('medName') + ' *', '') +
     '<label>' + t('qsType') + '</label><div class="qs-chips" id="qsCats">' + QS_CATS.map(function (c) { return '<button type="button" data-c="' + c[0] + '" onclick="qsCat(\'' + c[0] + '\')"' + (c[0] === st.qs.cat ? ' class="on"' : '') + '>' + c[2] + ' ' + esc(cat(c[0])) + '</button>'; }).join('') + '</div>' +
     '<div class="grid g2">' + field('qsSize', t('qsSize'), '') + companyField('qsCompany', '', true) + '</div>' +
-    '<div class="grid g2"><div id="qsStripWrap" style="display:none">' + field('qsPerStrip', t('qsPerStrip'), '10', 'number', 'min="0" inputmode="numeric"') + '</div>' + field('qsBox', t('qsBoxQ'), '', 'number', 'min="0" inputmode="numeric" placeholder="' + t('optional') + '"') + '</div>';
+    '<div class="packbox"><div class="pk-t">📦 ' + t('packTitle') + '</div><div class="grid g3"><div id="qsStripWrap" style="display:none">' + field('qsPerStrip', t('qsPerStrip'), '10', 'number', 'min="0" inputmode="numeric" oninput="packCalc(QS_PACK)"') + '</div>' +
+    field('qsBox', '<span id="qsBoxL">' + t('boxPcs') + '</span>', '', 'number', 'min="0" inputmode="numeric" placeholder="' + t('optional') + '" oninput="packCalc(QS_PACK)"') +
+    field('qsBoxP', t('boxPrice') + ' (৳)', '', 'number', 'step="any" min="0" inputmode="decimal" placeholder="' + t('optional') + '" oninput="packCalc(QS_PACK,\'box\')"') + '</div><div class="pk-out" id="qsPackOut"></div></div>';
   var unitPart = m && unitOpts(m).length > 1 ? '<div class="qs-chips" id="qsUnits">' + unitOpts(m, true).map(function (o) { return '<button type="button" data-u="' + o.v + '" class="' + (o.v === st.qs.unit ? 'on' : '') + '" onclick="qsUnit(\'' + o.v + '\')">' + esc(o.l) + '</button>'; }).join('') + '</div>' : '';
   modal('<div class="qs-form">' + head + newPart +
     '<label for="qsQty">' + t('qsQty') + ' *</label>' + unitPart + '<input id="qsQty" class="qs-qty" type="number" min="1" inputmode="numeric" placeholder="0">' +
     '<label style="margin-top:10px">' + t('qsExpM') + ' * <span class="small muted">(' + t('qsExpHint') + ')</span></label><div class="expg mon" id="qsMg">' + monBtns + '</div><input type="hidden" id="qsM">' +
     '<label>' + t('qsExpY') + ' *</label><div class="expg yr" id="qsYg">' + yrBtns + '</div><input type="hidden" id="qsY">' +
     '<div class="expshow" id="qsExpShow">' + t('expiry') + ': —</div>' +
-    '<div class="grid g2">' + field('qsSale', t('salePrice') + ' *', m ? m.SalePrice : '', 'number', 'step="any" min="0" inputmode="decimal"') + (st.user.role === 'admin' ? field('qsBuy', t('qsBuy'), '', 'number', 'step="any" min="0" inputmode="decimal"') : '<input type="hidden" id="qsBuy" value="">') + '</div>' +
-    field('qsBatch', t('batch'), '') +
+    '<div class="grid g2">' + field('qsSale', t('salePricePc') + ' *', m ? m.SalePrice : '', 'number', 'step="any" min="0" inputmode="decimal"' + (m ? '' : ' oninput="packCalc(QS_PACK,\'pc\')"')) + (st.user.role === 'admin' ? field('qsBuy', t('qsBuy'), '', 'number', 'step="any" min="0" inputmode="decimal"') : '<input type="hidden" id="qsBuy" value="">') + '</div>' +
+    (m ? '<div class="small muted" style="margin:-4px 0 8px">' + packInfo(m) + '</div>' : '') +
+    '<div class="grid g2">' + field('qsBatch', t('batch'), '') + field('qsBoxN', '📦 ' + t('boxCountNote'), '', 'number', 'min="0" inputmode="numeric" placeholder="' + t('onlyNote') + '"') + '</div>' +
     '<div class="row" style="margin-top:14px"><button class="btn o" onclick="closeModal()">' + t('qsCancel') + '</button><div class="f"></div><button class="btn b sm" onclick="qsSave(true)">📷 ' + t('qsSaveNext') + '</button><button class="btn p lg" onclick="qsSave(false)">✅ ' + t('qsSaveOnly') + '</button></div></div>');
+  if (!m) { qsCat(st.qs.cat); }
   setTimeout(function () { var e = $(m ? 'qsQty' : 'qsName'); if (e) e.focus(); }, 80);
 }
 function qsPickExp(k, v) {
@@ -1816,11 +1823,12 @@ function qsCat(c) {
   st.qs.cat = c;
   document.querySelectorAll('#qsCats button').forEach(function (b) { b.className = b.getAttribute('data-c') === c ? 'on' : ''; });
   $('qsStripWrap').style.display = (c === 'Tablet' || c === 'Capsule') ? 'block' : 'none';
+  packCalc(QS_PACK);
 }
 function qsUnit(u) { st.qs.unit = u; document.querySelectorAll('#qsUnits button').forEach(function (b) { b.className = b.getAttribute('data-u') === u ? 'on' : ''; }); }
 function qsSave(next) {
   var q = st.qs, m = q.med, qty = Number($('qsQty').value), mo = $('qsM').value, yr = $('qsY').value;
-  var data = { Qty: qty, QtyUnit: m && perU(m, q.unit) ? q.unit : 'pcs', Expiry: mo && yr ? monthEnd(yr + '-' + mo) : '', SalePrice: $('qsSale').value, PurchasePrice: $('qsBuy').value, BatchNo: $('qsBatch').value.trim() };
+  var data = { Qty: qty, QtyUnit: m && perU(m, q.unit) ? q.unit : 'pcs', Expiry: mo && yr ? monthEnd(yr + '-' + mo) : '', SalePrice: $('qsSale').value, PurchasePrice: $('qsBuy').value, BatchNo: $('qsBatch').value.trim(), BoxCount: Number(val('qsBoxN')) || '' };
   var label;
   if (m) { data.MedicineID = m.ID; label = medLabel(m); }
   else {
@@ -1831,7 +1839,7 @@ function qsSave(next) {
     $('qsCompany').value = cc;
     var c = QS_CATS.filter(function (x) { return x[0] === q.cat; })[0] || QS_CATS[QS_CATS.length - 1];
     var strip = (q.cat === 'Tablet' || q.cat === 'Capsule') ? Number($('qsPerStrip').value) || '' : '';
-    data.med = { Name: name, Category: q.cat, Unit: c[1], Strength: $('qsSize').value.trim(), Company: $('qsCompany').value.trim(), PcsPerStrip: strip, BoxQty: Number($('qsBox').value) || '', Barcode: q.code, ReorderLevel: strip ? 20 : 5 };
+    data.med = { Name: name, Category: q.cat, Unit: c[1], Strength: $('qsSize').value.trim(), Company: $('qsCompany').value.trim(), PcsPerStrip: strip, BoxQty: Number($('qsBox').value) || '', BoxPrice: Number(val('qsBoxP')) || '', Barcode: q.code, ReorderLevel: strip ? 20 : 5 };
     label = name + (data.med.Strength ? ' ' + data.med.Strength : '');
   }
   if (!(qty > 0)) { toast(t('qsNeedQty'), 'err'); $('qsQty').focus(); return; }
@@ -1928,21 +1936,55 @@ function logTable(rows) {
   return '<div class="tbl-wrap"><table><tr><th>' + t('date') + '</th><th>' + t('type') + '</th><th>' + t('medName') + '</th><th>' + t('batch') + '</th><th class="n">' + t('qtyChange') + '</th><th>' + t('ref') + '</th><th>' + t('note') + '</th><th>' + t('user') + '</th></tr>' +
     (rows.length ? rows.map(function (r) { return '<tr><td>' + esc(r.DateTime) + '</td><td>' + esc(t(r.Type)) + '</td><td>' + esc(r.MedicineName) + '</td><td>' + esc(r.BatchNo) + '</td><td class="n ' + (r.QtyChange < 0 ? 'red' : 'grn') + '">' + (r.QtyChange > 0 ? '+' : '') + esc(r.QtyChange) + '</td><td>' + esc(r.Ref) + '</td><td>' + esc(r.Note) + '</td><td>' + esc(r.User) + '</td></tr>'; }).join('') : '<tr><td colspan="8" class="muted">' + t('nothing') + '</td></tr>') + '</table></div>';
 }
+/* Pack calculator: pieces per strip -> strips (or pieces) per box -> box price => price of one piece (and one strip). */
+var MED_PACK = { per: 'mPer', box: 'mBox', boxP: 'mBoxP', price: 'mPrice', out: 'mPackOut', boxL: 'mBoxL' };
+var QS_PACK = { per: 'qsPerStrip', box: 'qsBox', boxP: 'qsBoxP', price: 'qsSale', out: 'qsPackOut', boxL: 'qsBoxL', strip: function () { return st.qs && (st.qs.cat === 'Tablet' || st.qs.cat === 'Capsule'); } };
+function packInfo(m) {
+  var p = ['🧮 ' + t('pkPc') + ' ৳' + fmt(m.SalePrice)];
+  if (m.PcsPerStrip) p.push(t('pk1Strip', [m.PcsPerStrip]) + ' (৳' + fmt(m.StripPrice || m.SalePrice * m.PcsPerStrip) + ')');
+  if (m.PcsPerBox) p.push(t('pk1Box', [m.PcsPerBox]) + ' (৳' + fmt(m.BoxPrice) + ')');
+  return p.join(' · ');
+}
+function packCalc(o, src) {
+  var $v = function (id) { var e = $(id); return e ? Number(e.value) || 0 : 0; };
+  var stripMode = o.strip ? o.strip() : $v(o.per) > 0;
+  var per = stripMode ? $v(o.per) : 0, box = $v(o.box), boxP = $v(o.boxP);
+  if ($(o.boxL)) $(o.boxL).textContent = t(stripMode && per ? 'boxStrips' : 'boxPcs');
+  var pcsBox = box ? box * (per || 1) : 0;
+  // box price given: the piece price follows it (still editable afterwards)
+  if (src !== 'pc' && boxP > 0 && pcsBox > 0 && $(o.price)) $(o.price).value = n2(boxP / pcsBox);
+  var pc = $v(o.price), out = $(o.out); if (!out) return;
+  if (!box && !per) { out.innerHTML = '<span class="muted">' + t('packHint') + '</span>'; return; }
+  var parts = [];
+  if (per) parts.push(t('pk1Strip', [per]));
+  if (pcsBox) parts.push(t('pk1Box', [pcsBox]) + (per ? ' (' + box + ' ' + t('strip') + ')' : ''));
+  var money2 = function (v) { return '৳' + fmt(n2(v)); };
+  var pr = [];
+  if (pc) pr.push(t('pkPc') + ' <b>' + money2(pc) + '</b>');
+  if (pc && per) pr.push(t('pkStrip') + ' <b>' + money2(pc * per) + '</b>');
+  if (pcsBox && (boxP || pc)) pr.push(t('pkBox') + ' <b>' + money2(boxP || pc * pcsBox) + '</b>');
+  out.innerHTML = '🧮 ' + parts.join(' · ') + (pr.length ? '<div class="pk-pr">' + pr.join(' · ') + '</div>' : '') +
+    (boxP > 0 && pcsBox > 0 && src === 'pc' && Math.abs(pc * pcsBox - boxP) > 0.5 ? '<div class="small red">⚠️ ' + t('pkMismatch', [money2(pc * pcsBox), money2(boxP)]) + '</div>' : '');
+}
 function medForm(id) {
   var m = id ? medById(id) : { Category: 'Eye Drop', Unit: 'bottle', ReorderLevel: 5, Active: 'yes' };
   modal('<h3>' + (id ? t('editMed') : t('addMed')) + '</h3><div class="grid g2">' +
     field('mName', t('medName') + ' *', m.Name) + field('mGeneric', t('generic'), m.Generic) +
     selectField('mCat', t('category'), st.cats.map(function (c) { return { v: c, l: cat(c) }; }), m.Category) + companyField('mCompany', m.Company, true) +
     field('mStrength', t('strength'), m.Strength, 'text', 'placeholder="5ml / 500mg"') + selectField('mUnit', t('unit'), UNITS.map(function (u) { return { v: u, l: unitT(u) }; }), m.Unit) +
-    field('mPrice', t('salePrice') + ' *', m.SalePrice, 'number', 'step="any" min="0"') + field('mPer', t('pcsPerStrip'), m.PcsPerStrip || '', 'number', 'min="0" placeholder="' + t('perStripHint') + '"') +
+    '<div class="packbox" style="grid-column:1/-1"><div class="pk-t">📦 ' + t('packTitle') + '</div><div class="grid g3">' +
+    field('mPer', t('pcsPerStrip'), m.PcsPerStrip || '', 'number', 'min="0" inputmode="numeric" placeholder="' + t('perStripHint') + '" oninput="packCalc(MED_PACK)"') +
+    field('mBox', '<span id="mBoxL">' + t(m.PcsPerStrip ? 'boxStrips' : 'boxPcs') + '</span>', m.BoxQty || '', 'number', 'min="0" inputmode="numeric" placeholder="' + t('optional') + '" oninput="packCalc(MED_PACK)"') +
+    field('mBoxP', t('boxPrice') + ' (৳)', m.BoxQty && m.BoxPrice ? m.BoxPrice : '', 'number', 'step="any" min="0" inputmode="decimal" placeholder="' + t('optional') + '" oninput="packCalc(MED_PACK,\'box\')"') + '</div>' +
+    '<div class="pk-out" id="mPackOut"></div></div>' +
+    field('mPrice', t('salePricePc') + ' *', m.SalePrice, 'number', 'step="any" min="0" inputmode="decimal" oninput="packCalc(MED_PACK,\'pc\')"') +
     field('mStrip', t('stripPrice'), (id && m.StripPrice && m.StripPrice !== n2(m.SalePrice * m.PcsPerStrip)) ? m.StripPrice : '', 'number', 'step="any" min="0" placeholder="auto"') +
-    field('mBox', t('boxQty'), m.BoxQty || '', 'number', 'min="0" placeholder="' + t('boxQtyHint') + '"') +
-    field('mBoxP', t('boxPrice'), (id && m.BoxPrice && m.BoxQty && m.BoxPrice !== n2((m.PcsPerStrip ? m.StripPrice : m.SalePrice) * m.BoxQty)) ? m.BoxPrice : '', 'number', 'step="any" min="0" placeholder="auto"') +
     '<div><label>' + t('barcode') + '</label><div class="row"><div class="f"><input id="mBarcode" value="' + esc(m.Barcode || '') + '"></div><button class="btn b sm" onclick="scanBarcode(function(c){medForm_bc=c;reopenMedForm()})" type="button">📷</button></div></div>' +
     field('mRack', t('rack'), m.Rack) + field('mReorder', t('reorder'), m.ReorderLevel, 'number', 'min="0"') +
     selectField('mActive', t('active'), [{ v: 'yes', l: t('yes') }, { v: 'no', l: t('no') }], m.Active || 'yes') + '</div>' +
     '<div class="row" style="margin-top:14px;justify-content:flex-end">' + (id ? '<button class="btn r" onclick="medDelete(\'' + id + '\')">' + t('del') + '</button><div class="f"></div>' : '') + '<button class="btn o" onclick="closeModal()">' + t('cancel') + '</button><button class="btn p" onclick="medSave(\'' + (id || '') + '\')">' + t('save') + '</button></div>', true);
   medFormState = id || '';
+  packCalc(MED_PACK);
 }
 var medForm_bc = null, medFormState = '', medFormDraft = null;
 function readMedForm(id) {
