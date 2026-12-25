@@ -364,7 +364,7 @@ bn: {
   approvalNeeded:'এই ডিসকাউন্টের জন্য অ্যাডমিনের অনুমতি লাগবে', adminApproval:'অ্যাডমিনের অনুমতি', approve:'অনুমোদন দিন', adminUser:'অ্যাডমিন ইউজারনেম', adminPass:'অ্যাডমিন পাসওয়ার্ড',
   saleDone:'বিক্রয় সম্পন্ন', print80:'প্রিন্ট ৮০মিমি', print58:'প্রিন্ট ৫৮মিমি', printA5:'প্রিন্ট A5', newSale:'নতুন বিক্রয়', print:'প্রিন্ট', close:'বন্ধ',
   invoice:'ইনভয়েস', date:'তারিখ', time:'সময়', soldBy:'বিক্রেতা', items:'আইটেম', status:'অবস্থা', PAID:'পরিশোধিত', DUE:'বাকি', VOID:'বাতিল',
-  packTitle:'প্যাকেট / বক্সের হিসাব', boxStrips:'এক বক্সে কয়টা পাতা', boxPcs:'এক বক্সে কয়টা পিস', salePricePc:'বিক্রয় মূল্য (এক পিস)', packHint:'বক্সের দাম দিলে এক পিসের দাম নিজে থেকে বের হবে', pk1Strip:'১ পাতা = {0} পিস', pk1Box:'১ বক্স = {0} পিস', pkPc:'১ পিস', pkStrip:'১ পাতা', pkBox:'১ বক্স', pkMismatch:'পিসের দাম ধরে বক্স হয় {0}, কিন্তু বক্সের দাম লেখা {1}', boxCountNote:'কয়টা বক্স এলো', onlyNote:'শুধু নোট',
+  packTitle:'প্যাকেট / বক্সের হিসাব', boxStrips:'এক বক্সে কয়টা পাতা', boxPcs:'এক বক্সে কয়টা পিস', salePricePc:'বিক্রয় মূল্য (এক পিস)', packHint:'বক্সের দাম দিলে এক পিসের দাম নিজে থেকে বের হবে', pk1Strip:'১ পাতা = {0} পিস', pk1Box:'১ বক্স = {0} পিস', pkPc:'১ পিস', pkStrip:'১ পাতা', pkBox:'১ বক্স', pkMismatch:'পিসের দাম ধরে বক্স হয় {0}, কিন্তু বক্সের দাম লেখা {1}', E_PRICE_BOX_MISMATCH:'বক্সের দাম ৳{1} ধরে এক পিসের দাম ৳{0} হবে। অন্য দাম দেওয়া যাবে না। দাম বদলাতে হলে বক্সের দাম বদলান।', boxCountNote:'কয়টা বক্স এলো', onlyNote:'শুধু নোট',
   dropU:'ড্রপ', pcs:'পিস', strip:'পাতা', bottle:'বোতল', tube:'টিউব', vial:'ভায়াল', ampoule:'অ্যাম্পুল', sachet:'স্যাশে', box:'বক্স', pair:'জোড়া', packet:'প্যাকেট',
   medName:'ওষুধের নাম', generic:'জেনেরিক নাম', category:'ধরন', company:'কোম্পানি', strength:'স্ট্রেংথ / সাইজ', unit:'একক (Unit)', pcsPerStrip:'প্রতি পাতায় কয়টি',
   salePrice:'বিক্রয় মূল্য (প্রতি একক)', stripPrice:'পাতার দাম', barcode:'বারকোড', rack:'র‍্যাক / তাক', reorder:'সর্বনিম্ন স্টক (সতর্কতা)', active:'সক্রিয়', yes:'হ্যাঁ', no:'না',
@@ -460,7 +460,7 @@ en: {
   approvalNeeded:'This discount needs admin approval', adminApproval:'Admin approval', approve:'Approve', adminUser:'Admin username', adminPass:'Admin password',
   saleDone:'Sale completed', print80:'Print 80mm', print58:'Print 58mm', printA5:'Print A5', newSale:'New sale', print:'Print', close:'Close',
   invoice:'Invoice', date:'Date', time:'Time', soldBy:'Sold by', items:'Items', status:'Status', PAID:'Paid', DUE:'Due', VOID:'Void',
-  packTitle:'Pack / box', boxStrips:'Strips per box', boxPcs:'Pieces per box', salePricePc:'Sale price (one piece)', packHint:'Enter the box price and the price of one piece is worked out', pk1Strip:'1 strip = {0} pcs', pk1Box:'1 box = {0} pcs', pkPc:'1 pc', pkStrip:'1 strip', pkBox:'1 box', pkMismatch:'Piece price makes the box {0}, but the box price says {1}', boxCountNote:'Boxes received', onlyNote:'note only',
+  packTitle:'Pack / box', boxStrips:'Strips per box', boxPcs:'Pieces per box', salePricePc:'Sale price (one piece)', packHint:'Enter the box price and the price of one piece is worked out', pk1Strip:'1 strip = {0} pcs', pk1Box:'1 box = {0} pcs', pkPc:'1 pc', pkStrip:'1 strip', pkBox:'1 box', pkMismatch:'Piece price makes the box {0}, but the box price says {1}', E_PRICE_BOX_MISMATCH:'With a box price of ৳{1} one piece must be ৳{0}. Another price is not allowed; change the box price instead.', boxCountNote:'Boxes received', onlyNote:'note only',
   dropU:'drop', pcs:'pcs', strip:'strip', bottle:'bottle', tube:'tube', vial:'vial', ampoule:'ampoule', sachet:'sachet', box:'box', pair:'pair', packet:'packet',
   medName:'Medicine name', generic:'Generic name', category:'Category', company:'Company', strength:'Strength / size', unit:'Unit', pcsPerStrip:'Pieces per strip',
   salePrice:'Sale price (per unit)', stripPrice:'Strip price', barcode:'Barcode', rack:'Rack / shelf', reorder:'Minimum stock (alert)', active:'Active', yes:'Yes', no:'No',
@@ -1796,7 +1796,7 @@ function qsForm(m, code) {
   var newPart = m ? '' : field('qsName', t('medName') + ' *', '') +
     '<label>' + t('qsType') + '</label><div class="qs-chips" id="qsCats">' + QS_CATS.map(function (c) { return '<button type="button" data-c="' + c[0] + '" onclick="qsCat(\'' + c[0] + '\')"' + (c[0] === st.qs.cat ? ' class="on"' : '') + '>' + c[2] + ' ' + esc(cat(c[0])) + '</button>'; }).join('') + '</div>' +
     '<div class="grid g2">' + field('qsSize', t('qsSize'), '') + companyField('qsCompany', '', true) + '</div>' +
-    '<div class="packbox"><div class="pk-t">📦 ' + t('packTitle') + '</div><div class="grid g3"><div id="qsStripWrap" style="display:none">' + field('qsPerStrip', t('qsPerStrip'), '10', 'number', 'min="0" inputmode="numeric" oninput="packCalc(QS_PACK)"') + '</div>' +
+    '<div class="packbox" id="qsPackWrap" style="display:none"><div class="pk-t">📦 ' + t('packTitle') + '</div><div class="grid g3"><div id="qsStripWrap">' + field('qsPerStrip', t('qsPerStrip'), '10', 'number', 'min="0" inputmode="numeric" oninput="packCalc(QS_PACK)"') + '</div>' +
     field('qsBox', '<span id="qsBoxL">' + t('boxPcs') + '</span>', '', 'number', 'min="0" inputmode="numeric" placeholder="' + t('optional') + '" oninput="packCalc(QS_PACK)"') +
     field('qsBoxP', t('boxPrice') + ' (৳)', '', 'number', 'step="any" min="0" inputmode="decimal" placeholder="' + t('optional') + '" oninput="packCalc(QS_PACK,\'box\')"') + '</div><div class="pk-out" id="qsPackOut"></div></div>';
   var unitPart = m && unitOpts(m).length > 1 ? '<div class="qs-chips" id="qsUnits">' + unitOpts(m, true).map(function (o) { return '<button type="button" data-u="' + o.v + '" class="' + (o.v === st.qs.unit ? 'on' : '') + '" onclick="qsUnit(\'' + o.v + '\')">' + esc(o.l) + '</button>'; }).join('') + '</div>' : '';
@@ -1807,7 +1807,7 @@ function qsForm(m, code) {
     '<div class="expshow" id="qsExpShow">' + t('expiry') + ': —</div>' +
     '<div class="grid g2">' + field('qsSale', t('salePricePc') + ' *', m ? m.SalePrice : '', 'number', 'step="any" min="0" inputmode="decimal"' + (m ? '' : ' oninput="packCalc(QS_PACK,\'pc\')"')) + (st.user.role === 'admin' ? field('qsBuy', t('qsBuy'), '', 'number', 'step="any" min="0" inputmode="decimal"') : '<input type="hidden" id="qsBuy" value="">') + '</div>' +
     (m ? '<div class="small muted" style="margin:-4px 0 8px">' + packInfo(m) + '</div>' : '') +
-    '<div class="grid g2">' + field('qsBatch', t('batch'), '') + field('qsBoxN', '📦 ' + t('boxCountNote'), '', 'number', 'min="0" inputmode="numeric" placeholder="' + t('onlyNote') + '"') + '</div>' +
+    '<div class="grid g2">' + field('qsBatch', t('batch'), '') + '<div id="qsBoxNWrap" style="display:' + (m && isTabCat(m.Category) ? 'block' : 'none') + '">' + field('qsBoxN', '📦 ' + t('boxCountNote'), '', 'number', 'min="0" inputmode="numeric" placeholder="' + t('optional') + ' · ' + t('onlyNote') + '"') + '</div></div>' +
     '<div class="row" style="margin-top:14px"><button class="btn o" onclick="closeModal()">' + t('qsCancel') + '</button><div class="f"></div><button class="btn b sm" onclick="qsSave(true)">📷 ' + t('qsSaveNext') + '</button><button class="btn p lg" onclick="qsSave(false)">✅ ' + t('qsSaveOnly') + '</button></div></div>');
   if (!m) { qsCat(st.qs.cat); }
   setTimeout(function () { var e = $(m ? 'qsQty' : 'qsName'); if (e) e.focus(); }, 80);
@@ -1822,13 +1822,14 @@ function qsPickExp(k, v) {
 function qsCat(c) {
   st.qs.cat = c;
   document.querySelectorAll('#qsCats button').forEach(function (b) { b.className = b.getAttribute('data-c') === c ? 'on' : ''; });
-  $('qsStripWrap').style.display = (c === 'Tablet' || c === 'Capsule') ? 'block' : 'none';
+  $('qsPackWrap').style.display = isTabCat(c) ? 'block' : 'none';
+  if ($('qsBoxNWrap')) $('qsBoxNWrap').style.display = isTabCat(c) ? 'block' : 'none';
   packCalc(QS_PACK);
 }
 function qsUnit(u) { st.qs.unit = u; document.querySelectorAll('#qsUnits button').forEach(function (b) { b.className = b.getAttribute('data-u') === u ? 'on' : ''; }); }
 function qsSave(next) {
   var q = st.qs, m = q.med, qty = Number($('qsQty').value), mo = $('qsM').value, yr = $('qsY').value;
-  var data = { Qty: qty, QtyUnit: m && perU(m, q.unit) ? q.unit : 'pcs', Expiry: mo && yr ? monthEnd(yr + '-' + mo) : '', SalePrice: $('qsSale').value, PurchasePrice: $('qsBuy').value, BatchNo: $('qsBatch').value.trim(), BoxCount: Number(val('qsBoxN')) || '' };
+  var data = { Qty: qty, QtyUnit: m && perU(m, q.unit) ? q.unit : 'pcs', Expiry: mo && yr ? monthEnd(yr + '-' + mo) : '', SalePrice: $('qsSale').value, PurchasePrice: $('qsBuy').value, BatchNo: $('qsBatch').value.trim(), BoxCount: (m ? isTabCat(m.Category) : isTabCat(q.cat)) ? Number(val('qsBoxN')) || '' : '' };
   var label;
   if (m) { data.MedicineID = m.ID; label = medLabel(m); }
   else {
@@ -1839,12 +1840,14 @@ function qsSave(next) {
     $('qsCompany').value = cc;
     var c = QS_CATS.filter(function (x) { return x[0] === q.cat; })[0] || QS_CATS[QS_CATS.length - 1];
     var strip = (q.cat === 'Tablet' || q.cat === 'Capsule') ? Number($('qsPerStrip').value) || '' : '';
-    data.med = { Name: name, Category: q.cat, Unit: c[1], Strength: $('qsSize').value.trim(), Company: $('qsCompany').value.trim(), PcsPerStrip: strip, BoxQty: Number($('qsBox').value) || '', BoxPrice: Number(val('qsBoxP')) || '', Barcode: q.code, ReorderLevel: strip ? 20 : 5 };
+    data.med = { Name: name, Category: q.cat, Unit: c[1], Strength: $('qsSize').value.trim(), Company: $('qsCompany').value.trim(), PcsPerStrip: strip, BoxQty: strip ? Number($('qsBox').value) || '' : '', BoxPrice: strip ? Number(val('qsBoxP')) || '' : '', Barcode: q.code, ReorderLevel: strip ? 20 : 5 };
     label = name + (data.med.Strength ? ' ' + data.med.Strength : '');
   }
   if (!(qty > 0)) { toast(t('qsNeedQty'), 'err'); $('qsQty').focus(); return; }
   if (!data.Expiry) { toast(t('qsNeedExp'), 'err'); return; }
   if (!(Number(data.SalePrice) > 0)) { toast(t('needPrice'), 'err'); $('qsSale').focus(); return; }
+  var bpe = m ? boxPriceErr(m.PcsPerStrip, m.BoxQty, m.BoxPriceSet, data.SalePrice) : boxPriceErr(data.med.PcsPerStrip, data.med.BoxQty, data.med.BoxPrice, data.SalePrice);
+  if (bpe) { toast(bpe, 'err'); $('qsSale').focus(); return; }
   qsSend(data, label, next, mo + '/' + yr);
 }
 function qsSend(data, label, next, expTxt) {
@@ -1937,8 +1940,16 @@ function logTable(rows) {
     (rows.length ? rows.map(function (r) { return '<tr><td>' + esc(r.DateTime) + '</td><td>' + esc(t(r.Type)) + '</td><td>' + esc(r.MedicineName) + '</td><td>' + esc(r.BatchNo) + '</td><td class="n ' + (r.QtyChange < 0 ? 'red' : 'grn') + '">' + (r.QtyChange > 0 ? '+' : '') + esc(r.QtyChange) + '</td><td>' + esc(r.Ref) + '</td><td>' + esc(r.Note) + '</td><td>' + esc(r.User) + '</td></tr>'; }).join('') : '<tr><td colspan="8" class="muted">' + t('nothing') + '</td></tr>') + '</table></div>';
 }
 /* Pack calculator: pieces per strip -> strips (or pieces) per box -> box price => price of one piece (and one strip). */
-var MED_PACK = { per: 'mPer', box: 'mBox', boxP: 'mBoxP', price: 'mPrice', out: 'mPackOut', boxL: 'mBoxL' };
+var MED_PACK = { per: 'mPer', box: 'mBox', boxP: 'mBoxP', price: 'mPrice', out: 'mPackOut', boxL: 'mBoxL', strip: function () { return isTabCat(val('mCat')); } };
 var QS_PACK = { per: 'qsPerStrip', box: 'qsBox', boxP: 'qsBoxP', price: 'qsSale', out: 'qsPackOut', boxL: 'qsBoxL', strip: function () { return st.qs && (st.qs.cat === 'Tablet' || st.qs.cat === 'Capsule'); } };
+function isTabCat(c) { return c === 'Tablet' || c === 'Capsule'; }
+// Piece price must follow the box price: box price / (pieces per strip x strips per box). Returns an error text or ''.
+function boxPriceErr(per, box, boxP, price) {
+  per = Number(per) || 0; box = Number(box) || 0; boxP = Number(boxP) || 0;
+  if (!(per > 0 && box > 0 && boxP > 0)) return '';
+  var want = n2(boxP / (per * box));
+  return Math.abs(n2(price) - want) > 0.011 ? t('E_PRICE_BOX_MISMATCH', [fmt(want), fmt(boxP)]) : '';
+}
 function packInfo(m) {
   var p = ['🧮 ' + t('pkPc') + ' ৳' + fmt(m.SalePrice)];
   if (m.PcsPerStrip) p.push(t('pk1Strip', [m.PcsPerStrip]) + ' (৳' + fmt(m.StripPrice || m.SalePrice * m.PcsPerStrip) + ')');
@@ -1970,9 +1981,9 @@ function medForm(id) {
   var m = id ? medById(id) : { Category: 'Eye Drop', Unit: 'bottle', ReorderLevel: 5, Active: 'yes' };
   modal('<h3>' + (id ? t('editMed') : t('addMed')) + '</h3><div class="grid g2">' +
     field('mName', t('medName') + ' *', m.Name) + field('mGeneric', t('generic'), m.Generic) +
-    selectField('mCat', t('category'), st.cats.map(function (c) { return { v: c, l: cat(c) }; }), m.Category) + companyField('mCompany', m.Company, true) +
+    selectField('mCat', t('category'), st.cats.map(function (c) { return { v: c, l: cat(c) }; }), m.Category, 'onchange="$(\'mPackWrap\').style.display=isTabCat(this.value)?\'\':\'none\';packCalc(MED_PACK)"') + companyField('mCompany', m.Company, true) +
     field('mStrength', t('strength'), m.Strength, 'text', 'placeholder="5ml / 500mg"') + selectField('mUnit', t('unit'), UNITS.map(function (u) { return { v: u, l: unitT(u) }; }), m.Unit) +
-    '<div class="packbox" style="grid-column:1/-1"><div class="pk-t">📦 ' + t('packTitle') + '</div><div class="grid g3">' +
+    '<div class="packbox" id="mPackWrap" style="grid-column:1/-1' + (isTabCat(m.Category) ? '' : ';display:none') + '"><div class="pk-t">📦 ' + t('packTitle') + '</div><div class="grid g3">' +
     field('mPer', t('pcsPerStrip'), m.PcsPerStrip || '', 'number', 'min="0" inputmode="numeric" placeholder="' + t('perStripHint') + '" oninput="packCalc(MED_PACK)"') +
     field('mBox', '<span id="mBoxL">' + t(m.PcsPerStrip ? 'boxStrips' : 'boxPcs') + '</span>', m.BoxQty || '', 'number', 'min="0" inputmode="numeric" placeholder="' + t('optional') + '" oninput="packCalc(MED_PACK)"') +
     field('mBoxP', t('boxPrice') + ' (৳)', m.BoxQty && m.BoxPrice ? m.BoxPrice : '', 'number', 'step="any" min="0" inputmode="decimal" placeholder="' + t('optional') + '" oninput="packCalc(MED_PACK,\'box\')"') + '</div>' +
@@ -2005,6 +2016,9 @@ function medSave(id) {
   var old = id ? medById(id) : null;
   if (!(old && old.Company === m.Company)) { var cc = companyCanon(m.Company); if (!cc) return toast(t('E_COMPANY_NOT_LISTED', [m.Company]), 'err'); m.Company = cc; }
   if (!(Number(m.SalePrice) > 0)) return toast(t('needPrice'), 'err');
+  if (!isTabCat(m.Category)) { m.PcsPerStrip = ''; m.StripPrice = ''; m.BoxQty = ''; m.BoxPrice = ''; }
+  var bpe = boxPriceErr(m.PcsPerStrip, m.BoxQty, m.BoxPrice, m.SalePrice);
+  if (bpe) { $('mPrice').focus(); return toast(bpe, 'err'); }
   call('saveMedicine', m).then(function () { closeModal(); toast(t('saved'), 'ok'); return refreshMeds(); }).then(function () { if (st.page === 'stock') renderStock(); }).catch(fail);
 }
 function medDelete(id) {
